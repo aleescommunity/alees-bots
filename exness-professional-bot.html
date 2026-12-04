@@ -19,7 +19,7 @@
     color-scheme: dark;
     --bg:#0B0E13; --surface:#131722; --surface2:#1A1F2E; --inset:#0E1219;
     --line:#262E3D; --line2:#323B4F;
-    --text:#E8ECF3; --muted:#8B95A9; --gold:#F0B90B; --gold-bg:#2A2210;
+    --text:#E8ECF3; --muted:#8B95A9; --gold:#d4af37; --gold-bg:#2A2210;
     --green:#0ECB81; --green-strong:#0A9D6E; --green-bg:#0C2B21;
     --red:#F6465D; --red-strong:#D93A4E; --red-bg:#33151C;
     --amber:#F0A832; --amber-bg:#2E2410; --blue:#4C8DFF; --blue-bg:#14263F;
@@ -179,6 +179,52 @@
     .score{font-size:46px} .card{padding:13px} .signal-card{padding:14px}
     h1{font-size:20px}
   }
+
+  /* ===== 3D TERMINAL THEME — layered depth, glow lighting ===== */
+  body{background:
+    radial-gradient(900px 480px at 12% -8%, rgba(0,230,118,.10), transparent 60%),
+    radial-gradient(900px 480px at 88% -8%, rgba(212,175,55,.09), transparent 60%),
+    linear-gradient(180deg,#0D1119 0%,#0B0E13 55%,#090C10 100%)}
+  h1{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;text-shadow:0 0 22px rgba(0,230,118,.35),0 2px 0 rgba(0,0,0,.6)}
+  .wrap{max-width:1140px}
+  .card{background:linear-gradient(160deg,rgba(255,255,255,.05),rgba(255,255,255,.015) 45%,rgba(0,0,0,.18));
+    border:1px solid var(--line);border-top:1px solid rgba(255,255,255,.10);
+    border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.05) inset,0 0 0 1px rgba(0,0,0,.25)}
+  .signal-card{border-color:#1E5C46;box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 26px rgba(0,230,118,.10),0 1px 0 rgba(255,255,255,.06) inset}
+  .pricehead{background:linear-gradient(180deg,#12161F,#0D1117);border-radius:12px;
+    box-shadow:0 8px 22px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.06) inset}
+  .price{text-shadow:0 0 20px rgba(0,230,118,.40),0 2px 0 rgba(0,0,0,.55)}
+  .score{text-shadow:0 0 24px rgba(212,175,55,.45)}
+  .btn{background:linear-gradient(180deg,#232A3B,#161B28);border:1px solid var(--line2);
+    border-bottom:2px solid #0A0D14;border-radius:9px;
+    box-shadow:0 4px 12px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.07) inset}
+  .btn:active{transform:translateY(1px);box-shadow:0 2px 6px rgba(0,0,0,.45)}
+  .btn.primary{background:linear-gradient(180deg,#F5C518,#C99A06);border-color:#8A6D03;color:#161616;
+    box-shadow:0 6px 18px rgba(212,175,55,.28),0 1px 0 rgba(255,255,255,.45) inset}
+  .btn.primary:active{transform:translateY(1px)}
+  .tab{background:linear-gradient(180deg,#1D2333,#141824);border-bottom:2px solid #0A0D14;
+    box-shadow:0 3px 10px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.06) inset}
+  .tab[aria-pressed="true"]{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.5)}
+  .tab.tf[aria-pressed="true"]{box-shadow:0 0 18px rgba(212,175,55,.35),0 1px 0 rgba(255,255,255,.4) inset}
+  .startbtn{background:linear-gradient(180deg,#12D68A,#0A9D6E);border:1px solid #0B7A55;color:#04120C;
+    border-radius:10px;box-shadow:0 8px 22px rgba(0,230,118,.30),0 1px 0 rgba(255,255,255,.4) inset}
+  .badge.live,.badge.liveprice{box-shadow:0 0 14px rgba(0,230,118,.35)}
+  .lockbox{background:linear-gradient(165deg,#171C29,#0E1219 60%);border:1px solid var(--line2);
+    border-top:1px solid rgba(255,255,255,.12);border-radius:16px;
+    box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 40px rgba(0,230,118,.08),0 1px 0 rgba(255,255,255,.07) inset}
+  .lk-btn{background:linear-gradient(180deg,#F5C518,#C99A06);color:#161616;
+    box-shadow:0 8px 22px rgba(212,175,55,.30),0 1px 0 rgba(255,255,255,.45) inset}
+  .ind,.newsitem{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+    border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 6px 16px rgba(0,0,0,.4),0 1px 0 rgba(255,255,255,.05) inset}
+  .spoken-box{background:linear-gradient(180deg,#10141D,#0C0F16);border-radius:12px;
+    box-shadow:0 8px 22px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.05) inset}
+  .ict-verdict.long{box-shadow:0 0 20px rgba(0,230,118,.25)}
+  .ict-verdict.short{box-shadow:0 0 20px rgba(246,70,93,.25)}
+  input,select{background:linear-gradient(180deg,#10141D,#0C0F16);border-radius:8px;
+    box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 4px 10px rgba(0,0,0,.35)}
+  input:focus,select:focus{outline:2px solid rgba(0,230,118,.55);outline-offset:1px}
+  @media (max-width:640px){.card{border-radius:12px;padding:14px}.price{font-size:26px}}
 </style>
 <style>
   /* ===== TERMINAL LOOK — HF-style dark terminal screen (sirf look; koi logic change nahi) ===== */
@@ -248,11 +294,11 @@
   <form class="lockbox" id="lockForm" autocomplete="off">
     <div class="lk-icon" aria-hidden="true">🔒</div>
     <h2 id="lockTitle">Access Code</h2>
-    <p>Bot kholne ke liye apna access code likhein.</p>
+    <p>Enter your access code to open the bot.</p>
     <label for="lockInput" style="position:absolute;left:-9999px">Access code</label>
-    <input id="lockInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Code daalein" />
-    <button class="lk-btn" type="submit">Bot Kholein</button>
-    <div class="lk-err" id="lockErr" role="alert">Ghalat code — dobara try karein</div>
+    <input id="lockInput" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="Enter code" />
+    <button class="lk-btn" type="submit">Open Bot</button>
+    <div class="lk-err" id="lockErr" role="alert">Incorrect code — please try again</div>
   </form>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -268,9 +314,9 @@
 (function(){
   var MASTER="ALEES-786";
   var KEY="exnessBotAccessCode";
-  var MSG_WRONG="Ghalat code — dobara try karein";
-  var MSG_USED="Ye code pehle hi use ho chuka hai";
-  var MSG_SERVER="Server se connect nahi ho raha — internet check kar ke dobara try karein";
+  var MSG_WRONG="Incorrect code — please try again";
+  var MSG_USED="This code has already been used";
+  var MSG_SERVER="Cannot reach the server — check your internet and try again";
   var scr=document.getElementById("lockScreen");
   var form=document.getElementById("lockForm");
   var inp=document.getElementById("lockInput");
@@ -283,7 +329,7 @@
   function unlock(){ scr.hidden=true; document.body.classList.remove("locked"); }
   function setBusy(busy){
     btn.disabled=busy; inp.disabled=busy;
-    btn.textContent=busy?"Check ho raha hai…":"Bot Kholein";
+    btn.textContent=busy?"Checking…":"Open Bot";
   }
   function savedCode(){ try{ return String(localStorage.getItem(KEY)||"").trim().toUpperCase(); }catch(e){ return ""; } }
   function remember(code){ try{ localStorage.setItem(KEY,code); }catch(e){} }
@@ -391,58 +437,54 @@
 <div class="wrap">
 
   <h1>Exness Professional Bot</h1>
-  <p class="muted">Professional indicator analysis, live chart aur best-quality signals — ek hi bot mein. Pairs: <b>Gold (XAU/USD)</b>, <b>EUR/USD</b>, <b>BTC/USD</b>. Timeframes sirf MT5/Exness wale: <b>1m · 5m · 15m · 1h · 1d</b>. Ab is mein <b>Liquidity Sweep</b> aur <b>Trendline</b> wala check bhi shamil hai — wohi check jo “Liquidity ka Khel” wali video mein 5-minute chart par dikhaya gaya tha: pehle liquidity zone se sweep, phir trendline ki tasdeeq, phir hi entry. Ab is mein <b>Guardeer ka ICT system</b> bhi shamil hai — bias, market structure (BOS/CHoCH), order blocks, FVG aur liquidity pools, bot ki inhi candles par (neeche alag <b>ICT Analysis</b> hisse mein).</p>
+  <p class="muted">Live analysis and signals for <b>Gold (XAU/USD)</b>, <b>EUR/USD</b> and <b>BTC/USD</b> — timeframes <b>1m · 5m · 15m · 1h · 1d</b>. Signals only — you place your own trades.</p>
 
   <div class="banner" role="note">
-    <b>Disclaimer:</b> Apni analysis bhi zaruri hai — signal par andha bharosa na karein.
+    <b>Disclaimer:</b> Do your own analysis too — never follow a signal blindly.
   </div>
 
   <!-- LIVE KEY — TWELVE DATA -->
   <div class="card">
-    <h2>Live Price (bina key ke) + Live Data ke liye free API Key</h2>
-    <p class="small" style="background:var(--blue-bg);border:1px solid var(--blue);border-radius:8px;padding:9px 11px;color:#BFD9FF"><b>✅ Naya — bina key ke LIVE PRICE:</b> Gold ki price ab <b>gold-api.com</b> se aur EUR/USD ki price <b>er-api.com</b> se <b>bina kisi key ke, har 60 second</b> live aati hai — wohi price jo Exness par trade lagti hai (sirf chhota sa spread ka farq ho sakta hai). Is liye Entry / SL / TP ab purani price par nahi, <b>asal price ke aas paas</b> bante hain. Signal card par badge saaf dikhega: <b>LIVE PRICE — DEMO ANALYSIS</b>.</p>
-    <p class="small muted"><b>Sach ye hai:</b> Exness apna live chart feed / API kisi bot ko nahi deta, is liye bot seedha Exness ke chart se connect nahi ho sakta. <b>Poori LIVE candles</b> ke liye <b>Twelve Data</b> ki <b>free API key</b> yahan lagain — phir Gold (XAU/USD) aur EUR/USD ke saare indicators (RSI, MACD, Ichimoku, Supertrend waghera) aur signals unhi live candles par banenge, badge <b>LIVE DATA</b> ho jayega — bilkul BTC ki tarah, jo pehle se Binance / Kraken se live hai. Key na ho to bhi price live rehti hai.</p>
-    <p class="small"><b>Key kese lagani hai — 3 step:</b></p>
-    <ul class="tight small">
-      <li><b>Step 1:</b> <a href="https://twelvedata.com" target="_blank" rel="noopener" style="color:var(--gold)">twelvedata.com</a> par jain aur <b>free account</b> banain (email se, paisa nahi lagta).</li>
-      <li><b>Step 2:</b> Account ke dashboard se apni <b>API key copy</b> karein.</li>
-      <li><b>Step 3:</b> Key neeche wale box mein <b>paste</b> karke <b>Save</b> dabain — bas, Gold/EUR live ho jayenge. Key sirf aap ke apne browser mein save hoti hai, page ke code mein nahi — is liye koi aur viewer use nahi dekh sakta.</li>
-    </ul>
+    <h2>Live Price &amp; API Key</h2>
+    <p class="small" style="background:var(--blue-bg);border:1px solid var(--blue);border-radius:8px;padding:9px 11px;color:#BFD9FF"><b>Live price streams without a key</b> — refreshed every <b>60 seconds</b>. Add a free Twelve Data API key below for full live candles.</p>
+    
+    <p class="small muted">Get a free key at <a href="https://twelvedata.com" target="_blank" rel="noopener" style="color:var(--gold)">twelvedata.com</a>, then paste it below and save.</p>
+    
     <div class="formgrid" style="grid-template-columns:1fr">
-      <div><label for="tdKeyInput">Twelve Data API Key</label><input id="tdKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Apni Twelve Data API key yahan paste karein"></div>
+      <div><label for="tdKeyInput">Twelve Data API Key</label><input id="tdKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your Twelve Data API key here"></div>
     </div>
     <div class="rowbtns">
-      <button class="btn primary" id="tdKeySave">💾 Key Save karein — Live karein</button>
-      <button class="btn" id="tdKeyRemove">Key hata dein</button>
+      <button class="btn primary" id="tdKeySave">💾 Save Key — Go Live</button>
+      <button class="btn" id="tdKeyRemove">Remove Key</button>
     </div>
     <p class="small" id="tdKeyStatus" style="margin-top:8px"></p>
-    <p class="small muted">🔒 Aap ki key <b>sirf aap ke apne browser ki localStorage</b> mein save hoti hai — ye page ke code mein nahi likhi jati aur kahin aur nahi bheji jati, sirf Twelve Data se live data lene ke liye istemal hoti hai. Free plan mein roz ke limited calls milte hain, is liye bot Gold/EUR ka live data har 1 minute par refresh karta hai.</p>
+    <p class="small muted">🔒 Your key stays <b>in your own browser only</b>. Free plan: Gold/EUR data refreshes every 1 minute.</p>
   </div>
 
   <!-- MACHINE START -->
   <div class="card startcard">
-    <h2>Machine — bot khulte hi khud start hoti hai</h2>
-    <p class="small muted">Page khulte hi machine <b>khud start</b> ho jati hai — koi button dabane ki zaroorat nahi. Neeche foran <b>Signal — BUY (LONG) / SELL (SHORT) / NO TRADE</b>, bara <b>Chance %</b> (maslan “SHORT ke 78% chance”) uski <b>analysis wali wajah</b> ke saath, saare <b>indicators ki readings</b>, aur <b>5 minute ka Signal Valid timer</b> nazar aayega. Agar chalta hua trend kamzor hone lage to signal flip hone se <b>pehle Early Reversal Warning</b> bhi aayegi. Band karna ho to neeche wala button dabain — machine band hote hi chance, timer, warning aur indicators ka analysis bhi band ho jayega; dobara start bhi wohi button karega.</p>
+    <h2>Analysis Engine</h2>
+    <p class="small muted">The engine starts automatically when the bot opens.</p>
     <div class="startrow">
-      <button class="startbtn" id="machineBtn" aria-pressed="false">▶ Machine START karein</button>
+      <button class="startbtn" id="machineBtn" aria-pressed="false">▶ Start Engine</button>
       <div>
-        <div class="machstat"><span class="dot" id="machDot"></span><span id="machText">Machine BAND hai</span></div>
-        <p class="small muted" id="machSub" style="margin:4px 0 0">Machine start ho rahi hai — analysis load ho raha hai…</p>
+        <div class="machstat"><span class="dot" id="machDot"></span><span id="machText">Engine Off</span></div>
+        <p class="small muted" id="machSub" style="margin:4px 0 0">Starting engine — loading analysis…</p>
       </div>
     </div>
   </div>
 
   <!-- SIGNAL -->
   <div class="card signal-card">
-    <h2>Signal — Chance %, Signal Score, Entry, SL, TP</h2>
-    <p class="small muted" style="margin-bottom:10px">Ye sirf ye nahi batata ke chart abhi upar ja raha hai ya neeche — <b>analysis karke batata hai ke ab kis taraf ke kitne % chance hain</b> aur <b>kyun</b>. Bara chance (maslan <b>“SHORT ke 78% chance”</b>) Signal Score se banta hai, aur uske neeche 2–3 wajah asal indicator readings se likhi aati hain — RSI ki asal value, MACD ka rukh, resistance/support level, aur kitne indicators us taraf bol rahe hain. Candle upar/neeche to aap chart par khud bhi dekh sakte hain; chance aur wajah woh analysis hai jo ek candle se nahi milta.</p>
-    <div class="datanote demo" id="signalDataNote">Data ka status load ho raha hai…</div>
+    <h2>Signal — Probability, Score, Entry, SL, TP</h2>
+    
+    <div class="datanote demo" id="signalDataNote">Loading data status…</div>
     <div class="siggrid">
       <div class="scorewrap">
         <div class="score" id="aiScore">—</div>
         <div class="small muted">SIGNAL SCORE (0–100)</div>
         <div class="scorebar"><div id="scoreFill"></div></div>
-        <div class="small muted" id="scoreWord">Analysis ka intezar hai…</div>
+        <div class="small muted" id="scoreWord">Waiting for analysis…</div>
       </div>
       <div>
         <div class="signal none" id="signalBox">NO TRADE</div>
@@ -450,7 +492,7 @@
         <div class="signaltimer" id="signalTimer" aria-live="polite">
           <div class="tlabel">⏱ Signal Valid Time</div>
           <div class="tval" id="timerVal">5:00</div>
-          <div class="tnote" id="timerNote">Signal 5 minute tak locked hai — is doran signal flip nahi hoga. Timer khatam hote hi naya analysis hoga.</div>
+          <div class="tnote" id="timerNote">Signal stays locked for 5 minutes.</div>
         </div>
         <div class="reversalwarn" id="reversalWarn" role="alert" aria-live="polite" style="display:none"></div>
         <div class="levels">
@@ -459,36 +501,36 @@
           <div class="level"><div class="k">Take Profit · TP1</div><div class="v" id="lvTP">—</div></div>
         </div>
         <div class="levels-note" id="levelsNote" aria-live="polite"></div>
-        <p class="small muted" id="lockNote" style="margin-top:8px">Signal Lock: jab <b>BUY (LONG)</b> ya <b>SELL (SHORT)</b> signal banta hai to woh <b>5 minute tak locked / valid</b> rehta hai — upar timer mein <b>Signal valid: 5:00</b> se countdown chalega, is doran signal flip nahi hoga, aur timer khatam hote hi naya analysis hoga. <b>Note:</b> ye timer sirf signal ki validity hai — ye guarantee NAHI hai ke price 5 minute tak isi direction mein jayegi.</p>
+        <p class="small muted" id="lockNote" style="margin-top:8px">Signal Lock: a <b>BUY (LONG)</b> or <b>SELL (SHORT)</b> signal stays locked for <b>5 minutes</b>.</p>
       </div>
     </div>
-    <h3 style="margin-top:14px">BUY (LONG) vs SELL (SHORT) taqat</h3>
+    <h3 style="margin-top:14px">BUY (LONG) vs SELL (SHORT) Strength</h3>
     <div class="vsbar"><div class="l" id="vsLong" style="width:50%">BUY · LONG 50%</div><div class="s" id="vsShort" style="width:50%">SELL · SHORT 50%</div></div>
-    <p class="small muted">Ye hisaab tamam indicators ke votes se banta hai — jis taraf votes zyada, us taraf signal banta hai. Agar farq kam ho ya score kam ho to <b>NO TRADE</b> — professional trader har waqt trade nahi karta.</p>
-    <p class="small muted"><b>Early Reversal Warning:</b> agar locked signal ke doran hi trend kamzor hone lage (RSI palatna, MACD histogram chhota hona, price resistance/support ke qareeb, ya divergence) to signal ke neeche peeli warning aa jayegi — maslan LONG kamzor ho to <b>“⚠ SHORT hone ka khatra”</b>. Ye sirf pehli warning aur reversal ka <b>chance</b> hai, pakki prediction ya guarantee nahi — signal lock khatam hone tak flip nahi hota.</p>
+    <p class="small muted">Indicator votes decide the signal.</p>
+    <p class="small muted"><b>Early Reversal Warning:</b> a warning appears below the signal if the trend weakens while it is locked.</p>
   </div>
 
   <!-- BOLNE WALA ANALYSIS -->
   <div class="card spoken-card">
     <div class="card-head">
-      <h2>🗣 Bolne Wala Analysis — Roman Urdu mein</h2>
-      <span class="tag">HAR PAIR KE LIYE</span>
+      <h2>🗣 Spoken Analysis</h2>
+      <span class="tag">FOR EVERY PAIR</span>
     </div>
-    <p class="small muted">Ye panel har pair — <b>Gold, EUR/USD, BTC/USD</b> — ke liye live price aur live indicators se <b>khud Roman Urdu mein saaf alfaz mein</b> poora analysis banata hai: trend upar hai ya neeche, support aur resistance kahan hain, signal kya hai, Entry / SL / TP kya hain, aur <b>kis cheez ka wait karna hai</b>. Is mein ab <b>Guardeer ICT</b> ki lines bhi shamil hain — ICT bias, market structure, order block aur FVG ki halat bhi bol kar aur likh kar aati hai. Upar se pair badlein, is panel ka analysis bhi usi pair ka ho jayega. Naya BUY / SELL signal lock hote hi bot <b>khud bol kar</b> bhi batayega (jaise “Gold, SELL, entry …, stop loss …, take profit …”) — speaker band karna ho to neeche wala button dabain.</p>
+    <p class="small muted">Trend, support/resistance, signal, Entry / SL / TP — for every pair.</p>
     <div class="rowbtns" style="margin-top:4px">
-      <button class="voice-btn on" id="voiceToggleBtn" aria-pressed="true">🔊 Speaker ON — Voice chal rahi hai</button>
-      <button class="btn primary" id="speakAnalysisBtn">▶ Poora Analysis bol kar sunain</button>
+      <button class="voice-btn on" id="voiceToggleBtn" aria-pressed="true">🔊 Speaker On</button>
+      <button class="btn primary" id="speakAnalysisBtn">▶ Listen to Full Analysis</button>
     </div>
-    <p class="small muted" id="voiceStatus" style="margin-top:6px">Voice ON hai — naya BUY/SELL signal lock hote hi bot khud bol kar Entry, SL aur TP batayega. (Note: browser pehli dafa awaz ke liye page par ek click mang sakta hai — ek dafa kahin bhi tap/click kar dein to awaz chal paregi.)</p>
+    <p class="small muted" id="voiceStatus" style="margin-top:6px">Voice is on — new signals are announced out loud.</p>
     <div class="spoken-box" id="spokenAnalysisBox" aria-live="polite">
-      <p class="muted small" style="margin:0">Analysis load ho raha hai — machine chalti hi yahan Roman Urdu mein poora bolne wala analysis aayega…</p>
+      <p class="muted small" style="margin:0">Loading analysis…</p>
     </div>
-    <p class="small muted" style="margin-top:8px">Imaandari ki baat: ye analysis indicators ki <b>chance-based</b> reading hai — <b>signal chance hai, pakki baat ya guarantee nahi</b>. Support/resistance toot bhi sakte hain aur price palat bhi sakta hai — SL hamesha lagain.</p>
+    <p class="small muted" style="margin-top:8px">Probability-based reading — not a guarantee. Always use a stop loss.</p>
   </div>
 
   <!-- PAIR + TF -->
   <div class="card">
-    <h2><span class="step">1 ·</span> Pair aur Timeframe chunein</h2>
+    <h2><span class="step">1 ·</span> Select Pair &amp; Timeframe</h2>
     <div class="tabs" id="pairTabs" role="group" aria-label="Pair">
       <button class="tab" data-pair="XAUUSD" aria-pressed="true">🥇 XAU/USD · Gold</button>
       <button class="tab" data-pair="EURUSD" aria-pressed="false">💶 EUR/USD</button>
@@ -512,116 +554,100 @@
       </div>
     </div>
     <p class="small muted" id="feedNote" style="margin-top:6px"></p>
-    <canvas id="chart" width="1000" height="300" aria-label="Live candlestick chart — live price line aur price tag ke saath"></canvas>
+    <canvas id="chart" width="1000" height="300" aria-label="Live candlestick chart — with live price line and price tag"></canvas>
     <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px">
       <span style="font-size:11.5px;font-weight:700;border:1px solid var(--line2);border-radius:5px;padding:3px 8px;color:#8FBBFF">— EMA 20</span>
       <span style="font-size:11.5px;font-weight:700;border:1px solid var(--line2);border-radius:5px;padding:3px 8px;color:var(--gold)">— EMA 50</span>
-      <span style="font-size:11.5px;font-weight:700;border:1px solid var(--red-strong);border-radius:5px;padding:3px 8px;color:var(--red)">- - Liquidity Zone (upar — stops wahan hain)</span>
-      <span style="font-size:11.5px;font-weight:700;border:1px solid var(--green-strong);border-radius:5px;padding:3px 8px;color:var(--green)">- - Liquidity Zone (neeche)</span>
-      <span style="font-size:11.5px;font-weight:700;border:1px solid var(--line2);border-radius:5px;padding:3px 8px;color:var(--text)">↗↘ Trendline (tirchhi line)</span>
+      <span style="font-size:11.5px;font-weight:700;border:1px solid var(--red-strong);border-radius:5px;padding:3px 8px;color:var(--red)">- - Liquidity Zone (above)</span>
+      <span style="font-size:11.5px;font-weight:700;border:1px solid var(--green-strong);border-radius:5px;padding:3px 8px;color:var(--green)">- - Liquidity Zone (below)</span>
+      <span style="font-size:11.5px;font-weight:700;border:1px solid var(--line2);border-radius:5px;padding:3px 8px;color:var(--text)">↗↘ Trendline</span>
       <span style="font-size:11.5px;font-weight:700;border:1px solid var(--green-strong);border-radius:5px;padding:3px 8px;color:var(--green)">▦ Bullish Order Block (ICT)</span>
       <span style="font-size:11.5px;font-weight:700;border:1px solid var(--red-strong);border-radius:5px;padding:3px 8px;color:var(--red)">▦ Bearish Order Block (ICT)</span>
       <span style="font-size:11.5px;font-weight:700;border:1px solid var(--blue);border-radius:5px;padding:3px 8px;color:#8FBBFF">▦ FVG · Fair Value Gap (ICT)</span>
-      <span style="font-size:11.5px;font-weight:700;border:1px solid var(--green-strong);border-radius:5px;padding:3px 8px;color:var(--green)">- - Live Price Line · Tag right kinare par</span>
+      <span style="font-size:11.5px;font-weight:700;border:1px solid var(--green-strong);border-radius:5px;padding:3px 8px;color:var(--green)">- - Live Price Line · Tag on right edge</span>
     </div>
-    <p class="small muted">Chart: candles + EMA 20 (neeli line) + EMA 50 (gold line) + <b>Liquidity Zone</b> ki dashed lines (pichle high/low — jahan aam traders ke stop loss lage hote hain) + <b>Trendline</b> (swing high/low ko jodne wali tirchhi lines) + <b>Guardeer ICT</b> ke <b>Order Block</b> zones (sabz/laal shaded hisse) aur <b>FVG</b> gaps (halke shaded hisse). Chart par <b>Live Price Line</b> bhi hai — ek dashed line mojooda price par, aur chart ke <b>right kinare par usi price ka tag</b>; ye line aur tag bot ki <b>usi live-price fetch</b> se har refresh par update hote hain jo upar wale price head ko chalati hai (bina key ke live spot price, key ke saath Twelve Data ki live candle ka aakhri close). DEMO mode mein ye tag demo price ka hota hai — upar wala badge hamesha asal status batata hai. BTC/USD ka data <b>Binance / Kraken</b> public feed se <b>LIVE</b> aata hai — agar kisi browser/app mein Binance band ho jaye to Kraken se asal live candles aati hain, aur agar live candles bhi na milein to bhi <b>price coinbase.com se LIVE</b> rehti hai aur demo candles usi asal price par anchored hoti hain — badge <b>LIVE PRICE — DEMO ANALYSIS</b>. Gold aur EUR/USD: <b>bina key ke bhi price LIVE</b> aati hai (Gold: gold-api.com, EUR/USD: er-api.com, har 60 second) aur demo candles usi live price par anchored hoti hain — badge <b>LIVE PRICE — DEMO ANALYSIS</b>. Upar <b>Twelve Data ki free API key</b> lagi ho to poori candles bhi <b>LIVE</b> ho jati hain — badge <b>LIVE DATA</b>.</p>
+    
     <div class="rowbtns">
-      <button class="btn" id="refreshBtn">🔄 Data Refresh karein</button>
-      <button class="btn primary" id="analyzeBtn">⚡ Naya Analysis chalain</button>
+      <button class="btn" id="refreshBtn">🔄 Refresh Data</button>
+      <button class="btn primary" id="analyzeBtn">⚡ Run New Analysis</button>
     </div>
     <p class="small muted" id="lastUpdate"></p>
   </div>
 
   <!-- INDICATORS -->
   <div class="card">
-    <h2><span class="step">3 ·</span> Professional Analysis — saare indicators</h2>
-    <p class="small muted">Ye wohi professional indicator set hai jo bade traders istemal karte hain — kisi ek YouTuber/trader ki strategy copy nahi, balkay standard indicator-based analysis hai. Har indicator apna vote deta hai: LONG, SHORT ya NEUTRAL. Isi set mein ab <b>Liquidity Sweep</b> (price liquidity zone ke stops saaf karke wapas aaye to palatne ka ishara) aur <b>Trendline</b> (tirchhi line ka rukh aur us ka tootna) wale do naye check bhi vote dete hain — ye dono sab timeframes par chalte hain, aur <b>5m</b> par wohi setup banta hai jo video mein dikhaya gaya tha. In ke saath ab <b>Guardeer ICT</b> ka vote bhi shamil hai — bias, structure, order block aur FVG ki confluence se banta hai; is ki poori tafseel neeche wale alag <b>ICT Analysis</b> hisse mein hai.</p>
+    <h2><span class="step">3 ·</span> Professional Analysis — All Indicators</h2>
+    
     <div class="indgrid" id="indGrid"></div>
   </div>
 
   <!-- ICT ANALYSIS — GUARDEER -->
   <div class="card">
     <div class="card-head">
-      <h2><span class="step">4 ·</span> ICT Analysis — Guardeer ka system</h2>
+      <h2><span class="step">4 ·</span> ICT Analysis</h2>
       <span class="tag">SIGNALS ONLY</span>
     </div>
-    <p class="small muted">Ye wohi <b>ICT (Inner Circle Trader)</b> system hai jo <b>Guardeer</b> sikhata hai — aur jo server bot ke ICT Analysis view mein hai — ab is bot ki <b>inhi candles</b> par bhi chal raha hai: <b>Bias</b> (bara rukh), <b>Market Structure</b> (HH/HL · LH/LL · BOS · CHoCH), <b>Order Blocks</b>, <b>FVG (Fair Value Gap)</b>, <b>Liquidity pools</b> (equal highs/lows — jahan aam traders ke stops jama hote hain) aur <b>Premium / Discount</b> zone. Order block aur FVG zones upar wale chart par shaded hisso mein bhi nazar aate hain. ICT ka apna verdict neeche hai, aur yehi ICT check signal engine ko ek vote bhi deta hai. Bot khud koi trade nahi lagata — ye sirf analysis aur signal hai, trade aap khud MT5 / Exness mein lagate hain.</p>
-    <div class="ict-verdict none" id="ictVerdict">ICT analysis load ho raha hai…</div>
+    <p class="small muted">Bias, structure, order blocks, FVG, liquidity pools, premium/discount.</p>
+    <div class="ict-verdict none" id="ictVerdict">Loading ICT analysis…</div>
     <div class="indgrid" id="ictGrid"></div>
-    <p class="small muted" style="margin-top:8px"><b>ICT usool (Guardeer):</b> pehle <b>bias</b> dekho — bias ki ulta taraf trade nahi. Phir <b>liquidity sweep</b> ka wait karo (price pehle stops saaf kare), phir price ke <b>order block</b> ya <b>FVG</b> mein wapas aane par, aur <b>structure (BOS/CHoCH)</b> ki tasdeeq par hi entry ka socho. Discount zone mein LONG aur premium zone mein SHORT dhoondna ICT ka bunyadi usool hai. Sirf ek hisse par trade na lein — kai hisso ka ek taraf hona (confluence) hi asal setup hai. Ye bhi chance-based analysis hai, profit ki guarantee nahi.</p>
+    
   </div>
 
   <!-- PAPER TRADING -->
   <div class="card">
-    <h2><span class="step">5 ·</span> Paper Trading (Practice)</h2>
-    <p class="small muted">Signal par practice trade kholein — ye <b>paper trade</b> hai, asal paisa nahi lagta. Price SL ya TP ko chhu le to trade khud band ho jati hai. Pehle practice, phir hi asal ka sochna.</p>
+    <h2><span class="step">5 ·</span> Paper Trading</h2>
+    <p class="small muted">Practice trades on signals — <b>paper trading</b> only, no real money.</p>
     <h3 style="margin-top:14px">Paper Record — Profit / Win Rate</h3>
-    <div id="paperStats"><p class="muted small" style="margin:0">Abhi koi band paper trade nahi hai — pehli paper trade band hote hi yahan usi asal record se win rate aur net natija (R) aayega.</p></div>
-    <p class="small muted" style="margin-top:8px">Ye hisaab isi session ki band ho chuki paper trades se banta hai: TP hit = jeet, SL hit = haar, aur khud band ki hui trade exit price ke hisaab se jeet/haar mein gini jati hai. Net Natija <b>R</b> mein hai — 1R = entry se SL tak ka faasla. Ye paper record hai, asal paisa nahi, aur ye kisi profit ki guarantee nahi.</p>
+    <div id="paperStats"><p class="muted small" style="margin:0">No closed paper trades yet.</p></div>
+    <p class="small muted" style="margin-top:8px">TP hit = win · SL hit = loss · Net result in <b>R</b> (1R = entry to SL).</p>
     <div class="rowbtns">
-      <button class="btn longb" id="openLong">Paper BUY (LONG) kholein</button>
-      <button class="btn shortb" id="openShort">Paper SELL (SHORT) kholein</button>
+      <button class="btn longb" id="openLong">Open Paper BUY (LONG)</button>
+      <button class="btn shortb" id="openShort">Open Paper SELL (SHORT)</button>
     </div>
     <p class="small muted" id="paperMsg"></p>
-    <div id="paperWrap"><p class="muted small">Abhi koi paper trade open nahi hai.</p></div>
-    <h3 style="margin-top:12px">Band ho chuki paper trades</h3>
-    <div id="paperHist"><p class="muted small">Abhi koi band trade nahi hai.</p></div>
+    <div id="paperWrap"><p class="muted small">No paper trade is open right now.</p></div>
+    <h3 style="margin-top:12px">Closed Paper Trades</h3>
+    <div id="paperHist"><p class="muted small">No closed trades yet.</p></div>
   </div>
 
   <!-- LOT CALCULATOR -->
   <div class="card">
     <h2><span class="step">6 ·</span> Lot Size / Position Size Calculator</h2>
-    <p class="small muted">Exness/MT5 mein position <b>lot size</b> se control hoti hai (leverage account level par set hoti hai). Rule: ek trade par account ka sirf <b>1–2% risk</b> lein.</p>
+    <p class="small muted">Risk only <b>1–2%</b> of your account on one trade.</p>
     <div class="formgrid">
       <div><label for="accBal">Account Balance ($)</label><input id="accBal" type="number" value="100" min="1" step="any"></div>
       <div><label for="riskPct">Risk per Trade (%)</label><input id="riskPct" type="number" value="1" min="0.1" max="10" step="0.1"></div>
       <div><label for="calcPair">Pair</label><select id="calcPair"><option value="XAUUSD">XAU/USD (Gold)</option><option value="EURUSD">EUR/USD</option><option value="BTCUSD">BTC/USD</option></select></div>
-      <div><label for="calcEntry">Entry Price</label><input id="calcEntry" type="number" value="" step="any" placeholder="Signal wali entry"></div>
-      <div><label for="calcSL">Stop Loss Price</label><input id="calcSL" type="number" value="" step="any" placeholder="Signal wala SL"></div>
+      <div><label for="calcEntry">Entry Price</label><input id="calcEntry" type="number" value="" step="any" placeholder="Entry from signal"></div>
+      <div><label for="calcSL">Stop Loss Price</label><input id="calcSL" type="number" value="" step="any" placeholder="SL from signal"></div>
     </div>
-    <div class="rowbtns"><button class="btn primary" id="calcBtn">Lot Size hisaab karein</button>
-    <button class="btn" id="calcFill">Signal se Entry/SL bharein</button></div>
+    <div class="rowbtns"><button class="btn primary" id="calcBtn">Calculate Lot Size</button>
+    <button class="btn" id="calcFill">Fill Entry/SL from Signal</button></div>
     <div id="calcOut" style="margin-top:10px"></div>
-    <p class="small muted">Hisab ka tareeqa: Risk $ = Balance × Risk% · Lot = Risk $ ÷ (Entry–SL ka farq × contract size). Gold: 1 lot = 100 oz · EUR/USD: 1 lot = 100,000 units (1 pip ≈ $10/lot) · BTC: 1 lot = 1 BTC (Exness standard). Minimum lot aam tor par 0.01 hota hai — us se kam aaye to trade na lein, account chhota hai.</p>
+    <p class="small muted">Risk $ = Balance × Risk% · Lot = Risk $ ÷ ((Entry − SL) × contract size). Gold 1 lot = 100 oz · EUR/USD 1 lot = 100,000 · BTC 1 lot = 1 BTC · Min lot 0.01.</p>
   </div>
 
   <!-- HISTORY -->
   <div class="card">
     <h2><span class="step">7 ·</span> Signal History</h2>
-    <p class="small muted">Is session mein bane hue signals ka record — kya sahi gaya, kya ghalat, khud check karein. (Page band karne par record khatam ho jata hai.)</p>
-    <div id="histWrap"><p class="muted small">Abhi koi signal record nahi hai — pehla analysis chalain.</p></div>
+    <p class="small muted">This session's signals.</p>
+    <div id="histWrap"><p class="muted small">No signal record yet — run the first analysis.</p></div>
   </div>
 
   <!-- NEWS / MACRO -->
   <div class="card">
     <h2><span class="step">8 ·</span> News + Macro Confirmation</h2>
-    <p class="small muted">Bari khabrein signal ko confirm ya reject karti hain. Professional usool: <b>high-impact news se pehle nayi trade na kholein</b> — spread barh jata hai aur price dono taraf tez bhagta hai. Neeche aam high-impact events ki guide hai (ye live calendar nahi hai — asal date/time ke liye apna economic calendar check karein).</p>
-    <div class="newsitem"><span class="impact high">HIGH IMPACT</span> <b>FOMC / Fed Rate Decision (USA)</b><p class="small muted" style="margin-top:4px">Dollar, Gold aur BTC — teeno par sab se bara asar. Rate cut aam tor par Gold/BTC ke liye positive, rate hike negative. News ke 30 min pehle aur baad mein trade risky hoti hai.</p></div>
-    <div class="newsitem"><span class="impact high">HIGH IMPACT</span> <b>CPI — Inflation Data (USA)</b><p class="small muted" style="margin-top:4px">Inflation zyada aaye to Fed sakht rehta hai — Dollar mazboot, Gold par dabao. Kam aaye to Gold/BTC ko support milta hai.</p></div>
-    <div class="newsitem"><span class="impact high">HIGH IMPACT</span> <b>NFP — Jobs Data (USA, har month ka pehla Friday)</b><p class="small muted" style="margin-top:4px">Jobs zyada = economy mazboot = Dollar mazboot. NFP wale din EUR/USD aur Gold mein bari movement aati hai — signal ho bhi to size chhota rakhein.</p></div>
-    <div class="newsitem"><span class="impact med">MEDIUM</span> <b>ECB Rate Decision (Europe)</b><p class="small muted" style="margin-top:4px">EUR/USD par seedha asar. ECB ka rate faisla aur press conference Euro ko hila sakta hai.</p></div>
+    <p class="small muted">Do not open a new trade just before high-impact news. Guide only — not a live calendar.</p>
+    <div class="newsitem"><span class="impact high">HIGH IMPACT</span> <b>FOMC / Fed Rate Decision (USA)</b></div>
+    <div class="newsitem"><span class="impact high">HIGH IMPACT</span> <b>CPI — Inflation Data (USA)</b></div>
+    <div class="newsitem"><span class="impact high">HIGH IMPACT</span> <b>NFP — Jobs Data (USA)</b></div>
+    <div class="newsitem"><span class="impact med">MEDIUM</span> <b>ECB Rate Decision (Europe)</b></div>
     <div id="macroVerdict"></div>
   </div>
 
-  <!-- HOW TO USE -->
-  <div class="card">
-    <h2>Bot ko Exness ke saath kese istemal karein</h2>
-    <ul class="tight">
-      <li><b>Step 0:</b> Bot khulte hi machine <b>khud start</b> ho jati hai aur analysis foran aa jata hai — band karna ho ya dobara start karna ho to upar wala button dabain.</li>
-      <li><b>Step 1:</b> Yahan pair + timeframe chunein aur signal dekhein (BUY (LONG) / SELL (SHORT), Signal Score, Entry, SL, TP, aur Signal Valid timer).</li>
-      <li><b>Bolne Wala Analysis:</b> Signal ke neeche wale panel mein har pair ka poora analysis Roman Urdu mein likha aata hai — trend, support/resistance, signal, Entry/SL/TP aur wait condition. <b>🔊 Speaker ON</b> ho to naya BUY/SELL signal lock hote hi bot khud bol kar Entry, SL aur TP batayega; <b>“Poora Analysis bol kar sunain”</b> dabane par poora analysis bol kar sunayega. Awaz band karni ho to Speaker OFF dabain.</li>
-      <li><b>Early Warning:</b> Agar signal ke neeche <b>“⚠ SHORT / LONG hone ka khatra”</b> wali warning aaye to samjhein trend kamzor ho raha hai — ye reversal ka sirf chance hai, guarantee nahi. Aisi halat mein nayi trade na kholein, size chhota rakhein, aur timer khatam hone par naye signal ka intezar karein.</li>
-      <li><b>Liquidity Sweep + Trendline (video wala check):</b> Indicators wale hisse mein <b>“Liquidity Sweep · Liquidity Zone”</b> aur <b>“Trendline · Tirchhi Line”</b> do alag check hain, aur chart par liquidity zone ki dashed lines aur trendline khichi nazar aati hai. Usool wohi hai jo video mein tha: pehle price liquidity zone ke stops <b>sweep</b> kare aur candle wapas andar band ho, phir trendline ka rukh ya us ka <b>breakout</b> usi taraf mile — tab hi entry mazboot hoti hai. Sirf zone ke paas price aana sweep nahi hota, aur sirf trendline chhoona bhi signal nahi hota. Ye check har timeframe par chalta hai; video wala setup <b>5m</b> par tha, is liye 5m par ye sab se saaf nazar aata hai. Sweep/trendline bhi sirf ek vote hai — baqi indicators se takraye to NO TRADE hi behtar hai, aur ye bhi koi guarantee nahi hai.</li>
-      <li><b>Guardeer ICT Analysis (naya hisa):</b> Indicators ke neeche <b>“ICT Analysis — Guardeer ka system”</b> wala hisa dekhein — wahan <b>Bias</b>, <b>Market Structure (BOS/CHoCH)</b>, <b>Order Blocks</b>, <b>FVG</b>, <b>Liquidity Pools</b> aur <b>Premium/Discount</b> zone tafseel se aata hai, aur upar chart par order block aur FVG zones shaded nazar aate hain. ICT usool: bias ki taraf hi trade sochein, pehle liquidity sweep hone dein, phir price ke order block/FVG mein wapas aane aur structure ki tasdeeq par entry plan karein. ICT verdict signal engine ko ek vote bhi deta hai, lekin akela ICT bhi trade ki guarantee nahi — baqi indicators aur apni analysis se tasdeeq zaruri hai.</li>
-      <li><b>Step 2:</b> Lot Calculator se apne balance ke hisaab se lot size (risk 1–2%) nikalein.</li>
-      <li><b>Step 3:</b> Agar signal lena hai to <b>khud</b> MT5 / Exness app mein wohi Entry, SL aur TP lagain — bot khud trade nahi lagata.</li>
-      <li><b>Step 4:</b> SL/TP pehle se lagain — trade ko live dekh kar faisla badalna sab se bari ghalti hai.</li>
-      <li><b>Timeframe guide:</b> 1m sab se zyada noise wala hai; 15m behtar; 1h aur 1d ke signals sab se zyada reliable hote hain.</li>
-    </ul>
-    <p class="small muted">Note: Pakistan mein offshore forex/CFD trading par SBP ki pabandi ki khabrein hain aur SECP ke paas Exness ka licence nahi — apne mulk ke qanoon ka khud jaiza lein. 74–89% retail CFD accounts paisa haarte hain; sirf wohi paisa lagain jiska nuqsan bardasht ho sakay.</p>
-  </div>
+  <p class="small muted" style="margin-top:14px">Note: there are reports of restrictions on offshore forex/CFD trading in Pakistan, and Exness is not licensed by the SECP — check the law in your own country. 74–89% of retail CFD accounts lose money; only risk money you can afford to lose.</p>
 
-  <p class="foot">Exness Professional Bot — sirf taleem aur analysis ke liye. Koi bhi signal profit ki guarantee nahi hai.</p>
+  <p class="foot">Exness Professional Bot — for education and analysis only. No signal guarantees profit.</p>
 </div>
 
 <script>
@@ -772,7 +798,7 @@ function fetchTD(cb){
 }
 
 function loadData(manual){
-  $("feedNote").textContent="Data load ho raha hai…";
+  $("feedNote").textContent="Loading data…";
   if(PAIRS[curPair].live){
     fetchBTC(function(out){
       if(out && out.length>50){ candles=out; setFeed(true,false,"binance"); afterData(manual); }
@@ -814,36 +840,36 @@ function setFeed(isLive, fellBack, source){
   if(isLive==="liveprice"){
     feedMode="liveprice";
     b.className="badge liveprice"; b.textContent="● LIVE PRICE — DEMO ANALYSIS";
-    var srcTxt = curPair==="XAUUSD" ? "gold-api.com (bina key ke)" : curPair==="BTCUSD" ? "coinbase.com (bina key ke)" : "er-api.com (bina key ke)";
+    var srcTxt = curPair==="XAUUSD" ? "gold-api.com (no key)" : curPair==="BTCUSD" ? "coinbase.com (no key)" : "er-api.com (no key)";
     var tailTxt = curPair==="BTCUSD"
-      ? "Live candles (Binance / Kraken) har refresh par dobara try hoti rahengi — woh milte hi badge LIVE DATA ho jayega."
-      : "Poori live candles ke liye upar Twelve Data key lagain.";
-    $("feedNote").textContent="Price LIVE hai — "+srcTxt+" se har 60 second refresh hoti hai, aur wohi price hai jo Exness par trade lagti hai (sirf chhota sa spread ka farq ho sakta hai). Candles demo hain lekin isi live price par anchored hain, is liye Entry / SL / TP asal price ke aas paas bante hain. "+tailTxt;
-    if(sn){ sn.className="datanote liveprice"; sn.innerHTML="● <b>LIVE PRICE — DEMO ANALYSIS</b> — price asal live hai ("+fmt(liveSpot[curPair],dec())+"), candles / analysis demo hain lekin live price par anchored hain. Is liye Entry, SL, TP purani demo price par nahi, asal price ke aas paas bante hain."; }
+      ? "Live candles retried on every refresh."
+      : "Add a Twelve Data key above for full live candles.";
+    $("feedNote").textContent="Live price from "+srcTxt+" — refreshed every 60s. Candles are demo. "+tailTxt;
+    if(sn){ sn.className="datanote liveprice"; sn.innerHTML="● <b>LIVE PRICE — DEMO ANALYSIS</b> — price is live ("+fmt(liveSpot[curPair],dec())+"), candles are demo."; }
     return;
   }
   if(isLive && source==="twelvedata"){
     feedMode="live";
     b.className="badge live"; b.textContent="● LIVE DATA";
-    $("feedNote").textContent="Ye "+PAIRS[curPair].label+" ki LIVE market price hai (aap ki Twelve Data API key se) — poori live candles. Exness par is se chhota sa farq ho sakta hai kyunki har broker ka apna spread hota hai.";
-    if(sn){ sn.className="datanote live"; sn.innerHTML="● <b>LIVE DATA</b> — ye signal asal live candles (Twelve Data) par bana hai."; }
+    $("feedNote").textContent="LIVE market price (Twelve Data API key) — full live candles.";
+    if(sn){ sn.className="datanote live"; sn.innerHTML="● <b>LIVE DATA</b> — this signal is built on real live candles (Twelve Data)."; }
   }
   else if(isLive){
     feedMode="live";
     b.className="badge live"; b.textContent="● LIVE DATA · Live Feed";
-    $("feedNote").textContent="Ye BTC/USD ki live market price hai (Binance / Kraken public feed). Exness par is se chhota sa farq ho sakta hai kyunki har broker ka apna spread hota hai.";
-    if(sn){ sn.className="datanote live"; sn.innerHTML="● <b>LIVE DATA</b> — ye signal asal live candles (Binance / Kraken) par bana hai."; }
+    $("feedNote").textContent="Live market price (Binance / Kraken public feed).";
+    if(sn){ sn.className="datanote live"; sn.innerHTML="● <b>LIVE DATA</b> — this signal is built on real live candles (Binance / Kraken)."; }
   }
   else {
     feedMode="demo";
     b.className="badge demo"; b.textContent="DEMO / SAMPLE DATA";
-    $("feedNote").textContent=(fellBack?"Live price is waqt nahi mila, is liye ":"")+PAIRS[curPair].label+" par signal engine DEMO sample data par chal raha hai — live price wala connection dobara try hoga. Asal trade se pehle price Exness/MT5 par khud confirm karein.";
-    if(sn){ sn.className="datanote demo"; sn.innerHTML="⚠ <b>DEMO DATA</b> — live price is waqt nahi mila, ye signal demo data par hai. <b>Disclaimer:</b> Apni analysis bhi zaruri hai — signal par andha bharosa na karein. Gold/EUR ki live price bina key ke khud aati hai, aur poori live candles ke liye Twelve Data key lagain (BTC Binance / Kraken se live aata hai, price ka backup coinbase.com se)."; }
+    $("feedNote").textContent=(fellBack?"Live price unavailable — ":"")+"DEMO sample data. Confirm price on Exness/MT5 before trading.";
+    if(sn){ sn.className="datanote demo"; sn.innerHTML="⚠ <b>DEMO DATA</b> — live price unavailable; this signal is on demo data."; }
   }
 }
 function afterData(manual){
   drawChart(); updatePriceHead(); runAnalysis(false);
-  $("lastUpdate").textContent="Aakhri update: "+new Date().toLocaleTimeString("en-GB")+" · "+PAIRS[curPair].label+" · "+curTF;
+  $("lastUpdate").textContent="Last update: "+new Date().toLocaleTimeString("en-GB")+" · "+PAIRS[curPair].label+" · "+curTF;
   checkPaper();
 }
 
@@ -1033,7 +1059,7 @@ function liquidityCalc(){
   var atr=atrCalc(14)||price*0.002;
   var priorEnd=candles.length-4;
   var lookStart=Math.max(0,candles.length-50);
-  if(priorEnd<=lookStart+5) return {vote:"NEUTRAL", priorHigh:price+atr, priorLow:price-atr, sweptHigh:false, sweptLow:false, sweepHighLevel:null, sweepLowLevel:null, detail:"Liquidity check ke liye data kam hai"};
+  if(priorEnd<=lookStart+5) return {vote:"NEUTRAL", priorHigh:price+atr, priorLow:price-atr, sweptHigh:false, sweptLow:false, sweepHighLevel:null, sweepLowLevel:null, detail:"Not enough data for the liquidity check"};
   var prior=candles.slice(lookStart, priorEnd);
   var priorHigh=-Infinity, priorLow=Infinity;
   prior.forEach(function(k){ priorHigh=Math.max(priorHigh,k.h); priorLow=Math.min(priorLow,k.l); });
@@ -1062,17 +1088,17 @@ function liquidityCalc(){
   var vote="NEUTRAL", detail="";
   if(sweptLow && !sweptHigh){
     vote="LONG";
-    detail="SWEEP HO GAYA — price ne neeche wali liquidity "+fmt(sweepLowLevel,dec())+" ke stops saaf kiye aur candle wapas upar band hui (rejection wick). Sell-side liquidity saaf hone ke baad upar palatne ka ishara — LONG taraf vote.";
+    detail="SWEEP CONFIRMED — stops below "+fmt(sweepLowLevel,dec())+" cleared, candle closed back above. LONG vote.";
   } else if(sweptHigh && !sweptLow){
     vote="SHORT";
-    detail="SWEEP HO GAYA — price ne upar wali liquidity "+fmt(sweepHighLevel,dec())+" ke stops saaf kiye aur candle wapas neeche band hui (rejection wick). Buy-side liquidity saaf hone ke baad neeche palatne ka ishara — SHORT taraf vote.";
+    detail="SWEEP CONFIRMED — stops above "+fmt(sweepHighLevel,dec())+" cleared, candle closed back below. SHORT vote.";
   } else if(sweptHigh && sweptLow){
-    detail="Dono taraf sweep ke nishan mile — aapas mein takrao hai, is liye liquidity check NEUTRAL hai. Liquidity zone: upar "+fmt(priorHigh,dec())+" · neeche "+fmt(priorLow,dec())+".";
+    detail="Sweep signs on both sides — NEUTRAL. Zone: above "+fmt(priorHigh,dec())+" · below "+fmt(priorLow,dec())+".";
   } else {
     var dHigh=priorHigh-price, dLow=price-priorLow;
-    if(dHigh>0 && dHigh<0.7*atr) detail="Abhi sweep nahi hua — lekin price upar wali liquidity zone "+fmt(priorHigh,dec())+" ke bilkul qareeb hai. Wahan stops saaf karke price palat bhi sakta hai — zabardasti LONG na lein, sweep/rejection ka wait karein.";
-    else if(dLow>0 && dLow<0.7*atr) detail="Abhi sweep nahi hua — lekin price neeche wali liquidity zone "+fmt(priorLow,dec())+" ke bilkul qareeb hai. Wahan stops saaf karke price palat bhi sakta hai — zabardasti SHORT na lein, sweep/rejection ka wait karein.";
-    else detail="Abhi koi sweep nahi hua. Liquidity zone: upar "+fmt(priorHigh,dec())+" (is ke upar buy-side stops) · neeche "+fmt(priorLow,dec())+" (is ke neeche sell-side stops). Price in mein se kisi zone ko sweep kare aur wapas andar band ho to hi palatne ka ishara banta hai.";
+    if(dHigh>0 && dHigh<0.7*atr) detail="No sweep yet — price very close to upper zone "+fmt(priorHigh,dec())+".";
+    else if(dLow>0 && dLow<0.7*atr) detail="No sweep yet — price very close to lower zone "+fmt(priorLow,dec())+".";
+    else detail="No sweep yet. Zone: above "+fmt(priorHigh,dec())+" · below "+fmt(priorLow,dec())+".";
   }
   return {vote:vote, priorHigh:priorHigh, priorLow:priorLow, sweptHigh:sweptHigh, sweptLow:sweptLow, sweepHighLevel:sweepHighLevel, sweepLowLevel:sweepLowLevel, detail:detail};
 }
@@ -1085,7 +1111,7 @@ function trendlineCalc(){
   var price=candles[candles.length-1].c;
   var atr=atrCalc(14)||price*0.002;
   var sw=findSwingPoints(60,2);
-  if(sw.highs.length<2 || sw.lows.length<2) return {vote:"NEUTRAL", detail:"Trendline ke liye swing points kam hain — abhi wazeh trendline nahi bani", projRes:null, projSup:null, h1:null, h2:null, l1:null, l2:null, breakoutUp:false, breakoutDown:false};
+  if(sw.highs.length<2 || sw.lows.length<2) return {vote:"NEUTRAL", detail:"Not enough swing points for a trendline — no clear trendline yet", projRes:null, projSup:null, h1:null, h2:null, l1:null, l2:null, breakoutUp:false, breakoutDown:false};
   var h1=sw.highs[sw.highs.length-2], h2=sw.highs[sw.highs.length-1];
   var l1=sw.lows[sw.lows.length-2], l2=sw.lows[sw.lows.length-1];
   var lastIdx=candles.length-1;
@@ -1100,18 +1126,18 @@ function trendlineCalc(){
   var vote="NEUTRAL", detail="";
   if(breakoutUp){
     vote="LONG";
-    detail="TRENDLINE BREAKOUT — girti hui resistance trendline ("+fmt(projRes,dec())+") upar toot gayi hai. Neeche ki trendline palatne ka ishara — LONG taraf vote.";
+    detail="TRENDLINE BREAKOUT — resistance ("+fmt(projRes,dec())+") broke upward. LONG vote.";
   } else if(breakoutDown){
     vote="SHORT";
-    detail="TRENDLINE BREAKDOWN — uthti hui support trendline ("+fmt(projSup,dec())+") neeche toot gayi hai. Upar ki trendline palatne ka ishara — SHORT taraf vote.";
+    detail="TRENDLINE BREAKDOWN — support ("+fmt(projSup,dec())+") broke downward. SHORT vote.";
   } else if(rising && price>projSup){
     vote="LONG";
-    detail="Uptrend trendline — swing low aur swing high dono pehle se unche ban rahe hain. Support trendline ab "+fmt(projSup,dec())+" par hai aur price us ke upar hai — LONG taraf vote. Ye line toot jaye to vote palat jayega.";
+    detail="Uptrend trendline — support at "+fmt(projSup,dec())+", price above it. LONG vote.";
   } else if(falling && price<projRes){
     vote="SHORT";
-    detail="Downtrend trendline — swing high aur swing low dono pehle se neeche ban rahe hain. Resistance trendline ab "+fmt(projRes,dec())+" par hai aur price us ke neeche hai — SHORT taraf vote. Ye line upar toot jaye to vote palat jayega.";
+    detail="Downtrend trendline — resistance at "+fmt(projRes,dec())+", price below it. SHORT vote.";
   } else {
-    detail="Trendline mixed hai — support line ab "+fmt(projSup,dec())+" · resistance line ab "+fmt(projRes,dec())+" par hai, lekin dono ka rukh ek taraf wazeh nahi. Trendline tootne (breakout) ka wait karein.";
+    detail="Trendline mixed — support "+fmt(projSup,dec())+" · resistance "+fmt(projRes,dec())+".";
   }
   return {vote:vote, detail:detail, projRes:projRes, projSup:projSup, slopeHigh:slopeHigh, slopeLow:slopeLow, h1:h1, h2:h2, l1:l1, l2:l2, breakoutUp:breakoutUp, breakoutDown:breakoutDown, rising:rising, falling:falling};
 }
@@ -1122,22 +1148,22 @@ function trendlineCalc(){
    Liquidity pools = equal highs/lows. Verdict confluence score se banta hai — signals only. */
 function ictCalc(){
   var price=candles.length?candles[candles.length-1].c:0;
-  var out={vote:"NEUTRAL", bias:"NEUTRAL", biasText:"ICT ke liye data kam hai", structureText:"ICT ke liye data kam hai", obBull:null, obBear:null, fvgBull:null, fvgBear:null, obText:"—", fvgText:"—", liqText:"—", pdText:"—", zone:"", detail:"ICT check ke liye data kam hai", confluence:0, breakDir:null, breakType:null};
+  var out={vote:"NEUTRAL", bias:"NEUTRAL", biasText:"Not enough data for ICT", structureText:"Not enough data for ICT", obBull:null, obBear:null, fvgBull:null, fvgBear:null, obText:"—", fvgText:"—", liqText:"—", pdText:"—", zone:"", detail:"Not enough data for the ICT check", confluence:0, breakDir:null, breakType:null};
   if(candles.length<60) return out;
   var atr=atrCalc(14)||price*0.002;
   var sw=findSwingPoints(80,2);
   var H=sw.highs, L=sw.lows;
   /* --- Market structure trend: aakhri 2 swing high + 2 swing low --- */
-  var trend="MIXED", trendText="Structure mixed / range hai — swing high aur low ka koi wazeh silsila nahi bana";
+  var trend="MIXED", trendText="Mixed / ranging structure — swing highs and lows show no clear sequence";
   if(H.length>=2 && L.length>=2){
     var hPrev=H[H.length-2].price, hLast=H[H.length-1].price, lPrev=L[L.length-2].price, lLast=L[L.length-1].price;
-    if(hLast>hPrev && lLast>lPrev){ trend="UP"; trendText="Bullish structure — Higher High ("+fmt(hLast,dec())+") aur Higher Low ("+fmt(lLast,dec())+") ban rahe hain"; }
-    else if(hLast<hPrev && lLast<lPrev){ trend="DOWN"; trendText="Bearish structure — Lower High ("+fmt(hLast,dec())+") aur Lower Low ("+fmt(lLast,dec())+") ban rahe hain"; }
-    else if(hLast>hPrev && lLast<lPrev){ trendText="Structure expand ho raha hai (Higher High + Lower Low) — volatility barh rahi hai, rukh wazeh nahi"; }
-    else { trendText="Structure contract ho raha hai (Lower High + Higher Low) — range tight ho rahi hai, break ka wait karein"; }
+    if(hLast>hPrev && lLast>lPrev){ trend="UP"; trendText="Bullish structure — Higher High ("+fmt(hLast,dec())+") + Higher Low ("+fmt(lLast,dec())+")"; }
+    else if(hLast<hPrev && lLast<lPrev){ trend="DOWN"; trendText="Bearish structure — Lower High ("+fmt(hLast,dec())+") + Lower Low ("+fmt(lLast,dec())+")"; }
+    else if(hLast>hPrev && lLast<lPrev){ trendText="Structure expanding (Higher High + Lower Low)"; }
+    else { trendText="Structure contracting (Lower High + Higher Low)"; }
   }
   /* --- BOS / CHoCH: aakhri swing level ka candle close se tootna --- */
-  var breakDir=null, breakType=null, breakText="Abhi koi BOS/CHoCH nahi — price aakhri swing high/low ke darmiyan hai, break ka wait karein";
+  var breakDir=null, breakType=null, breakText="No BOS/CHoCH yet";
   if(H.length && L.length){
     var sh=H[H.length-1], slw=L[L.length-1];
     var bullBreak=false, bearBreak=false, bi;
@@ -1146,8 +1172,8 @@ function ictCalc(){
     if(bullBreak && !bearBreak) breakDir="LONG";
     else if(bearBreak && !bullBreak) breakDir="SHORT";
     else if(bullBreak && bearBreak) breakDir = sh.idx>slw.idx ? "LONG" : "SHORT";
-    if(breakDir==="LONG"){ breakType=(trend==="DOWN")?"CHoCH":"BOS"; breakText=breakType+" upar — price ne aakhri swing high "+fmt(sh.price,dec())+" ko close se paar kar diya"+(breakType==="CHoCH"?" — rukh neeche se upar palatne ka pehla ishara hai":" — bullish structure ki tasdeeq hai"); }
-    if(breakDir==="SHORT"){ breakType=(trend==="UP")?"CHoCH":"BOS"; breakText=breakType+" neeche — price ne aakhri swing low "+fmt(slw.price,dec())+" ko close se tor diya"+(breakType==="CHoCH"?" — rukh upar se neeche palatne ka pehla ishara hai":" — bearish structure ki tasdeeq hai"); }
+    if(breakDir==="LONG"){ breakType=(trend==="DOWN")?"CHoCH":"BOS"; breakText=breakType+" up — closed above last swing high "+fmt(sh.price,dec()); }
+    if(breakDir==="SHORT"){ breakType=(trend==="UP")?"CHoCH":"BOS"; breakText=breakType+" down — closed below last swing low "+fmt(slw.price,dec()); }
   }
   out.structureText=trendText+". "+breakText;
   out.breakDir=breakDir; out.breakType=breakType;
@@ -1191,15 +1217,15 @@ function ictCalc(){
   var eqHigh=null, eqLow=null, a;
   for(a=0;a<H.length-1;a++){ if(Math.abs(H[a+1].price-H[a].price)<0.25*atr) eqHigh=H[a+1].price; }
   for(a=0;a<L.length-1;a++){ if(Math.abs(L[a+1].price-L[a].price)<0.25*atr) eqLow=L[a+1].price; }
-  out.liqText=(eqHigh?("Equal highs "+fmt(eqHigh,dec())+" par liquidity pool hai — is ke upar stops jama hain. "):"")
-    +(eqLow?("Equal lows "+fmt(eqLow,dec())+" par liquidity pool hai — is ke neeche stops jama hain. "):"")
-    +(liq.sweptLow?"Neeche wali liquidity SWEEP ho chuki hai — stops saaf karke candle wapas upar band hui.":liq.sweptHigh?"Upar wali liquidity SWEEP ho chuki hai — stops saaf karke candle wapas neeche band hui.":"Abhi koi sweep nahi hua — liquidity zone upar "+fmt(liq.priorHigh,dec())+" · neeche "+fmt(liq.priorLow,dec())+".");
+  out.liqText=(eqHigh?("Equal highs at "+fmt(eqHigh,dec())+" — liquidity pool. "):"")
+    +(eqLow?("Equal lows at "+fmt(eqLow,dec())+" — liquidity pool. "):"")
+    +(liq.sweptLow?"Lower liquidity SWEPT.":liq.sweptHigh?"Upper liquidity SWEPT.":"No sweep yet — liquidity zone above "+fmt(liq.priorHigh,dec())+" · below "+fmt(liq.priorLow,dec())+".");
   /* --- Premium / Discount: dealing range mein price ki jagah --- */
   var seg=candles.slice(-50), rHi=-Infinity, rLo=Infinity;
   seg.forEach(function(k){ rHi=Math.max(rHi,k.h); rLo=Math.min(rLo,k.l); });
   var eq=(rHi+rLo)/2, pos=(price-rLo)/((rHi-rLo)||1);
   out.zone = pos<0.5 ? "DISCOUNT" : "PREMIUM";
-  out.pdText="Dealing range "+fmt(rLo,dec())+" – "+fmt(rHi,dec())+" · Equilibrium (beech) "+fmt(eq,dec())+" · Price range ke "+Math.round(pos*100)+"% par hai — "+(out.zone==="DISCOUNT"?"DISCOUNT zone: ICT mein yahan se LONG dhoondte hain (sasta ilaqa)":"PREMIUM zone: ICT mein yahan se SHORT dhoondte hain (mehnga ilaqa)");
+  out.pdText="Dealing range "+fmt(rLo,dec())+" – "+fmt(rHi,dec())+" · Equilibrium "+fmt(eq,dec())+" · Price at "+Math.round(pos*100)+"% — "+out.zone+" zone";
   /* --- Bias: structure + break + EMA 50 --- */
   var closes=candles.map(function(k){return k.c;});
   var e50=emaSeries(closes,50), nn=closes.length-1;
@@ -1208,25 +1234,25 @@ function ictCalc(){
   if(breakDir==="LONG") bScore+=2; else if(breakDir==="SHORT") bScore-=2;
   if(price>e50[nn]) bScore+=1; else if(price<e50[nn]) bScore-=1;
   out.bias = bScore>=2 ? "BULLISH" : bScore<=-2 ? "BEARISH" : "NEUTRAL";
-  out.biasText="ICT Bias "+out.bias+" hai — "+(out.bias==="BULLISH"?"bara rukh upar hai; ICT mein sirf LONG setups dhoondte hain (discount zone + bullish order block / FVG par)":out.bias==="BEARISH"?"bara rukh neeche hai; ICT mein sirf SHORT setups dhoondte hain (premium zone + bearish order block / FVG par)":"bara rukh wazeh nahi — structure, break aur EMA 50 aapas mein mutafiq nahi, is liye ICT trade ka wait karein")+". (Structure + BOS/CHoCH + EMA 50 se bana hai)";
+  out.biasText="ICT Bias: "+out.bias;
   /* --- Verdict: confluence score --- */
   var vScore=0, pts=[];
   if(out.bias==="BULLISH"){ vScore+=2; pts.push("bias bullish"); } else if(out.bias==="BEARISH"){ vScore-=2; pts.push("bias bearish"); }
-  if(breakDir==="LONG"){ vScore+=2; pts.push(breakType+" upar"); } else if(breakDir==="SHORT"){ vScore-=2; pts.push(breakType+" neeche"); }
-  if(liq.sweptLow){ vScore+=1.5; pts.push("neeche liquidity sweep ho gaya"); } else if(liq.sweptHigh){ vScore-=1.5; pts.push("upar liquidity sweep ho gaya"); }
+  if(breakDir==="LONG"){ vScore+=2; pts.push(breakType+" up"); } else if(breakDir==="SHORT"){ vScore-=2; pts.push(breakType+" down"); }
+  if(liq.sweptLow){ vScore+=1.5; pts.push("Lower liquidity sweep"); } else if(liq.sweptHigh){ vScore-=1.5; pts.push("Upper liquidity sweep"); }
   function nearBull(z){ return z && price>=z.bottom-0.3*atr && price<=z.top+0.7*atr; }
   function nearBear(z){ return z && price<=z.top+0.3*atr && price>=z.bottom-0.7*atr; }
-  if(out.obBull && nearBull(out.obBull)){ vScore+=1; pts.push("price bullish order block ke paas hai"); }
-  if(out.fvgBull && nearBull(out.fvgBull)){ vScore+=1; pts.push("price bullish FVG ke paas hai"); }
-  if(out.obBear && nearBear(out.obBear)){ vScore-=1; pts.push("price bearish order block ke paas hai"); }
-  if(out.fvgBear && nearBear(out.fvgBear)){ vScore-=1; pts.push("price bearish FVG ke paas hai"); }
-  if(out.zone==="DISCOUNT" && vScore>0){ vScore+=0.5; pts.push("discount zone LONG ke haq mein hai"); }
-  if(out.zone==="PREMIUM" && vScore<0){ vScore-=0.5; pts.push("premium zone SHORT ke haq mein hai"); }
+  if(out.obBull && nearBull(out.obBull)){ vScore+=1; pts.push("price is near a bullish order block"); }
+  if(out.fvgBull && nearBull(out.fvgBull)){ vScore+=1; pts.push("price is near a bullish FVG"); }
+  if(out.obBear && nearBear(out.obBear)){ vScore-=1; pts.push("price is near a bearish order block"); }
+  if(out.fvgBear && nearBear(out.fvgBear)){ vScore-=1; pts.push("price is near a bearish FVG"); }
+  if(out.zone==="DISCOUNT" && vScore>0){ vScore+=0.5; pts.push("discount zone favours LONG"); }
+  if(out.zone==="PREMIUM" && vScore<0){ vScore-=0.5; pts.push("premium zone favours SHORT"); }
   out.confluence=Math.abs(vScore);
   out.vote = vScore>=3 ? "LONG" : vScore<=-3 ? "SHORT" : "NEUTRAL";
-  out.obText=(out.obBull?("Bullish OB "+fmt(out.obBull.bottom,dec())+" – "+fmt(out.obBull.top,dec())):"Bullish order block nahi mila")+" · "+(out.obBear?("Bearish OB "+fmt(out.obBear.bottom,dec())+" – "+fmt(out.obBear.top,dec())):"Bearish order block nahi mila")+" — zones chart par shaded nazar aate hain; price zone mein wapas aaye to wahan se reaction ICT entry ka ishara hota hai";
-  out.fvgText=(out.fvgBull?("Bullish FVG "+fmt(out.fvgBull.bottom,dec())+" – "+fmt(out.fvgBull.top,dec())):"Bullish FVG nahi")+" · "+(out.fvgBear?("Bearish FVG "+fmt(out.fvgBear.bottom,dec())+" – "+fmt(out.fvgBear.top,dec())):"Bearish FVG nahi")+" — FVG woh khali gap hai jahan price tez guzra tha; price aksar is gap ko bharne wapas aata hai";
-  out.detail="Bias "+out.bias+" · "+out.structureText+" · "+(out.obBull?("Bullish OB "+fmt(out.obBull.bottom,dec())+"–"+fmt(out.obBull.top,dec())):"Bullish OB nahi")+" · "+(out.fvgBull?("Bullish FVG "+fmt(out.fvgBull.bottom,dec())+"–"+fmt(out.fvgBull.top,dec())):"Bullish FVG nahi")+" · "+(out.vote==="NEUTRAL"?("ICT confluence abhi kam hai"+(pts.length?(" ("+pts.join(", ")+")"):"")+" — verdict NEUTRAL"):("ICT verdict "+out.vote+" — confluence: "+pts.join(", ")));
+  out.obText=(out.obBull?("Bullish OB "+fmt(out.obBull.bottom,dec())+" – "+fmt(out.obBull.top,dec())):"No bullish order block found")+" · "+(out.obBear?("Bearish OB "+fmt(out.obBear.bottom,dec())+" – "+fmt(out.obBear.top,dec())):"No bearish order block found")+"";
+  out.fvgText=(out.fvgBull?("Bullish FVG "+fmt(out.fvgBull.bottom,dec())+" – "+fmt(out.fvgBull.top,dec())):"No bullish FVG")+" · "+(out.fvgBear?("Bearish FVG "+fmt(out.fvgBear.bottom,dec())+" – "+fmt(out.fvgBear.top,dec())):"No bearish FVG")+"";
+  out.detail="Bias "+out.bias+" · "+out.structureText+" · "+(out.obBull?("Bullish OB "+fmt(out.obBull.bottom,dec())+"–"+fmt(out.obBull.top,dec())):"No bullish OB")+" · "+(out.fvgBull?("Bullish FVG "+fmt(out.fvgBull.bottom,dec())+"–"+fmt(out.fvgBull.top,dec())):"No bullish FVG")+" · "+(out.vote==="NEUTRAL"?("ICT confluence low"+(pts.length?(" ("+pts.join(", ")+")"):"")+" — verdict NEUTRAL"):("ICT verdict "+out.vote+" — confluence: "+pts.join(", ")));
   return out;
 }
 function analyze(){
@@ -1238,13 +1264,13 @@ function analyze(){
   inds.push({name:"Trend · EMA 20/50", val:"Price "+fmt(price,dec())+" · EMA20 "+fmt(e20[n],dec())+" · EMA50 "+fmt(e50[n],dec()), vote:emaDir, w:2});
   /* RSI */
   var r=rsiCalc(closes);
-  inds.push({name:"RSI (14)", val:"RSI = "+r.toFixed(1)+(r>70?" · Overbought — ehtiyat":r<30?" · Oversold — bounce mumkin":" · Normal zone"), vote: r>=55?"LONG":r<=45?"SHORT":"NEUTRAL", w:1});
+  inds.push({name:"RSI (14)", val:"RSI = "+r.toFixed(1)+(r>70?" · Overbought":r<30?" · Oversold":" · Normal"), vote: r>=55?"LONG":r<=45?"SHORT":"NEUTRAL", w:1});
   /* MACD */
   var m=macdCalc(closes);
   inds.push({name:"MACD (12,26,9)", val:"MACD "+m.macd.toFixed(dec())+" · Signal "+m.signal.toFixed(dec())+" · Histogram "+(m.hist>=0?"+":"")+m.hist.toFixed(dec()), vote: m.hist>0?"LONG":m.hist<0?"SHORT":"NEUTRAL", w:2});
   /* Supertrend */
   var st=supertrendCalc();
-  inds.push({name:"Supertrend (10,3)", val:"Line "+fmt(st.line,dec())+" · Price line ke "+(price>=st.line?"upar (bullish)":"neeche (bearish)"), vote: price>=st.line?"LONG":"SHORT", w:2});
+  inds.push({name:"Supertrend (10,3)", val:"Line "+fmt(st.line,dec())+" · Price "+(price>=st.line?"above (bullish)":"below (bearish)"), vote: price>=st.line?"LONG":"SHORT", w:2});
   /* Ichimoku */
   var ich=ichimokuCalc();
   inds.push({name:"Ichimoku Cloud", val:"Tenkan "+fmt(ich.tenkan,dec())+" · Kijun "+fmt(ich.kijun,dec())+" · Cloud "+fmt(ich.cloudBot,dec())+" – "+fmt(ich.cloudTop,dec()), vote:ich.dir, w:2});
@@ -1253,30 +1279,30 @@ function analyze(){
   inds.push({name:"CCI (20)", val:"CCI = "+cci.toFixed(0)+(cci>100?" · Strong bullish momentum":cci<-100?" · Strong bearish momentum":" · Normal"), vote: cci>50?"LONG":cci<-50?"SHORT":"NEUTRAL", w:1});
   /* MFI */
   var mfi=mfiCalc();
-  inds.push({name:"MFI · Money Flow (14)", val:"MFI = "+mfi.toFixed(1)+(mfi>80?" · Overbought":mfi<20?" · Oversold":" · Paisa flow normal"), vote: mfi>=55?"LONG":mfi<=45?"SHORT":"NEUTRAL", w:1});
+  inds.push({name:"MFI · Money Flow (14)", val:"MFI = "+mfi.toFixed(1)+(mfi>80?" · Overbought":mfi<20?" · Oversold":" · Normal"), vote: mfi>=55?"LONG":mfi<=45?"SHORT":"NEUTRAL", w:1});
   /* Pivot */
   var pv=pivotCalc();
-  inds.push({name:"Pivot Points", val:"Pivot "+fmt(pv.pp,dec())+" · R1 "+fmt(pv.r1,dec())+" · S1 "+fmt(pv.s1,dec())+" · Price pivot ke "+(price>pv.pp?"upar":"neeche"), vote: price>pv.pp?"LONG":"SHORT", w:1});
+  inds.push({name:"Pivot Points", val:"Pivot "+fmt(pv.pp,dec())+" · R1 "+fmt(pv.r1,dec())+" · S1 "+fmt(pv.s1,dec())+" · Price "+(price>pv.pp?"above":"below"), vote: price>pv.pp?"LONG":"SHORT", w:1});
   /* Fibonacci */
   var fb=fibCalc();
-  inds.push({name:"Fibonacci Retracement", val:"Range "+fmt(fb.lo,dec())+" – "+fmt(fb.hi,dec())+" · Price range ke "+(fb.pos*100).toFixed(0)+"% par · 38.2% = "+fmt(fb.f382,dec())+" · 61.8% = "+fmt(fb.f618,dec()), vote: (fb.uptrend && fb.pos>0.382)?"LONG":(!fb.uptrend && fb.pos<0.618)?"SHORT":"NEUTRAL", w:1});
+  inds.push({name:"Fibonacci Retracement", val:"Range "+fmt(fb.lo,dec())+" – "+fmt(fb.hi,dec())+" · Price at "+(fb.pos*100).toFixed(0)+"% of range · 38.2% = "+fmt(fb.f382,dec())+" · 61.8% = "+fmt(fb.f618,dec()), vote: (fb.uptrend && fb.pos>0.382)?"LONG":(!fb.uptrend && fb.pos<0.618)?"SHORT":"NEUTRAL", w:1});
   /* Smart Money (structure) */
   var recent=candles.slice(-12), older=candles.slice(-24,-12);
   var rHi=Math.max.apply(null,recent.map(function(k){return k.h;})), oHi=Math.max.apply(null,older.map(function(k){return k.h;}));
   var rLo=Math.min.apply(null,recent.map(function(k){return k.l;})), oLo=Math.min.apply(null,older.map(function(k){return k.l;}));
   var smDir = (rHi>oHi && rLo>oLo) ? "LONG" : (rHi<oHi && rLo<oLo) ? "SHORT" : "NEUTRAL";
-  inds.push({name:"Smart Money · Structure (BOS)", val: smDir==="LONG"?"Higher High + Higher Low — bullish structure":smDir==="SHORT"?"Lower High + Lower Low — bearish structure":"Range / sideways structure — koi wazeh break nahi", vote:smDir, w:2});
+  inds.push({name:"Smart Money · Structure (BOS)", val: smDir==="LONG"?"Higher High + Higher Low — bullish structure":smDir==="SHORT"?"Lower High + Lower Low — bearish structure":"Range / sideways structure — no clear break", vote:smDir, w:2});
   /* Price Action */
   var last=candles[candles.length-1], prev=candles[candles.length-2];
   var engulf = (last.c>last.o && prev.c<prev.o && last.c>prev.o && last.o<prev.c) ? "LONG" : (last.c<last.o && prev.c>prev.o && last.c<prev.o && last.o>prev.c) ? "SHORT" : "NEUTRAL";
   var bodyR = Math.abs(last.c-last.o)/((last.h-last.l)||1);
-  inds.push({name:"Price Action · Candle", val: engulf==="LONG"?"Bullish Engulfing candle bani hai":engulf==="SHORT"?"Bearish Engulfing candle bani hai":"Aakhri candle body "+(bodyR*100).toFixed(0)+"% — "+(bodyR>0.6?"strong candle":"kamzor / indecision candle"), vote:engulf!=="NEUTRAL"?engulf:(bodyR>0.6?(last.c>last.o?"LONG":"SHORT"):"NEUTRAL"), w:1});
+  inds.push({name:"Price Action · Candle", val: engulf==="LONG"?"Bullish Engulfing":engulf==="SHORT"?"Bearish Engulfing":"Body "+(bodyR*100).toFixed(0)+"% — "+(bodyR>0.6?"strong":"weak"), vote:engulf!=="NEUTRAL"?engulf:(bodyR>0.6?(last.c>last.o?"LONG":"SHORT"):"NEUTRAL"), w:1});
   /* Liquidity Sweep — video wala check: zone sweep + wapas band hona */
   var liq=liquidityCalc();
   inds.push({name:"Liquidity Sweep · Liquidity Zone", val:liq.detail, vote:liq.vote, w:2});
   /* Trendline — tirchhi line ka rukh + breakout */
   var tl=trendlineCalc();
-  inds.push({name:"Trendline · Tirchhi Line", val:tl.detail, vote:tl.vote, w:2});
+  inds.push({name:"Trendline", val:tl.detail, vote:tl.vote, w:2});
   /* Guardeer ICT — bias + structure (BOS/CHoCH) + order block + FVG + liquidity ki confluence */
   var ict=ictCalc();
   inds.push({name:"Guardeer ICT · Bias + OB + FVG", val:ict.detail, vote:ict.vote, w:2});
@@ -1295,20 +1321,20 @@ function computeLevels(dir){
     var res=Math.min(pv.r1>price?pv.r1:Infinity, fb.hi>price?fb.hi:Infinity);
     if(res!==Infinity){
       tp=res-0.1*atr; /* resistance se thora pehle — candle aksar level chhoone se pehle palat jati hai */
-      basis="TP1 sab se qareeb resistance "+fmt(res,dec())+" se thora pehle rakha hai";
-      if(tp-price<0.5*atr){ tp=price+0.8*atr; basis="Resistance bohat hi qareeb thi, is liye TP1 0.8×ATR par rakha hai"; }
-      else if(tp-price>1.5*atr){ tp=price+1.2*atr; basis="Sab se qareeb resistance "+fmt(res,dec())+" bohat door hai, is liye TP1 us se pehle 1.2×ATR par rakha hai"; }
-    } else { tp=price+1.0*atr; basis="Upar qareeb koi resistance nahi mili, is liye TP1 1×ATR par rakha hai"; }
+      basis="TP1 is placed just before the nearest resistance "+fmt(res,dec());
+      if(tp-price<0.5*atr){ tp=price+0.8*atr; basis="Resistance was very close, so TP1 is placed at 0.8×ATR"; }
+      else if(tp-price>1.5*atr){ tp=price+1.2*atr; basis="The nearest resistance "+fmt(res,dec())+" is far away, so TP1 is placed before it at 1.2×ATR"; }
+    } else { tp=price+1.0*atr; basis="No nearby resistance above, so TP1 is placed at 1×ATR"; }
     return {entry:price, sl:price-slDist, tp:tp, atr:atr, slDist:slDist, tpDist:tp-price, basis:basis};
   }
   if(dir==="SHORT"){
     var sup=Math.max(pv.s1<price?pv.s1:-Infinity, fb.lo<price?fb.lo:-Infinity);
     if(sup!==-Infinity){
       tp=sup+0.1*atr; /* support se thora pehle — candle aksar level chhoone se pehle palat jati hai */
-      basis="TP1 sab se qareeb support "+fmt(sup,dec())+" se thora pehle rakha hai";
-      if(price-tp<0.5*atr){ tp=price-0.8*atr; basis="Support bohat hi qareeb thi, is liye TP1 0.8×ATR par rakha hai"; }
-      else if(price-tp>1.5*atr){ tp=price-1.2*atr; basis="Sab se qareeb support "+fmt(sup,dec())+" bohat door hai, is liye TP1 us se pehle 1.2×ATR par rakha hai"; }
-    } else { tp=price-1.0*atr; basis="Neeche qareeb koi support nahi mili, is liye TP1 1×ATR par rakha hai"; }
+      basis="TP1 is placed just before the nearest support "+fmt(sup,dec());
+      if(price-tp<0.5*atr){ tp=price-0.8*atr; basis="Support was very close, so TP1 is placed at 0.8×ATR"; }
+      else if(price-tp>1.5*atr){ tp=price-1.2*atr; basis="The nearest support "+fmt(sup,dec())+" is far away, so TP1 is placed before it at 1.2×ATR"; }
+    } else { tp=price-1.0*atr; basis="No nearby support below, so TP1 is placed at 1×ATR"; }
     return {entry:price, sl:price+slDist, tp:tp, atr:atr, slDist:slDist, tpDist:price-tp, basis:basis};
   }
   return {entry:price, sl:price-slDist, tp:price+atr, atr:atr, slDist:slDist, tpDist:atr, basis:""};
@@ -1330,7 +1356,7 @@ function showTimer(remainMs, dir){
   t.classList.add("show");
   var label = dir==="LONG" ? "BUY (LONG)" : dir==="SHORT" ? "SELL (SHORT)" : dir;
   $("timerVal").textContent="Signal valid: "+fmtCountdown(remainMs);
-  $("timerNote").textContent="Ye "+label+" signal 5 minute tak locked hai — is doran signal flip nahi hoga. Timer khatam hote hi naya analysis hoga. Ye sirf signal ki validity hai, price ki movement ki guarantee nahi.";
+  $("timerNote").textContent="This "+label+" signal stays locked for 5 minutes.";
   var b=$("lockBadge");
   b.style.display="inline-block";
   b.textContent="🔒 SIGNAL LOCK · "+fmtCountdown(remainMs);
@@ -1360,25 +1386,25 @@ function computeReversalWarning(dir){
   var rHi=Math.max.apply(null,recent.map(function(k){return k.h;})), oHi=Math.max.apply(null,older.map(function(k){return k.h;}));
   var rLo=Math.min.apply(null,recent.map(function(k){return k.l;})), oLo=Math.min.apply(null,older.map(function(k){return k.l;}));
   if(dir==="LONG"){
-    if(rHi>oHi && rsiNow<rsiOlder-2) add(2,"Bearish divergence — price nayi unchai par lekin RSI pehle se neeche hai");
-    if(((rsiPrev>=70||rsiNow>=68) && rsiNow<rsiPrev-1)) add(2,"RSI overbought ("+rsiNow.toFixed(0)+") se neeche mud raha hai");
-    else if(rsiNow<rsiPrev-3 && rsiNow>=55) add(1,"RSI tezi se neeche gir raha hai ("+rsiNow.toFixed(0)+")");
-    if(histPrev>0 && histNow>0 && histNow<histPrev*0.85) add(1,"MACD histogram chhota ho raha hai — bullish momentum kamzor");
-    else if(histPrev>=0 && histNow<0) add(2,"MACD histogram negative ho gaya hai — momentum palat raha hai");
-    else if(histOlder!=null && histNow>0 && histNow<histOlder*0.6) add(1,"MACD histogram pehle se bohat chhota — taqat khatam ho rahi hai");
+    if(rHi>oHi && rsiNow<rsiOlder-2) add(2,"Bearish divergence — new high, RSI lower");
+    if(((rsiPrev>=70||rsiNow>=68) && rsiNow<rsiPrev-1)) add(2,"RSI turning down from overbought ("+rsiNow.toFixed(0)+")");
+    else if(rsiNow<rsiPrev-3 && rsiNow>=55) add(1,"RSI falling fast ("+rsiNow.toFixed(0)+")");
+    if(histPrev>0 && histNow>0 && histNow<histPrev*0.85) add(1,"MACD histogram shrinking — bullish momentum weak");
+    else if(histPrev>=0 && histNow<0) add(2,"MACD histogram negative — momentum reversing");
+    else if(histOlder!=null && histNow>0 && histNow<histOlder*0.6) add(1,"MACD histogram much smaller — strength fading");
     var dR1=pv.r1-price;
-    if(dR1>0 && dR1<0.6*atr) add(1,"Price Pivot R1 resistance ("+fmt(pv.r1,dec())+") ke bohat qareeb hai");
-    else { var dHi=fb.hi-price; if(dHi>0 && dHi<0.6*atr) add(1,"Price is range ki top / Fibonacci resistance ke bohat qareeb hai"); }
+    if(dR1>0 && dR1<0.6*atr) add(1,"Price near Pivot R1 resistance ("+fmt(pv.r1,dec())+")");
+    else { var dHi=fb.hi-price; if(dHi>0 && dHi<0.6*atr) add(1,"Price near range top / Fibonacci resistance"); }
   } else {
-    if(rLo<oLo && rsiNow>rsiOlder+2) add(2,"Bullish divergence — price nayi nichai par lekin RSI pehle se upar hai");
-    if(((rsiPrev<=30||rsiNow<=32) && rsiNow>rsiPrev+1)) add(2,"RSI oversold ("+rsiNow.toFixed(0)+") se upar mud raha hai");
-    else if(rsiNow>rsiPrev+3 && rsiNow<=45) add(1,"RSI tezi se upar uth raha hai ("+rsiNow.toFixed(0)+")");
-    if(histPrev<0 && histNow<0 && Math.abs(histNow)<Math.abs(histPrev)*0.85) add(1,"MACD histogram chhota ho raha hai — bearish momentum kamzor");
-    else if(histPrev<=0 && histNow>0) add(2,"MACD histogram positive ho gaya hai — momentum palat raha hai");
-    else if(histOlder!=null && histNow<0 && Math.abs(histNow)<Math.abs(histOlder)*0.6) add(1,"MACD histogram pehle se bohat chhota — bearish taqat khatam ho rahi hai");
+    if(rLo<oLo && rsiNow>rsiOlder+2) add(2,"Bullish divergence — new low, RSI higher");
+    if(((rsiPrev<=30||rsiNow<=32) && rsiNow>rsiPrev+1)) add(2,"RSI turning up from oversold ("+rsiNow.toFixed(0)+")");
+    else if(rsiNow>rsiPrev+3 && rsiNow<=45) add(1,"RSI rising fast ("+rsiNow.toFixed(0)+")");
+    if(histPrev<0 && histNow<0 && Math.abs(histNow)<Math.abs(histPrev)*0.85) add(1,"MACD histogram shrinking — bearish momentum weak");
+    else if(histPrev<=0 && histNow>0) add(2,"MACD histogram positive — momentum reversing");
+    else if(histOlder!=null && histNow<0 && Math.abs(histNow)<Math.abs(histOlder)*0.6) add(1,"MACD histogram much smaller — bearish strength fading");
     var dS1=price-pv.s1;
-    if(dS1>0 && dS1<0.6*atr) add(1,"Price Pivot S1 support ("+fmt(pv.s1,dec())+") ke bohat qareeb hai");
-    else { var dLo=price-fb.lo; if(dLo>0 && dLo<0.6*atr) add(1,"Price is range ki bottom / Fibonacci support ke bohat qareeb hai"); }
+    if(dS1>0 && dS1<0.6*atr) add(1,"Price near Pivot S1 support ("+fmt(pv.s1,dec())+")");
+    else { var dLo=price-fb.lo; if(dLo>0 && dLo<0.6*atr) add(1,"Price near range bottom / Fibonacci support"); }
   }
   if(weight<2) return null;
   return {against:(dir==="LONG"?"SHORT":"LONG"), reasons:reasons.slice(0,2), weight:weight};
@@ -1390,12 +1416,12 @@ function renderReversalWarning(signalDir){
   try{ w=computeReversalWarning(signalDir); }catch(e){ w=null; }
   if(!w){ hideReversalWarning(); return; }
   var title = signalDir==="LONG"
-    ? "⚠ SHORT hone ka khatra — LONG kamzor ho rahi hai"
-    : "⚠ LONG hone ka khatra — SHORT kamzor ho rahi hai";
+    ? "⚠ SHORT risk — LONG is weakening"
+    : "⚠ LONG risk — SHORT is weakening";
   var reasonText = w.reasons.join(" · ");
   box.innerHTML='<div class="rw-title">'+title+'</div>'
     +'<div class="rw-reasons"><b>Wajah:</b> '+reasonText+'</div>'
-    +'<div class="rw-honest">Pehli warning hai, reversal ka <b>chance</b> hai — <b>guarantee nahi</b>, ye mustaqbil ki pakki khabar nahi hai. Signal abhi 5-minute lock mein waisa hi rahega; flip sirf timer khatam hone par naye analysis se hoga. Ehtiyat karein — nayi trade ya bara size lene se pehle dobara sochein.</div>';
+    +'<div class="rw-honest">Early warning only — a reversal is possible, not guaranteed.</div>';
   box.style.display="block";
 }
 function tickTimer(){
@@ -1406,12 +1432,12 @@ function tickTimer(){
     /* Lock khatam — purana signal khatam, fresh data par naya analysis */
     lastSignal=null;
     hideTimer(); hideReversalWarning(); hideChance();
-    $("lockNote").innerHTML="⏱ <b>Signal ka 5 minute lock khatam</b> — naya analysis chal raha hai…";
+    $("lockNote").innerHTML="⏱ <b>Signal's 5-minute lock has ended</b> — running a new analysis…";
     loadData(false);
     return;
   }
   showTimer(remain, lastSignal.dir);
-  $("lockNote").innerHTML="🔒 <b>Signal valid: "+fmtCountdown(remain)+"</b> — ye signal <b>"+(lastSignal.dir==="LONG"?"BUY (LONG)":"SELL (SHORT)")+"</b> 5 minute tak locked hai, is doran flip nahi hoga. Timer khatam hote hi naya analysis hoga. <b>Note:</b> ye timer sirf signal ki validity hai — ye guarantee NAHI hai ke price 5 minute tak isi direction mein jayegi.";
+  $("lockNote").innerHTML="🔒 <b>Signal valid: "+fmtCountdown(remain)+"</b> — this signal <b>"+(lastSignal.dir==="LONG"?"BUY (LONG)":"SELL (SHORT)")+"</b> stays locked for 5 minutes.";
 }
 /* ============ CHANCE — analysis-based, Signal Score se ============ */
 function buildChanceReasons(dir, inds){
@@ -1423,67 +1449,67 @@ function buildChanceReasons(dir, inds){
   var dirCount=0, oppCount=0;
   inds.forEach(function(x){ if(x.vote===dir) dirCount++; if(dir!=="NO TRADE" && x.vote!=="NEUTRAL" && x.vote!==dir) oppCount++; });
   if(dir==="LONG" || dir==="SHORT"){
-    reasons.push(total+" mein se "+dirCount+" indicators "+dir+" bol rahe hain");
+    reasons.push(dirCount+"/"+total+" indicators say "+dir);
   }
   /* RSI — asal computed value */
   try{
     var r=rsiCalc(closes);
-    if(dir==="SHORT" && r>=68) reasons.push("RSI "+r.toFixed(0)+" — overbought hai, neeche aane ke chance zyada hain");
-    else if(dir==="SHORT" && r<=45) reasons.push("RSI "+r.toFixed(0)+" — momentum neeche ki taraf hai");
-    else if(dir==="LONG" && r<=32) reasons.push("RSI "+r.toFixed(0)+" — oversold hai, upar bounce ke chance hain");
-    else if(dir==="LONG" && r>=55) reasons.push("RSI "+r.toFixed(0)+" — momentum upar ki taraf hai");
-    else if(dir==="NO TRADE") reasons.push("RSI "+r.toFixed(0)+" — na overbought, na oversold, wazeh chance nahi");
+    if(dir==="SHORT" && r>=68) reasons.push("RSI "+r.toFixed(0)+" — overbought");
+    else if(dir==="SHORT" && r<=45) reasons.push("RSI "+r.toFixed(0)+" — momentum down");
+    else if(dir==="LONG" && r<=32) reasons.push("RSI "+r.toFixed(0)+" — oversold");
+    else if(dir==="LONG" && r>=55) reasons.push("RSI "+r.toFixed(0)+" — momentum up");
+    else if(dir==="NO TRADE") reasons.push("RSI "+r.toFixed(0)+" — neutral");
   }catch(e){}
   /* MACD — asal histogram */
   try{
     var mc=macdCalc(closes);
-    if(dir==="SHORT" && mc.hist<0) reasons.push("MACD neeche mur raha hai — histogram negative hai");
-    else if(dir==="LONG" && mc.hist>0) reasons.push("MACD upar mur raha hai — histogram positive hai");
-    else if(dir==="NO TRADE" && mc.hist!==0) reasons.push("MACD histogram "+(mc.hist>0?"positive":"negative")+" hai lekin baqi indicators mutafiq nahi");
+    if(dir==="SHORT" && mc.hist<0) reasons.push("MACD turning down — histogram negative");
+    else if(dir==="LONG" && mc.hist>0) reasons.push("MACD turning up — histogram positive");
+    else if(dir==="NO TRADE" && mc.hist!==0) reasons.push("MACD histogram "+(mc.hist>0?"positive":"negative")+" — indicators disagree");
   }catch(e){}
   /* Pivot / Resistance-Support — asal levels */
   try{
     var pv=pivotCalc(); var atr=atrCalc(14)||price*0.002;
     if(dir==="SHORT"){
       var dR1=Math.abs(pv.r1-price);
-      if(price<pv.pp) reasons.push("Price pivot "+fmt(pv.pp,dec())+" se neeche hai — sellers control mein hain");
-      else if(dR1<0.8*atr) reasons.push("Price resistance "+fmt(pv.r1,dec())+" ke qareeb hai — wahan se neeche palatne ke chance hain");
+      if(price<pv.pp) reasons.push("Price below pivot "+fmt(pv.pp,dec())+" — sellers in control");
+      else if(dR1<0.8*atr) reasons.push("Price near resistance "+fmt(pv.r1,dec()));
     } else if(dir==="LONG"){
       var dS1=Math.abs(price-pv.s1);
-      if(price>pv.pp) reasons.push("Price pivot "+fmt(pv.pp,dec())+" se upar hai — buyers control mein hain");
-      else if(dS1<0.8*atr) reasons.push("Price support "+fmt(pv.s1,dec())+" ke qareeb hai — wahan se upar uthne ke chance hain");
+      if(price>pv.pp) reasons.push("Price above pivot "+fmt(pv.pp,dec())+" — buyers in control");
+      else if(dS1<0.8*atr) reasons.push("Price near support "+fmt(pv.s1,dec()));
     }
   }catch(e){}
   /* Liquidity Sweep + Trendline — video wale checks ki wajah (sweep/breakout sab se aham, is liye vote-count ke foran baad) */
   try{
     var lq2=liquidityCalc();
-    if(dir==="LONG" && lq2.sweptLow) reasons.splice(1,0,"Liquidity sweep ho gaya — neeche wali liquidity ke stops saaf karke candle wapas upar band hui");
-    else if(dir==="SHORT" && lq2.sweptHigh) reasons.splice(1,0,"Liquidity sweep ho gaya — upar wali liquidity ke stops saaf karke candle wapas neeche band hui");
+    if(dir==="LONG" && lq2.sweptLow) reasons.splice(1,0,"Liquidity sweep — stops below cleared");
+    else if(dir==="SHORT" && lq2.sweptHigh) reasons.splice(1,0,"Liquidity sweep — stops above cleared");
   }catch(e){}
   try{
     var trl2=trendlineCalc();
-    if(dir==="LONG" && trl2.breakoutUp) reasons.splice(1,0,"Trendline breakout — girti hui resistance trendline upar toot gayi hai");
-    else if(dir==="SHORT" && trl2.breakoutDown) reasons.splice(1,0,"Trendline breakdown — uthti hui support trendline neeche toot gayi hai");
-    else if(dir==="LONG" && trl2.rising) reasons.push("Trendline uptrend mein hai — swing high/low dono pehle se unche ban rahe hain");
-    else if(dir==="SHORT" && trl2.falling) reasons.push("Trendline downtrend mein hai — swing high/low dono pehle se neeche ban rahe hain");
+    if(dir==="LONG" && trl2.breakoutUp) reasons.splice(1,0,"Trendline breakout — up");
+    else if(dir==="SHORT" && trl2.breakoutDown) reasons.splice(1,0,"Trendline breakdown — down");
+    else if(dir==="LONG" && trl2.rising) reasons.push("Trendline uptrend");
+    else if(dir==="SHORT" && trl2.falling) reasons.push("Trendline downtrend");
   }catch(e){}
   /* Guardeer ICT confluence — signal ki wajah mein */
   try{
     var icC=ictCalc();
-    if(dir!=="NO TRADE" && icC.vote===dir) reasons.splice(1,0,"Guardeer ICT bhi "+dir+" bol raha hai — bias "+(icC.bias==="BULLISH"?"bullish":icC.bias==="BEARISH"?"bearish":"neutral")+", structure, order block aur FVG ki confluence ek taraf hai");
+    if(dir!=="NO TRADE" && icC.vote===dir) reasons.splice(1,0,"ICT also says "+dir+" — bias "+(icC.bias==="BULLISH"?"bullish":icC.bias==="BEARISH"?"bearish":"neutral"));
   }catch(e){}
   /* Supertrend / EMA trend agar abhi bhi kam reasons hain */
   if(reasons.length<3){
     try{
       var st=supertrendCalc();
-      if(dir==="LONG" && price>=st.line) reasons.push("Price Supertrend line "+fmt(st.line,dec())+" ke upar hai — trend upar hai");
-      if(dir==="SHORT" && price<st.line) reasons.push("Price Supertrend line "+fmt(st.line,dec())+" ke neeche hai — trend neeche hai");
+      if(dir==="LONG" && price>=st.line) reasons.push("Price above Supertrend "+fmt(st.line,dec()));
+      if(dir==="SHORT" && price<st.line) reasons.push("Price below Supertrend "+fmt(st.line,dec()));
     }catch(e){}
   }
   if(dir==="NO TRADE" && reasons.length<2){
     var lc=0, sc=0; inds.forEach(function(x){ if(x.vote==="LONG")lc++; if(x.vote==="SHORT")sc++; });
-    reasons.push(total+" indicators mein se "+lc+" LONG aur "+sc+" SHORT bol rahe hain — aapas mein ikhtilaf hai");
-    reasons.push("Is liye abhi kisi ek taraf ke zyada chance nahi — intezar behtar hai");
+    reasons.push(total+" indicators: "+lc+" LONG, "+sc+" SHORT");
+    reasons.push("No side has a higher probability — wait");
   }
   /* Sirf 2-3 sab se aham wajah rakhein (vote count hamesha pehle) */
   var out=[];
@@ -1501,20 +1527,20 @@ function renderChance(s){
   var reasons=s.chanceReasons||[];
   if(s.dir==="NO TRADE"){
     b.className="chancebox show none";
-    var rh=reasons.length?('<div class="chance-why">Kyun chance wazeh nahi?</div><ul class="chance-reasons">'+reasons.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>"):"";
-    b.innerHTML='<div class="chance-big">Abhi koi wazeh chance nahi</div>'+rh+'<div class="chance-honest">Chance hai, pakki baat nahi — jab indicators mutafiq honge tab hi BUY / SELL ka chance dikhega.</div>';
+    var rh=reasons.length?('<div class="chance-why">Why is the probability unclear?</div><ul class="chance-reasons">'+reasons.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>"):"";
+    b.innerHTML='<div class="chance-big">No clear probability yet</div>'+rh+'<div class="chance-honest">This is a probability, not a certainty.</div>';
     return;
   }
   var label=s.dir==="LONG"?"LONG":"SHORT";
   var word=s.dir==="LONG"?"BUY (LONG)":"SELL (SHORT)";
   b.className="chancebox show "+(s.dir==="LONG"?"long":"short");
-  var list=reasons.length?('<div class="chance-why">Analysis ki wajah — kyun ye chance hai?</div><ul class="chance-reasons">'+reasons.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>"):"";
-  b.innerHTML='<div class="chance-big">'+label+' ke '+chance+'% chance</div>'
-    +'<div style="text-align:center;font-size:13px;color:var(--muted);margin-top:2px">Analysis ke hisaab se ab '+word+' ka mauqa zyada lag raha hai</div>'
+  var list=reasons.length?('<div class="chance-why">Why — the reasoning behind this probability</div><ul class="chance-reasons">'+reasons.map(function(t){return "<li>"+t+"</li>";}).join("")+"</ul>"):"";
+  b.innerHTML='<div class="chance-big">'+chance+'% chance of '+label+'</div>'
+    +'<div style="text-align:center;font-size:13px;color:var(--muted);margin-top:2px">Based on the analysis, '+word+' looks more likely right now</div>'
     +list
-    +'<div class="chance-honest">Chance hai, pakki baat nahi — '+chance+'% ka matlab hai 100 mein se taqreeban '+chance+' dafa aisi halat mein market is taraf gayi, lekin guarantee koi nahi. SL hamesha lagain.</div>';
+    +'<div class="chance-honest">This is a probability, not a certainty. Always use a stop loss.</div>';
 }
-/* ============ BOLNE WALA ANALYSIS — Roman Urdu, live indicators + live price se ============ */
+/* ============ SPOKEN ANALYSIS — English, live indicators + live price ============ */
 function pairSpeakName(pair){
   if(pair==="XAUUSD") return "Gold";
   if(pair==="EURUSD") return "Euro Dollar";
@@ -1548,21 +1574,21 @@ function buildWaitText(dir, sr, inds){
   var rsiVal=null;
   try{ rsiVal=rsiCalc(candles.map(function(k){return k.c;})); }catch(e){}
   if(dir==="LONG"){
-    if(nearSup) return "Price support "+fmt(sup,dec())+" ke bilkul paas hai — LONG ke liye yahi support se bounce confirm hone ka wait karo, zabardasti pehle entry mat lo.";
-    if(nearRes) return "Price resistance "+fmt(res,dec())+" ke qareeb hai — LONG lene se pehle resistance paar hone ka wait karo, warna price wahan se palat sakta hai.";
-    return "Trend LONG ki taraf hai — behtar entry ke liye price ke support "+fmt(sup,dec())+" ki taraf halke pullback ka wait karo, aur resistance "+fmt(res,dec())+" paar hone par hi taqat confirm samjho.";
+    if(nearSup) return "Price at support "+fmt(sup,dec())+" — wait for a confirmed bounce for LONG.";
+    if(nearRes) return "Price near resistance "+fmt(res,dec())+" — wait for a break above it for LONG.";
+    return "Trend toward LONG — wait for a pullback to support "+fmt(sup,dec())+".";
   }
   if(dir==="SHORT"){
-    if(nearRes) return "Price resistance "+fmt(res,dec())+" ke bilkul paas hai — SHORT ke liye wahan se rejection confirm hone ka wait karo.";
-    if(nearSup) return "Price support "+fmt(sup,dec())+" ke bohat qareeb hai — yahan SHORT karna risky hai, support tootne ka wait karo; agar support toot jaye to SHORT aur mazboot hoga, agar bounce ho jaye to SHORT band karne ka socho.";
-    return "Trend SHORT ki taraf hai — behtar entry ke liye price ke resistance "+fmt(res,dec())+" ki taraf halke pullback ka wait karo, aur support "+fmt(sup,dec())+" tootne par hi mazeed neeche ki taqat confirm samjho.";
+    if(nearRes) return "Price at resistance "+fmt(res,dec())+" — wait for a confirmed rejection for SHORT.";
+    if(nearSup) return "Price very close to support "+fmt(sup,dec())+" — wait for support to break for SHORT.";
+    return "Trend toward SHORT — wait for a pullback to resistance "+fmt(res,dec())+".";
   }
   /* NO TRADE — sab se aham wait condition */
-  if(nearSup) return "Abhi NO TRADE hai aur price support "+fmt(sup,dec())+" ke bilkul paas hai — support tootne ka wait karo: agar support saaf toot jaye to SHORT ka mauqa ban sakta hai, aur agar support se bounce ho jaye to LONG ka wait karo. Support ke bilkul upar SHORT karna ghalat hoga.";
-  if(nearRes) return "Abhi NO TRADE hai aur price resistance "+fmt(res,dec())+" ke bilkul paas hai — resistance paar hone ka wait karo: agar resistance saaf paar ho jaye to LONG ka mauqa ban sakta hai, aur agar wahan se rejection aaye to SHORT ka wait karo. Resistance ke bilkul neeche LONG karna risky hai.";
-  if(rsiVal!=null && rsiVal>=68) return "RSI "+rsiVal.toFixed(0)+" overbought hai — abhi LONG ke peeche mat bhago. Price ke resistance "+fmt(res,dec())+" se palatne ya support "+fmt(sup,dec())+" ki taraf aane ka wait karo, phir naya signal dekho.";
-  if(rsiVal!=null && rsiVal<=32) return "RSI "+rsiVal.toFixed(0)+" oversold hai — abhi SHORT ke peeche mat bhago. Price ke support "+fmt(sup,dec())+" se bounce ya resistance "+fmt(res,dec())+" ki taraf aane ka wait karo, phir naya signal dekho.";
-  return "Abhi indicators ek taraf mutafiq nahi hain — kisi ek taraf ka wazeh signal banne ka wait karo. Price support "+fmt(sup,dec())+" toot jaye to SHORT ki taraf aur resistance "+fmt(res,dec())+" paar ho jaye to LONG ki taraf mauqa ban sakta hai; us se pehle zabardasti trade mat lo.";
+  if(nearSup) return "NO TRADE — price at support "+fmt(sup,dec())+". Wait for a break or a bounce.";
+  if(nearRes) return "NO TRADE — price at resistance "+fmt(res,dec())+". Wait for a break or a rejection.";
+  if(rsiVal!=null && rsiVal>=68) return "RSI "+rsiVal.toFixed(0)+" overbought — wait for a pullback.";
+  if(rsiVal!=null && rsiVal<=32) return "RSI "+rsiVal.toFixed(0)+" oversold — wait for a bounce.";
+  return "Indicators do not agree — wait for a clear signal.";
 }
 function buildSpokenAnalysis(){
   if(!lastSignal || !candles.length) return null;
@@ -1572,52 +1598,52 @@ function buildSpokenAnalysis(){
   var price=sr.price;
   var longPct=s.longPct!=null?s.longPct:50, shortPct=s.shortPct!=null?s.shortPct:50;
   var trendWord, trendClass, trendDetail;
-  if(longPct>=58 && longPct>shortPct){ trendWord="UPAR (bullish)"; trendClass="trend-up"; trendDetail="Buyers control mein hain — indicators ki aksariyat upar ki taraf hai (LONG "+longPct+"% muqable SHORT "+shortPct+"%). Price pivot "+fmt(sr.pivot,d)+" ke "+(price>=sr.pivot?"upar":"neeche")+" hai."; }
-  else if(shortPct>=58 && shortPct>longPct){ trendWord="NEECHE (bearish)"; trendClass="trend-down"; trendDetail="Sellers control mein hain — indicators ki aksariyat neeche ki taraf hai (SHORT "+shortPct+"% muqable LONG "+longPct+"%). Price pivot "+fmt(sr.pivot,d)+" ke "+(price>=sr.pivot?"upar":"neeche")+" hai."; }
-  else { trendWord="SIDEWAYS / MIXED"; trendClass=""; trendDetail="Na buyers wazeh control mein hain, na sellers — LONG "+longPct+"% aur SHORT "+shortPct+"% aapas mein takra rahe hain, is liye trend wazeh nahi hai."; }
+  if(longPct>=58 && longPct>shortPct){ trendWord="UP (bullish)"; trendClass="trend-up"; trendDetail="Buyers in control — LONG "+longPct+"% vs SHORT "+shortPct+"%. Price "+(price>=sr.pivot?"above":"below")+" pivot "+fmt(sr.pivot,d)+"."; }
+  else if(shortPct>=58 && shortPct>longPct){ trendWord="DOWN (bearish)"; trendClass="trend-down"; trendDetail="Sellers in control — SHORT "+shortPct+"% vs LONG "+longPct+"%. Price "+(price>=sr.pivot?"above":"below")+" pivot "+fmt(sr.pivot,d)+"."; }
+  else { trendWord="SIDEWAYS / MIXED"; trendClass=""; trendDetail="No clear control — LONG "+longPct+"% vs SHORT "+shortPct+"%."; }
   var sigWord = s.dir==="LONG" ? "BUY (LONG)" : s.dir==="SHORT" ? "SELL (SHORT)" : "NO TRADE";
   var signalText;
-  if(s.dir==="NO TRADE") signalText="Abhi signal NO TRADE hai — Chance score "+s.score+" hai, lekin kisi ek taraf itni taqat nahi ke trade li jaye. Ye chance hai, pakki baat nahi.";
-  else signalText="Signal "+sigWord+" hai — "+(s.dir==="LONG"?"LONG":"SHORT")+" ke "+s.score+"% chance hain (Signal Score "+s.score+"). Ye chance hai, pakki baat ya guarantee nahi.";
+  if(s.dir==="NO TRADE") signalText="Signal: NO TRADE (Score "+s.score+").";
+  else signalText="Signal: "+sigWord+" — "+s.score+"% chance (Score "+s.score+").";
   var levelsText;
-  if(s.dir==="NO TRADE") levelsText="Abhi koi Entry / SL / TP locked nahi hai kyunki signal NO TRADE hai. Price abhi "+fmt(price,d)+" hai — naya BUY/SELL signal bante hi Entry, Stop Loss aur Take Profit yahan aur upar wale card mein aa jayenge.";
-  else levelsText="Entry "+fmt(s.entry,d)+" hai, Stop Loss "+fmt(s.sl,d)+" hai aur Take Profit (TP1) "+fmt(s.tp,d)+" hai. SL hamesha lagana hai — baghair SL ke trade mat lo.";
+  if(s.dir==="NO TRADE") levelsText="No Entry / SL / TP — signal is NO TRADE. Price is currently "+fmt(price,d)+".";
+  else levelsText="Entry "+fmt(s.entry,d)+" · Stop Loss "+fmt(s.sl,d)+" · Take Profit (TP1) "+fmt(s.tp,d)+".";
   var waitText=buildWaitText(s.dir, sr, s.inds||[]);
   var pairName=PAIRS[curPair].label;
   var plain = pairSpeakName(curPair)+" analysis. "
-    +"Price abhi "+fmtSpeak(price,d)+" hai. "
-    +"Trend abhi "+(trendClass==="trend-up"?"upar hai":trendClass==="trend-down"?"neeche hai":"sideways hai")+". "
-    +"Support "+fmtSpeak(sr.support,d)+" par hai aur resistance "+fmtSpeak(sr.resistance,d)+" par hai. "
-    +(s.dir==="NO TRADE" ? "Abhi signal No Trade hai. " : "Signal "+(s.dir==="LONG"?"Buy, Long":"Sell, Short")+" hai. Entry "+fmtSpeak(s.entry,d)+", stop loss "+fmtSpeak(s.sl,d)+", take profit "+fmtSpeak(s.tp,d)+". ")
+    +"Price is currently "+fmtSpeak(price,d)+". " 
+    +"The trend is currently "+(trendClass==="trend-up"?"up":trendClass==="trend-down"?"down":"sideways")+". " 
+    +"Support is at "+fmtSpeak(sr.support,d)+" and resistance is at "+fmtSpeak(sr.resistance,d)+". " 
+    +(s.dir==="NO TRADE" ? "The signal is No Trade right now. " : "The signal is "+(s.dir==="LONG"?"Buy, Long":"Sell, Short")+". Entry "+fmtSpeak(s.entry,d)+", stop loss "+fmtSpeak(s.sl,d)+", take profit "+fmtSpeak(s.tp,d)+". ")
     +waitText+" "
-    +"Yaad rakhein, ye signal chance hai, pakki baat nahi.";
+    +"Remember, this signal is a probability, not a certainty.";
   /* Liquidity Sweep + Trendline — bolne wale analysis ke liye */
   var liqText="", tlText="", liqShort="", tlShort="";
   try{
     var lq3=liquidityCalc();
     liqText=lq3.detail;
-    if(lq3.sweptLow) liqShort="Liquidity sweep ho gaya hai — neeche ke stops saaf karke price wapas upar band hua, ye LONG ka ishara hai.";
-    else if(lq3.sweptHigh) liqShort="Liquidity sweep ho gaya hai — upar ke stops saaf karke price wapas neeche band hua, ye SHORT ka ishara hai.";
-    else liqShort="Abhi liquidity sweep nahi hua. Liquidity zone upar "+fmtSpeak(lq3.priorHigh,d)+" aur neeche "+fmtSpeak(lq3.priorLow,d)+" hai.";
-  }catch(e){ liqText="Liquidity check abhi available nahi."; }
+    if(lq3.sweptLow) liqShort="Liquidity sweep — LONG.";
+    else if(lq3.sweptHigh) liqShort="Liquidity sweep — SHORT.";
+    else liqShort="No liquidity sweep yet.";
+  }catch(e){ liqText="Liquidity check is not available right now."; }
   try{
     var trl3=trendlineCalc();
     tlText=trl3.detail;
-    if(trl3.breakoutUp) tlShort="Trendline breakout ho gaya hai — resistance trendline upar toot gayi hai.";
-    else if(trl3.breakoutDown) tlShort="Trendline breakdown ho gaya hai — support trendline neeche toot gayi hai.";
-    else if(trl3.rising) tlShort="Trendline uptrend mein hai.";
-    else if(trl3.falling) tlShort="Trendline downtrend mein hai.";
-    else tlShort="Trendline abhi mixed hai, wazeh break nahi aaya.";
-  }catch(e){ tlText="Trendline check abhi available nahi."; }
+    if(trl3.breakoutUp) tlShort="Trendline breakout — up.";
+    else if(trl3.breakoutDown) tlShort="Trendline breakdown — down.";
+    else if(trl3.rising) tlShort="Trendline uptrend.";
+    else if(trl3.falling) tlShort="Trendline downtrend.";
+    else tlShort="Trendline mixed.";
+  }catch(e){ tlText="Trendline check is not available right now."; }
   /* Guardeer ICT — bolne wale analysis ke liye bias + verdict */
   var ictBiasText="", ictText="", ictShort="";
   try{
     var icS=ictCalc();
     ictBiasText=icS.biasText;
     ictText=icS.detail+" "+icS.liqText+" "+icS.pdText;
-    ictShort="Guardeer ICT ke hisaab se bias "+(icS.bias==="BULLISH"?"bullish":icS.bias==="BEARISH"?"bearish":"neutral")+" hai aur ICT verdict "+(icS.vote==="LONG"?"Long":icS.vote==="SHORT"?"Short":"No Trade")+" hai.";
-  }catch(e){ ictText="ICT check abhi available nahi."; }
-  if(liqShort||tlShort||ictShort) plain=plain.replace("Yaad rakhein", (liqShort+" "+tlShort+" "+ictShort+" ").trim()+" Yaad rakhein");
+    ictShort="ICT bias "+(icS.bias==="BULLISH"?"bullish":icS.bias==="BEARISH"?"bearish":"neutral")+", verdict "+(icS.vote==="LONG"?"Long":icS.vote==="SHORT"?"Short":"No Trade")+".";
+  }catch(e){ ictText="ICT check is not available right now."; }
+  if(liqShort||tlShort||ictShort) plain=plain.replace("Remember", (liqShort+" "+tlShort+" "+ictShort+" ").trim()+" Yaad rakhein");
   return {pairName:pairName, price:price, trendWord:trendWord, trendClass:trendClass, trendDetail:trendDetail,
     support:sr.support, resistance:sr.resistance, sigWord:sigWord, signalText:signalText, levelsText:levelsText,
     waitText:waitText, liqText:liqText, tlText:tlText, ictBiasText:ictBiasText, ictText:ictText, plain:plain, dir:s.dir, score:s.score, entry:s.entry, sl:s.sl, tp:s.tp};
@@ -1625,36 +1651,36 @@ function buildSpokenAnalysis(){
 function renderSpokenAnalysis(){
   var box=$("spokenAnalysisBox"); if(!box) return;
   if(!machineOn){
-    box.innerHTML='<p class="muted small" style="margin:0">Machine band hai — ▶ Machine START karne par yahan bolne wala analysis aayega.</p>';
+    box.innerHTML='<p class="muted small" style="margin:0">Engine is off — press ▶ Start Engine.</p>';
     return;
   }
   var a=null;
   try{ a=buildSpokenAnalysis(); }catch(e){ a=null; }
   if(!a){
-    box.innerHTML='<p class="muted small" style="margin:0">Analysis load ho raha hai…</p>';
+    box.innerHTML='<p class="muted small" style="margin:0">Loading analysis…</p>';
     return;
   }
   var d=dec();
   box.innerHTML=''
-    +'<div class="spoken-line"><span class="sk">Pair · Live Price</span><span class="sv"><b>'+a.pairName+'</b> · Price abhi <b>'+fmt(a.price,d)+'</b> hai ('+curTF+' timeframe)</span></div>'
-    +'<div class="spoken-line '+a.trendClass+'"><span class="sk">Trend</span><span class="sv">Trend abhi <b>'+a.trendWord+'</b> hai. '+a.trendDetail+'</span></div>'
-    +'<div class="spoken-line"><span class="sk">Support · Resistance</span><span class="sv">Support <b>'+fmt(a.support,d)+'</b> par hai — price is se neeche jaye to aur neeche ja sakta hai. Resistance <b>'+fmt(a.resistance,d)+'</b> par hai — price is se upar jaye to aur upar ja sakta hai.</span></div>'
+    +'<div class="spoken-line"><span class="sk">Pair · Live Price</span><span class="sv"><b>'+a.pairName+'</b> · Price is currently <b>'+fmt(a.price,d)+'</b> ('+curTF+' timeframe)</span></div>'
+    +'<div class="spoken-line '+a.trendClass+'"><span class="sk">Trend</span><span class="sv">Trend is currently <b>'+a.trendWord+'</b>. '+a.trendDetail+'</span></div>'
+    +'<div class="spoken-line"><span class="sk">Support · Resistance</span><span class="sv">Support is at <b>'+fmt(a.support,d)+'</b> — if price goes below it, it may fall further. Resistance is at <b>'+fmt(a.resistance,d)+'</b> — if price goes above it, it may rise further.</span></div>'
     +'<div class="spoken-line"><span class="sk">Liquidity Sweep · Liquidity Zone</span><span class="sv">'+(a.liqText||"—")+'</span></div>'
-    +'<div class="spoken-line"><span class="sk">Trendline · Tirchhi Line</span><span class="sv">'+(a.tlText||"—")+'</span></div>'
-    +'<div class="spoken-line"><span class="sk">ICT Bias · Guardeer</span><span class="sv">'+(a.ictBiasText||"—")+'</span></div>'
+    +'<div class="spoken-line"><span class="sk">Trendline</span><span class="sv">'+(a.tlText||"—")+'</span></div>'
+    +'<div class="spoken-line"><span class="sk">ICT Bias</span><span class="sv">'+(a.ictBiasText||"—")+'</span></div>'
     +'<div class="spoken-line"><span class="sk">ICT · Structure · Order Block · FVG</span><span class="sv">'+(a.ictText||"—")+'</span></div>'
     +'<div class="spoken-line"><span class="sk">Signal</span><span class="sv">'+a.signalText+'</span></div>'
     +'<div class="spoken-line"><span class="sk">Entry · Stop Loss · Take Profit</span><span class="sv">'+a.levelsText+'</span></div>'
-    +'<div class="spoken-line"><span class="sk">Wait kis ka karo?</span><span class="sv">'+a.waitText+'</span></div>';
+    +'<div class="spoken-line"><span class="sk">What to wait for?</span><span class="sv">'+a.waitText+'</span></div>';
 }
 function speakText(text){
   if(!voiceOn) return false;
-  if(!("speechSynthesis" in window)) { var vs=$("voiceStatus"); if(vs) vs.textContent="⚠ Is browser mein voice (speechSynthesis) available nahi hai — analysis neeche likha hua parh lein, speaker is browser mein nahi chalega."; return false; }
+  if(!("speechSynthesis" in window)) { var vs=$("voiceStatus"); if(vs) vs.textContent="⚠ Voice is not available in this browser."; return false; }
   try{
     window.speechSynthesis.cancel();
     var u=new SpeechSynthesisUtterance(text);
     u.rate=0.95; u.pitch=1; u.volume=1;
-    /* Roman Urdu / numbers ke liye English voice sab se saaf padhta hai; Urdu voice mile to wahi le lo */
+    /* English voice reads numbers most clearly; prefer an English voice when available */
     try{
       var voices=window.speechSynthesis.getVoices()||[];
       var urVoice=null, enVoice=null;
@@ -1672,26 +1698,26 @@ function announceSignal(s){
   lastSpokenKey=key;
   if(!voiceOn) return;
   var d=PAIRS[s.pair].dec;
-  var text=pairSpeakName(s.pair)+", "+(s.dir==="LONG"?"BUY":"SELL")+", entry "+fmtSpeak(s.entry,d)+", stop loss "+fmtSpeak(s.sl,d)+", take profit "+fmtSpeak(s.tp,d)+". Chance "+s.score+" percent. Ye chance hai, pakki baat nahi.";
+  var text=pairSpeakName(s.pair)+", "+(s.dir==="LONG"?"BUY":"SELL")+", entry "+fmtSpeak(s.entry,d)+", stop loss "+fmtSpeak(s.sl,d)+", take profit "+fmtSpeak(s.tp,d)+". Chance "+s.score+" percent. This is a probability, not a certainty.";
   speakText(text);
   var vs=$("voiceStatus");
-  if(vs && ("speechSynthesis" in window)) vs.textContent="🔊 Bot ne naya signal bol kar bataya: “"+pairSpeakName(s.pair)+", "+(s.dir==="LONG"?"BUY":"SELL")+", entry "+fmt(s.entry,d)+", stop loss "+fmt(s.sl,d)+", take profit "+fmt(s.tp,d)+"” — agar awaz na aayi ho to page par ek dafa tap/click karke dobara signal ka wait karein (browser ki policy hai).";
+  if(vs && ("speechSynthesis" in window)) vs.textContent="🔊 Announced: “"+pairSpeakName(s.pair)+", "+(s.dir==="LONG"?"BUY":"SELL")+", entry "+fmt(s.entry,d)+", stop loss "+fmt(s.sl,d)+", take profit "+fmt(s.tp,d)+"”.";
 }
 function renderWaiting(){
   hideChance();
   $("aiScore").textContent="—";
   $("scoreFill").style.width="0%";
-  $("scoreWord").textContent="Machine band hai — pehle upar wala START button dabain.";
+  $("scoreWord").textContent="Engine is off — press START.";
   var box=$("signalBox");
-  box.textContent="⏸ MACHINE BAND — START DABAIN";
+  box.textContent="⏸ ENGINE OFF — PRESS START";
   box.className="signal none";
   $("lvEntry").textContent="—"; $("lvSL").textContent="—"; $("lvTP").textContent="—";
   var lnw=$("levelsNote"); if(lnw){ lnw.innerHTML=""; lnw.className="levels-note"; }
   $("vsLong").style.width="50%"; $("vsLong").textContent="BUY · LONG —";
   $("vsShort").style.width="50%"; $("vsShort").textContent="SELL · SHORT —";
   hideTimer(); hideReversalWarning();
-  $("lockNote").innerHTML="Machine band hai — timer aur reversal warning bhi band hain, koi signal nahi chal raha. <b>▶ Machine START karein</b> dabane par analysis chalega, BUY/SELL signal aayega aur 5 minute ka signal-valid timer chalega.";
-  $("indGrid").innerHTML='<p class="muted small">Machine band hai — indicators ka analysis start karne par yahan aayega.</p>';
+  $("lockNote").innerHTML="Engine is off — press <b>▶ Start Engine</b>.";
+  $("indGrid").innerHTML='<p class="muted small">Engine is off.</p>';
   renderICT();
   renderSpokenAnalysis();
 }
@@ -1702,7 +1728,7 @@ function runAnalysis(manual){
   if(lastSignal && lastSignal.pair===curPair && lastSignal.tf===curTF && now<lastSignal.lockedUntil){
     renderSignal(lastSignal); renderIndicators(lastSignal.inds);
     showTimer(lastSignal.lockedUntil-now, lastSignal.dir);
-    $("lockNote").innerHTML="🔒 <b>Signal valid: "+fmtCountdown(lastSignal.lockedUntil-now)+"</b> — ye signal <b>"+(lastSignal.dir==="LONG"?"BUY (LONG)":"SELL (SHORT)")+"</b> 5 minute tak locked hai, is doran flip nahi hoga. Timer khatam hote hi naya analysis hoga. <b>Note:</b> ye timer sirf signal ki validity hai — ye guarantee NAHI hai ke price 5 minute tak isi direction mein jayegi.";
+    $("lockNote").innerHTML="🔒 <b>Signal valid: "+fmtCountdown(lastSignal.lockedUntil-now)+"</b> — this signal <b>"+(lastSignal.dir==="LONG"?"BUY (LONG)":"SELL (SHORT)")+"</b> stays locked for 5 minutes.";
     return;
   }
   var inds=analyze();
@@ -1718,7 +1744,7 @@ function runAnalysis(manual){
   var chanceReasons=buildChanceReasons(dir, inds);
   lastSignal={dir:dir, score:score, entry:entry, sl:sl, tp:tp, pair:curPair, tf:curTF, time:now, lockedUntil: dir==="NO TRADE"?0:now+5*60*1000, inds:inds, longPct:longPct, shortPct:shortPct, chanceReasons:chanceReasons, atr:lv.atr, tpDist:lv.tpDist, slDist:lv.slDist, tpBasis:lv.basis};
   if(dir!=="NO TRADE"){
-    signalHistory.unshift({time:new Date(now).toLocaleTimeString("en-GB"), pair:PAIRS[curPair].label, tf:curTF, dir:dir, score:score, entry:entry, sl:sl, tp:tp, result:"Open — nateeja baad mein check karein"});
+    signalHistory.unshift({time:new Date(now).toLocaleTimeString("en-GB"), pair:PAIRS[curPair].label, tf:curTF, dir:dir, score:score, entry:entry, sl:sl, tp:tp, result:"Open — check the result later"});
     if(signalHistory.length>20) signalHistory.pop();
     renderHistory();
     /* Naya signal lock hua — bot khud bol kar bataye (speaker ON ho to) */
@@ -1726,14 +1752,14 @@ function runAnalysis(manual){
   }
   renderSignal(lastSignal); renderIndicators(inds);
   $("macroVerdict").innerHTML = score>=75
-    ? '<div class="newsitem"><b>Macro check:</b> Signal strong hai (score '+score+'). Phir bhi FOMC/CPI/NFP wale din size chhota rakhein — news signal ko palat sakti hai.</div>'
-    : '<div class="newsitem"><b>Macro check:</b> Signal darmiyana/kamzor hai. Bari news ke aas paas to bilkul ehtiyat — NO TRADE bhi ek professional faisla hai.</div>';
+    ? '<div class="newsitem"><b>Macro check:</b> Signal is strong (score '+score+'). Still, keep size small on FOMC/CPI/NFP days — news can reverse a signal.</div>'
+    : '<div class="newsitem"><b>Macro check:</b> Signal is medium/weak. Be extra careful around major news — NO TRADE is also a professional decision.</div>';
 }
 function renderSignal(s){
   $("aiScore").textContent=s.score;
   $("scoreFill").style.width=s.score+"%";
   $("scoreFill").style.background = s.dir==="LONG" ? "#0ECB81" : s.dir==="SHORT" ? "#F6465D" : "#F0B90B";
-  $("scoreWord").textContent = s.score>=80?"Bohat strong setup":s.score>=65?"Acha setup — ehtiyat ke saath":s.score>=50?"Darmiyana — confirm ka intezar behtar":"Kamzor setup — trade na lena behtar";
+  $("scoreWord").textContent = s.score>=80?"Very strong setup":s.score>=65?"Good setup — with caution":s.score>=50?"Medium — better to wait for confirmation":"Weak setup — better not to trade";
   var box=$("signalBox");
   box.textContent = s.dir==="LONG" ? "🟢 BUY (LONG)" : s.dir==="SHORT" ? "🔴 SELL (SHORT)" : "⚪ NO TRADE";
   box.className="signal "+(s.dir==="LONG"?"long":s.dir==="SHORT"?"short":"none");
@@ -1744,7 +1770,7 @@ function renderSignal(s){
   var ln=$("levelsNote");
   if((s.dir==="LONG"||s.dir==="SHORT") && s.atr){
     var rr=(s.slDist>0)?(s.tpDist/s.slDist):0;
-    ln.innerHTML="<b>TP / SL kese bane?</b> "+(s.tpBasis||"TP1 qareeb tareen level par rakha hai")+" — taake candle asal mein wahan tak pahunche. <b>ATR (ek candle ki aam harkat) = "+fmt(s.atr,dec())+"</b> · TP ki doori ≈ <b>"+(s.tpDist/s.atr).toFixed(1)+"×ATR</b> · SL ki doori ≈ <b>"+(s.slDist/s.atr).toFixed(1)+"×ATR</b> · Risk : Reward ≈ <b>1 : "+rr.toFixed(1)+"</b>. TP1 pehla qareebi target hai — wahan aadha profit book karke baqi trade ko entry (break-even) par le aana professional tareeqa hai.";
+    ln.innerHTML="<b>How were TP / SL set?</b> "+(s.tpBasis||"TP1 is placed at the nearest level")+". <b>ATR = "+fmt(s.atr,dec())+"</b> · TP ≈ <b>"+(s.tpDist/s.atr).toFixed(1)+"×ATR</b> · SL ≈ <b>"+(s.slDist/s.atr).toFixed(1)+"×ATR</b> · Risk : Reward ≈ <b>1 : "+rr.toFixed(1)+"</b>.";
     ln.className="levels-note show";
   } else { ln.innerHTML=""; ln.className="levels-note"; }
   $("vsLong").style.width=Math.max(18,s.longPct)+"%"; $("vsLong").textContent="BUY · LONG "+s.longPct+"%";
@@ -1752,12 +1778,12 @@ function renderSignal(s){
   var locked = s.lockedUntil && Date.now()<s.lockedUntil && s.pair===curPair && s.tf===curTF;
   if(locked){
     showTimer(s.lockedUntil-Date.now(), s.dir);
-    $("lockNote").innerHTML="🔒 <b>Signal valid: "+fmtCountdown(s.lockedUntil-Date.now())+"</b> — ye signal <b>"+(s.dir==="LONG"?"BUY (LONG)":"SELL (SHORT)")+"</b> 5 minute tak locked hai, is doran flip nahi hoga. Timer khatam hote hi naya analysis hoga. <b>Note:</b> ye timer sirf signal ki validity hai — ye guarantee NAHI hai ke price 5 minute tak isi direction mein jayegi.";
+    $("lockNote").innerHTML="🔒 <b>Signal valid: "+fmtCountdown(s.lockedUntil-Date.now())+"</b> — this signal <b>"+(s.dir==="LONG"?"BUY (LONG)":"SELL (SHORT)")+"</b> stays locked for 5 minutes.";
   } else {
     hideTimer();
-    if(s.dir!=="NO TRADE") $("lockNote").innerHTML="Signal Lock: ye signal <b>5 minute</b> ke liye lock ho gaya hai — is doran naya signal nahi banega.";
+    if(s.dir!=="NO TRADE") $("lockNote").innerHTML="Signal Lock: this signal is locked for <b>5 minutes</b> — no new signal will form during this time.";
   }
-  if(s.dir==="NO TRADE"){ hideTimer(); hideReversalWarning(); $("lockNote").innerHTML="Abhi <b>NO TRADE</b> hai — indicators mutafiq nahi hain, is liye koi BUY/SELL signal locked nahi hai aur timer bhi nahi chal raha. Professional trader zabardasti trade nahi karta; agle analysis ka intezar karein."; }
+  if(s.dir==="NO TRADE"){ hideTimer(); hideReversalWarning(); $("lockNote").innerHTML="<b>NO TRADE</b> — indicators do not agree. Wait for the next analysis."; }
   else { renderReversalWarning(s.dir); }
   renderICT();
   renderSpokenAnalysis();
@@ -1766,20 +1792,20 @@ function renderSignal(s){
 function renderICT(){
   var v=$("ictVerdict"), g=$("ictGrid"); if(!v||!g) return;
   if(!machineOn){
-    v.className="ict-verdict none"; v.textContent="⏸ Machine band hai — ICT analysis start karne par aayega";
-    g.innerHTML='<p class="muted small">Machine band hai — ICT analysis start karne par yahan aayega.</p>';
+    v.className="ict-verdict none"; v.textContent="⏸ Engine is off";
+    g.innerHTML='<p class="muted small">Engine is off.</p>';
     return;
   }
   var d=null;
   try{ d=ictCalc(); }catch(e){ d=null; }
   if(!d || !candles.length){
-    v.className="ict-verdict none"; v.textContent="ICT data abhi tayyar nahi hai…";
+    v.className="ict-verdict none"; v.textContent="ICT data is not ready yet…";
     g.innerHTML="";
     return;
   }
   if(d.vote==="LONG"){ v.className="ict-verdict long"; v.textContent="🟢 ICT Verdict: LONG — Bias "+d.bias+" · Confluence "+d.confluence.toFixed(1); }
   else if(d.vote==="SHORT"){ v.className="ict-verdict short"; v.textContent="🔴 ICT Verdict: SHORT — Bias "+d.bias+" · Confluence "+d.confluence.toFixed(1); }
-  else { v.className="ict-verdict none"; v.textContent="⚪ ICT Verdict: NO TRADE — Bias "+d.bias+" · Confluence "+d.confluence.toFixed(1)+" (3 se kam — wait karein)"; }
+  else { v.className="ict-verdict none"; v.textContent="⚪ ICT Verdict: NO TRADE — Bias "+d.bias+" · Confluence "+d.confluence.toFixed(1); }
   function card(name, val, vote, voteText){
     var vc = vote==="LONG"||vote==="BULLISH" ? "long" : vote==="SHORT"||vote==="BEARISH" ? "short" : "neut";
     return '<div class="ind"><div class="top"><span class="name">'+name+'</span><span class="vote '+vc+'">'+voteText+'</span></div><div class="val">'+val+'</div></div>';
@@ -1787,7 +1813,7 @@ function renderICT(){
   var structVote = d.breakDir ? d.breakDir : "NEUTRAL";
   var structVoteText = d.breakDir ? (d.breakType+" · "+d.breakDir) : "NO BREAK";
   g.innerHTML =
-    card("ICT Bias · Bara Rukh", d.biasText, d.bias, d.bias)
+    card("ICT Bias · Big Direction", d.biasText, d.bias, d.bias)
     + card("Market Structure · BOS / CHoCH", d.structureText, structVote, structVoteText)
     + card("Order Blocks", d.obText, d.obBull&&d.vote==="LONG"?"LONG":d.obBear&&d.vote==="SHORT"?"SHORT":"NEUTRAL", "ZONES")
     + card("FVG · Fair Value Gap", d.fvgText, "NEUTRAL", "GAPS")
@@ -1804,22 +1830,22 @@ function renderIndicators(inds){
   $("indGrid").innerHTML=html;
 }
 function renderHistory(){
-  if(!signalHistory.length){ $("histWrap").innerHTML='<p class="muted small">Abhi koi signal record nahi hai.</p>'; return; }
-  var h='<table class="resp"><thead><tr><th>Waqt</th><th>Pair</th><th>TF</th><th>Signal</th><th>Score</th><th>Entry</th><th>SL</th><th>TP</th></tr></thead><tbody>';
+  if(!signalHistory.length){ $("histWrap").innerHTML='<p class="muted small">No signal record yet.</p>'; return; }
+  var h='<table class="resp"><thead><tr><th>Time</th><th>Pair</th><th>TF</th><th>Signal</th><th>Score</th><th>Entry</th><th>SL</th><th>TP</th></tr></thead><tbody>';
   signalHistory.forEach(function(s){
     var dl = s.dir==="LONG" ? "BUY (LONG)" : s.dir==="SHORT" ? "SELL (SHORT)" : s.dir;
-    h+='<tr><td data-k="Waqt">'+s.time+'</td><td data-k="Pair">'+s.pair+'</td><td data-k="TF">'+s.tf+'</td><td data-k="Signal"><b>'+dl+'</b></td><td data-k="Score">'+s.score+'</td><td data-k="Entry">'+fmt(s.entry,2)+'</td><td data-k="SL">'+fmt(s.sl,2)+'</td><td data-k="TP">'+fmt(s.tp,2)+'</td></tr>';
+    h+='<tr><td data-k="Time">'+s.time+'</td><td data-k="Pair">'+s.pair+'</td><td data-k="TF">'+s.tf+'</td><td data-k="Signal"><b>'+dl+'</b></td><td data-k="Score">'+s.score+'</td><td data-k="Entry">'+fmt(s.entry,2)+'</td><td data-k="SL">'+fmt(s.sl,2)+'</td><td data-k="TP">'+fmt(s.tp,2)+'</td></tr>';
   });
   $("histWrap").innerHTML=h+"</tbody></table>";
 }
 
 /* ============ PAPER TRADING ============ */
 function openPaper(dir){
-  if(!lastSignal || lastSignal.pair!==curPair){ $("paperMsg").textContent="Pehle analysis chalain, phir paper trade kholein."; return; }
+  if(!lastSignal || lastSignal.pair!==curPair){ $("paperMsg").textContent="Run an analysis first, then open a paper trade."; return; }
   var price=candles[candles.length-1].c;
   var lv=computeLevels(dir);
   var t={id:Date.now(), pair:curPair, dir:dir, entry:price, sl:lv.sl, tp:lv.tp, tf:curTF, time:new Date().toLocaleTimeString("en-GB")};
-  paperOpen.push(t); $("paperMsg").textContent="Paper "+dir+" trade khul gayi — "+PAIRS[curPair].label+" @ "+fmt(price,dec())+" (practice — asal paisa nahi).";
+  paperOpen.push(t); $("paperMsg").textContent="Paper "+dir+" trade opened — "+PAIRS[curPair].label+" @ "+fmt(price,dec())+" (practice — no real money).";
   renderPaper();
 }
 function checkPaper(){
@@ -1842,7 +1868,7 @@ function checkPaper(){
 function renderPaperStats(){
   var el=$("paperStats"); if(!el) return;
   if(!paperClosed.length){
-    el.innerHTML='<p class="muted small" style="margin:0">Abhi koi band paper trade nahi hai — pehli paper trade band hote hi yahan usi asal record se win rate aur net natija (R) aayega.</p>';
+    el.innerHTML='<p class="muted small" style="margin:0">No closed paper trades yet.</p>';
     return;
   }
   var wins=0, losses=0, netR=0, i, t, risk, r;
@@ -1858,32 +1884,32 @@ function renderPaperStats(){
   var decided=wins+losses;
   var wr=decided>0 ? (wins/decided*100) : null;
   el.innerHTML='<div class="pstats">'
-    +'<div class="pstat"><div class="k">Band Trades</div><div class="v">'+paperClosed.length+'</div></div>'
-    +'<div class="pstat"><div class="k">Jeet · Win</div><div class="v up">'+wins+'</div></div>'
-    +'<div class="pstat"><div class="k">Haar · Loss</div><div class="v down">'+losses+'</div></div>'
+    +'<div class="pstat"><div class="k">Closed Trades</div><div class="v">'+paperClosed.length+'</div></div>'
+    +'<div class="pstat"><div class="k">Wins</div><div class="v up">'+wins+'</div></div>'
+    +'<div class="pstat"><div class="k">Losses</div><div class="v down">'+losses+'</div></div>'
     +'<div class="pstat"><div class="k">Win Rate</div><div class="v '+(wr==null?"":(wr>=50?"up":"down"))+'">'+(wr==null?"—":wr.toFixed(1)+"%")+'</div></div>'
-    +'<div class="pstat"><div class="k">Net Natija</div><div class="v '+(netR>=0?"up":"down")+'">'+(netR>=0?"+":"")+netR.toFixed(2)+' R</div></div>'
-    +'<div class="pstat"><div class="k">Open Abhi</div><div class="v">'+paperOpen.length+'</div></div>'
+    +'<div class="pstat"><div class="k">Net Result</div><div class="v '+(netR>=0?"up":"down")+'">'+(netR>=0?"+":"")+netR.toFixed(2)+' R</div></div>'
+    +'<div class="pstat"><div class="k">Open Now</div><div class="v">'+paperOpen.length+'</div></div>'
     +'</div>';
 }
 function renderPaper(){
   renderPaperStats();
-  if(!paperOpen.length) $("paperWrap").innerHTML='<p class="muted small">Abhi koi paper trade open nahi hai.</p>';
+  if(!paperOpen.length) $("paperWrap").innerHTML='<p class="muted small">No paper trade is open right now.</p>';
   else {
     var price=candles.length?candles[candles.length-1].c:0;
-    var h='<table class="resp"><thead><tr><th>Pair</th><th>Direction</th><th>Entry</th><th>SL</th><th>TP</th><th>Ab Price</th><th>Action</th></tr></thead><tbody>';
+    var h='<table class="resp"><thead><tr><th>Pair</th><th>Direction</th><th>Entry</th><th>SL</th><th>TP</th><th>Current Price</th><th>Action</th></tr></thead><tbody>';
     paperOpen.forEach(function(t){
-      h+='<tr><td data-k="Pair">'+PAIRS[t.pair].label+'</td><td data-k="Dir"><b>'+t.dir+'</b></td><td data-k="Entry">'+fmt(t.entry,PAIRS[t.pair].dec)+'</td><td data-k="SL">'+fmt(t.sl,PAIRS[t.pair].dec)+'</td><td data-k="TP">'+fmt(t.tp,PAIRS[t.pair].dec)+'</td><td data-k="Price">'+(t.pair===curPair?fmt(price,PAIRS[t.pair].dec):"—")+'</td><td data-k="Action"><button class="btn" data-close="'+t.id+'">Band karein</button></td></tr>';
+      h+='<tr><td data-k="Pair">'+PAIRS[t.pair].label+'</td><td data-k="Dir"><b>'+t.dir+'</b></td><td data-k="Entry">'+fmt(t.entry,PAIRS[t.pair].dec)+'</td><td data-k="SL">'+fmt(t.sl,PAIRS[t.pair].dec)+'</td><td data-k="TP">'+fmt(t.tp,PAIRS[t.pair].dec)+'</td><td data-k="Price">'+(t.pair===curPair?fmt(price,PAIRS[t.pair].dec):"—")+'</td><td data-k="Action"><button class="btn" data-close="'+t.id+'">Close</button></td></tr>';
     });
     $("paperWrap").innerHTML=h+"</tbody></table>";
     var btns=document.querySelectorAll("[data-close]");
     for(var i=0;i<btns.length;i++) btns[i].addEventListener("click",function(){
       var id=+this.getAttribute("data-close");
-      paperOpen=paperOpen.filter(function(t){ if(t.id===id){ t.result="Khud band ki"; t.exit=candles.length?candles[candles.length-1].c:t.entry; paperClosed.unshift(t); return false;} return true; });
+      paperOpen=paperOpen.filter(function(t){ if(t.id===id){ t.result="Closed manually"; t.exit=candles.length?candles[candles.length-1].c:t.entry; paperClosed.unshift(t); return false;} return true; });
       renderPaper();
     });
   }
-  if(!paperClosed.length) $("paperHist").innerHTML='<p class="muted small">Abhi koi band trade nahi hai.</p>';
+  if(!paperClosed.length) $("paperHist").innerHTML='<p class="muted small">No closed trades yet.</p>';
   else {
     var h2='<table class="resp"><thead><tr><th>Pair</th><th>Direction</th><th>Entry</th><th>Exit</th><th>Nateeja</th></tr></thead><tbody>';
     paperClosed.slice(0,10).forEach(function(t){
@@ -1898,22 +1924,22 @@ $("calcBtn").addEventListener("click",function(){
   var bal=parseFloat($("accBal").value), risk=parseFloat($("riskPct").value);
   var entry=parseFloat($("calcEntry").value), sl=parseFloat($("calcSL").value), pair=$("calcPair").value;
   var out=$("calcOut");
-  if(!(bal>0)||!(risk>0)||!(entry>0)||!(sl>0)||entry===sl){ out.innerHTML='<div class="banner">Saari values sahi bharein — Entry aur SL alag hone chahiye.</div>'; return; }
+  if(!(bal>0)||!(risk>0)||!(entry>0)||!(sl>0)||entry===sl){ out.innerHTML='<div class="banner">Fill in all values correctly — Entry and SL must be different.</div>'; return; }
   var riskUsd=bal*risk/100, dist=Math.abs(entry-sl), lot, note="";
-  if(pair==="XAUUSD"){ lot=riskUsd/(dist*100); note="Gold: 1 lot = 100 oz, price $1 hile to $100/lot."; }
+  if(pair==="XAUUSD"){ lot=riskUsd/(dist*100); note="Gold: 1 lot = 100 oz — a $1 price move is $100/lot."; }
   else if(pair==="EURUSD"){ lot=riskUsd/(dist*100000); note="EUR/USD: 1 lot = 100,000 units."; }
-  else { lot=riskUsd/dist; note="BTC: 1 lot = 1 BTC hisaab se."; }
+  else { lot=riskUsd/dist; note="BTC: calculated as 1 lot = 1 BTC."; }
   var lotR=Math.floor(lot*100)/100;
-  out.innerHTML='<div class="newsitem"><div class="kv"><span>Risk amount (nuqsan ki hadd)</span><b>$'+riskUsd.toFixed(2)+'</b></div>'+
-    '<div class="kv"><span>Entry – SL farq</span><b>'+dist.toFixed(pair==="EURUSD"?5:2)+'</b></div>'+
-    '<div class="kv"><span>Hisabi lot size</span><b>'+lot.toFixed(3)+' lot</b></div>'+
-    '<div class="kv"><span>Use karne wala lot (0.01 steps)</span><b>'+(lotR>=0.01?lotR.toFixed(2)+" lot":"0.01 se kam — trade NA lein")+'</b></div>'+
-    '<p class="small muted" style="margin-top:6px">'+note+' Agar SL hit ho to nuqsan taqreeban $'+riskUsd.toFixed(2)+' hoga — is se zyada kabhi risk na lein.</p></div>';
+  out.innerHTML='<div class="newsitem"><div class="kv"><span>Risk amount (max loss)</span><b>$'+riskUsd.toFixed(2)+'</b></div>'+
+    '<div class="kv"><span>Entry – SL distance</span><b>'+dist.toFixed(pair==="EURUSD"?5:2)+'</b></div>'+
+    '<div class="kv"><span>Calculated lot size</span><b>'+lot.toFixed(3)+' lot</b></div>'+
+    '<div class="kv"><span>Lot to use (0.01 steps)</span><b>'+(lotR>=0.01?lotR.toFixed(2)+" lot":"Below 0.01 — do NOT trade")+'</b></div>'+
+    '<p class="small muted" style="margin-top:6px">'+note+' SL hit ≈ $'+riskUsd.toFixed(2)+' loss.</p></div>';
 });
 $("calcFill").addEventListener("click",function(){
-  if(!lastSignal){ $("calcOut").innerHTML='<div class="banner">Pehle analysis chalain taake signal ki Entry/SL mile.</div>'; return; }
+  if(!lastSignal){ $("calcOut").innerHTML='<div class="banner">Run an analysis first to get the signal Entry/SL.</div>'; return; }
   $("calcPair").value=lastSignal.pair; $("calcEntry").value=lastSignal.entry.toFixed(PAIRS[lastSignal.pair].dec); $("calcSL").value=lastSignal.sl.toFixed(PAIRS[lastSignal.pair].dec);
-  $("calcOut").innerHTML='<p class="small muted">Signal ki Entry aur SL bhar di gayi hain — ab "Lot Size hisaab karein" dabain.</p>';
+  $("calcOut").innerHTML='<p class="small muted">Entry and SL filled in — press "Calculate Lot Size".</p>';
 });
 
 /* ============ TWELVE DATA KEY — save / remove (sirf browser ki localStorage) ============ */
@@ -1921,16 +1947,16 @@ function renderKeyStatus(){
   var st=$("tdKeyStatus"); if(!st) return;
   var inp=$("tdKeyInput");
   if(tdKey){
-    st.innerHTML="✅ <b>Key save hai</b> (••••"+tdKey.slice(-4)+") — Gold aur EUR/USD ab <b>LIVE</b> data par chalenge. Key badalni ho to nayi key paste karke Save karein.";
-    if(inp){ inp.value=""; inp.placeholder="Key save hai — badalne ke liye nayi key yahan paste karein"; }
+    st.innerHTML="✅ <b>Key saved</b> (••••"+tdKey.slice(-4)+") — Gold and EUR/USD are <b>LIVE</b>.";
+    if(inp){ inp.value=""; inp.placeholder="Key saved — paste a new key here to change it"; }
   } else {
-    st.innerHTML="Abhi koi key nahi lagi — phir bhi Gold aur EUR/USD ki <b>price LIVE</b> hai (bina key ke, har 60s), badge <b>LIVE PRICE — DEMO ANALYSIS</b> hai. Key lagate hi poori candles bhi <b>LIVE DATA</b> ho jayengi (BTC pehle se live hai).";
-    if(inp){ inp.placeholder="Apni Twelve Data API key yahan paste karein"; }
+    st.innerHTML="No key yet — price is still <b>LIVE</b> (no key, every 60s).";
+    if(inp){ inp.placeholder="Paste your Twelve Data API key here"; }
   }
 }
 $("tdKeySave").addEventListener("click",function(){
   var v=$("tdKeyInput").value.trim();
-  if(!v){ $("tdKeyStatus").innerHTML="⚠ Pehle key paste karein, phir Save dabain."; return; }
+  if(!v){ $("tdKeyStatus").innerHTML="⚠ Paste a key first, then press Save."; return; }
   tdKey=v;
   try{ localStorage.setItem("exnessBotTdKey", v); }catch(e){}
   renderKeyStatus();
@@ -1961,15 +1987,15 @@ function setMachine(on){
   var btn=$("machineBtn");
   btn.setAttribute("aria-pressed", machineOn?"true":"false");
   btn.classList.toggle("on", machineOn);
-  btn.textContent = machineOn ? "⏹ Machine BAND karein" : "▶ Machine START karein";
+  btn.textContent = machineOn ? "⏹ Stop Engine" : "▶ Start Engine";
   $("machDot").classList.toggle("on", machineOn);
-  $("machText").textContent = machineOn ? "Machine CHAL rahi hai" : "Machine BAND hai";
+  $("machText").textContent = machineOn ? "Engine Running" : "Engine Off";
   if(machineOn){
-    $("machSub").textContent="Analysis chal raha hai — neeche BUY (LONG) / SELL (SHORT) signal, Chance % aur saare indicators dekhein. Signal 5 minute tak locked rehta hai aur upar timer mein Signal valid countdown chalega.";
+    $("machSub").textContent="Analysis running.";
     lastSignal=null;
     if(candles.length>=60) runAnalysis(true); else loadData(true);
   } else {
-    $("machSub").textContent="Machine band hai — analysis aur signal dekhne ke liye ▶ Machine START karein dabain. Machine band hone par timer aur reversal warning bhi band ho jate hain aur koi signal nahi dikhta.";
+    $("machSub").textContent="Engine is off — press ▶ Start Engine.";
     lastSignal=null;
     hideTimer(); hideReversalWarning();
     renderWaiting();
@@ -1981,11 +2007,11 @@ function renderVoiceBtn(){
   var b=$("voiceToggleBtn"); if(!b) return;
   b.setAttribute("aria-pressed", voiceOn?"true":"false");
   b.className="voice-btn "+(voiceOn?"on":"off");
-  b.textContent = voiceOn ? "🔊 Speaker ON — Voice chal rahi hai" : "🔇 Speaker OFF — Voice band hai";
+  b.textContent = voiceOn ? "🔊 Speaker On" : "🔇 Speaker Off";
   var vs=$("voiceStatus");
   if(vs){
-    if(!("speechSynthesis" in window)) vs.textContent="⚠ Is browser mein voice (speechSynthesis) available nahi hai — bolne wala analysis neeche likha hua parh lein.";
-    else if(!voiceOn) vs.textContent="Voice BAND hai — naya signal aane par bot nahi bolega. Chalane ke liye Speaker ON dabain. Likha hua bolne wala analysis neeche har waqt aata rahega.";
+    if(!("speechSynthesis" in window)) vs.textContent="⚠ Voice is not available in this browser.";
+    else if(!voiceOn) vs.textContent="Voice is OFF — press Speaker On to enable it.";
   }
 }
 $("voiceToggleBtn").addEventListener("click",function(){
@@ -1994,9 +2020,9 @@ $("voiceToggleBtn").addEventListener("click",function(){
   renderVoiceBtn();
   if(voiceOn){
     var vs=$("voiceStatus");
-    if(vs && ("speechSynthesis" in window)) vs.textContent="Voice ON hai — naya BUY/SELL signal lock hote hi bot khud bol kar Entry, SL aur TP batayega.";
+    if(vs && ("speechSynthesis" in window)) vs.textContent="Voice is ON — new signals are announced out loud.";
     /* User ke click se speech unlock bhi ho jata hai — chhoti si tasdeeq bol do */
-    speakText("Voice on hai. Naya signal aate hi main bol kar bataunga.");
+    speakText("Voice is on.");
   }
 });
 $("speakAnalysisBtn").addEventListener("click",function(){
@@ -2004,17 +2030,17 @@ $("speakAnalysisBtn").addEventListener("click",function(){
   var a=null;
   try{ a=buildSpokenAnalysis(); }catch(e){ a=null; }
   var vs=$("voiceStatus");
-  if(!a){ if(vs) vs.textContent="Abhi analysis tayyar nahi hai — machine chal rahi ho aur signal aa jaye to phir ye button dabain."; return; }
+  if(!a){ if(vs) vs.textContent="No analysis ready yet."; return; }
   var ok=speakText(a.plain);
-  if(vs) vs.textContent = ok ? "🔊 Bot poora analysis bol raha hai — sun lein. Band karna ho to Speaker OFF dabain." : "⚠ Awaz nahi chal saki — neeche likha hua analysis parh lein.";
+  if(vs) vs.textContent = ok ? "🔊 Reading the full analysis." : "⚠ Voice could not play.";
 });
 if("speechSynthesis" in window){ try{ window.speechSynthesis.getVoices(); if(window.speechSynthesis.onvoiceschanged!==undefined) window.speechSynthesis.onvoiceschanged=function(){ try{ window.speechSynthesis.getVoices(); }catch(e){} }; }catch(e){} }
 $("refreshBtn").addEventListener("click",function(){ loadData(true); });
 $("analyzeBtn").addEventListener("click",function(){
-  if(!machineOn){ $("machSub").textContent="⚠ Pehle upar wala ▶ Machine START karein button dabain — phir hi signal aayega."; $("machineBtn").focus(); window.scrollTo({top:0,behavior:"smooth"}); return; }
+  if(!machineOn){ $("machSub").textContent="⚠ Press the ▶ Start Engine button above first — only then will a signal appear."; $("machineBtn").focus(); window.scrollTo({top:0,behavior:"smooth"}); return; }
   if(lastSignal && Date.now()<lastSignal.lockedUntil && lastSignal.pair===curPair && lastSignal.tf===curTF){
     showTimer(lastSignal.lockedUntil-Date.now(), lastSignal.dir);
-    $("lockNote").innerHTML="🔒 <b>Signal valid: "+fmtCountdown(lastSignal.lockedUntil-Date.now())+"</b> — signal abhi locked hai, is doran flip nahi hoga. Timer khatam hone par naya analysis banega.";
+    $("lockNote").innerHTML="🔒 <b>Signal valid: "+fmtCountdown(lastSignal.lockedUntil-Date.now())+"</b> — signal locked for 5 minutes.";
     return;
   }
   lastSignal=null; runAnalysis(true);
@@ -2056,10 +2082,10 @@ setInterval(tickTimer,1000);
 machineOn=true;
 $("machineBtn").setAttribute("aria-pressed","true");
 $("machineBtn").classList.add("on");
-$("machineBtn").textContent="⏹ Machine BAND karein";
+$("machineBtn").textContent="⏹ Stop Engine";
 $("machDot").classList.add("on");
-$("machText").textContent="Machine CHAL rahi hai";
-$("machSub").textContent="Analysis chal raha hai — neeche BUY (LONG) / SELL (SHORT) signal, Chance % aur saare indicators dekhein.";
+$("machText").textContent="Engine Running";
+$("machSub").textContent="Analysis running.";
 renderKeyStatus();
 renderVoiceBtn();
 loadData(false);
