@@ -1155,4 +1155,74 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+
+<!-- Decorative spider + web overlay: pure decoration. pointer-events:none, so it never blocks taps, clicks or typing (including the lock-screen code input). Self-contained, no external images or scripts. -->
+<style>
+#spider-overlay{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden}
+#spider-overlay .web{position:absolute;opacity:.22}
+#spider-overlay .web.tr{top:0;right:0}
+#spider-overlay .web.bl{bottom:0;left:0}
+#spider{position:absolute;top:0;left:0;width:62px;height:62px;will-change:transform,filter;pointer-events:none}
+#spider svg{display:block;width:100%;height:100%}
+#spider .leg{transform-box:view-box;animation:spiderLeg .55s ease-in-out infinite alternate;animation-play-state:paused}
+#spider.moving .leg{animation-play-state:running}
+@keyframes spiderLeg{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+</style>
+<div id="spider-overlay" aria-hidden="true">
+<svg class="web tr" width="340" height="340" viewBox="0 0 340 340" fill="none" stroke="#dfe8e2" stroke-width="1" aria-hidden="true"><line x1="340" y1="0" x2="0" y2="25"/><line x1="340" y1="0" x2="0" y2="75"/><line x1="340" y1="0" x2="0" y2="125"/><line x1="340" y1="0" x2="0" y2="175"/><line x1="340" y1="0" x2="0" y2="225"/><line x1="340" y1="0" x2="0" y2="275"/><line x1="340" y1="0" x2="0" y2="325"/><line x1="340" y1="0" x2="0" y2="340"/><line x1="340" y1="0" x2="25" y2="340"/><line x1="340" y1="0" x2="75" y2="340"/><line x1="340" y1="0" x2="125" y2="340"/><line x1="340" y1="0" x2="175" y2="340"/><line x1="340" y1="0" x2="225" y2="340"/><line x1="340" y1="0" x2="275" y2="340"/><line x1="340" y1="0" x2="325" y2="340"/><path d="M292.1 3.5 Q296.0 6.4 293.1 10.3"/><path d="M293.1 10.3 Q297.3 12.5 294.9 16.6"/><path d="M294.9 16.6 Q299.2 17.9 297.3 22.0"/><path d="M297.3 22.0 Q301.5 22.5 300.0 26.5"/><path d="M300.0 26.5 Q304.0 26.4 302.7 30.2"/><path d="M302.7 30.2 Q306.5 29.5 305.3 33.2"/><path d="M305.3 33.2 Q308.1 31.2 306.1 33.9"/><path d="M306.1 33.9 Q309.0 32.2 307.4 35.2"/><path d="M307.4 35.2 Q311.1 34.0 310.5 37.9"/><path d="M310.5 37.9 Q314.4 36.5 314.3 40.6"/><path d="M314.3 40.6 Q318.3 38.9 319.0 43.2"/><path d="M319.0 43.2 Q323.1 41.2 324.6 45.5"/><path d="M324.6 45.5 Q328.7 43.1 331.0 47.1"/><path d="M331.0 47.1 Q334.8 44.2 337.9 48.0"/><path d="M252.2 6.5 Q259.2 11.8 254.1 19.0"/><path d="M254.1 19.0 Q261.6 22.9 257.4 30.4"/><path d="M257.4 30.4 Q265.2 32.8 261.8 40.3"/><path d="M261.8 40.3 Q269.5 41.3 266.6 48.6"/><path d="M266.6 48.6 Q274.1 48.3 271.6 55.3"/><path d="M271.6 55.3 Q278.6 54.0 276.4 60.8"/><path d="M276.4 60.8 Q281.5 57.2 277.8 62.2"/><path d="M277.8 62.2 Q283.3 59.0 280.2 64.6"/><path d="M280.2 64.6 Q287.0 62.3 285.9 69.4"/><path d="M285.9 69.4 Q293.0 66.9 293.0 74.4"/><path d="M293.0 74.4 Q300.3 71.4 301.6 79.2"/><path d="M301.6 79.2 Q309.0 75.6 311.8 83.4"/><path d="M311.8 83.4 Q319.2 78.9 323.5 86.4"/><path d="M323.5 86.4 Q330.5 81.1 336.1 87.9"/><path d="M212.3 9.4 Q222.5 17.2 215.0 27.6"/><path d="M215.0 27.6 Q226.0 33.4 219.9 44.2"/><path d="M219.9 44.2 Q231.2 47.8 226.2 58.6"/><path d="M226.2 58.6 Q237.5 60.1 233.3 70.6"/><path d="M233.3 70.6 Q244.1 70.3 240.5 80.5"/><path d="M240.5 80.5 Q250.7 78.6 247.5 88.4"/><path d="M247.5 88.4 Q254.9 83.2 249.5 90.5"/><path d="M249.5 90.5 Q257.5 85.7 253.0 93.9"/><path d="M253.0 93.9 Q263.0 90.6 261.3 101.0"/><path d="M261.3 101.0 Q271.6 97.2 271.6 108.2"/><path d="M271.6 108.2 Q282.2 103.8 284.1 115.2"/><path d="M284.1 115.2 Q294.9 109.9 299.0 121.3"/><path d="M299.0 121.3 Q309.8 114.8 316.0 125.7"/><path d="M316.0 125.7 Q326.2 117.9 334.4 127.9"/><path d="M172.5 12.3 Q185.8 22.6 175.9 36.2"/><path d="M175.9 36.2 Q190.4 43.8 182.3 58.0"/><path d="M182.3 58.0 Q197.2 62.7 190.6 76.9"/><path d="M190.6 76.9 Q205.4 78.9 199.9 92.7"/><path d="M199.9 92.7 Q214.1 92.2 209.4 105.7"/><path d="M209.4 105.7 Q222.8 103.1 218.6 116.1"/><path d="M218.6 116.1 Q228.3 109.2 221.2 118.8"/><path d="M221.2 118.8 Q231.7 112.5 225.8 123.2"/><path d="M225.8 123.2 Q238.9 118.9 236.7 132.5"/><path d="M236.7 132.5 Q250.2 127.6 250.2 142.0"/><path d="M250.2 142.0 Q264.1 136.3 266.7 151.1"/><path d="M266.7 151.1 Q280.9 144.3 286.2 159.1"/><path d="M286.2 159.1 Q300.3 150.7 308.5 165.0"/><path d="M308.5 165.0 Q321.9 154.7 332.6 167.8"/><path d="M132.6 15.3 Q149.1 27.9 136.9 44.8"/><path d="M136.9 44.8 Q154.8 54.2 144.8 71.8"/><path d="M144.8 71.8 Q163.2 77.6 155.1 95.2"/><path d="M155.1 95.2 Q173.4 97.6 166.5 114.8"/><path d="M166.5 114.8 Q184.2 114.2 178.3 130.8"/><path d="M178.3 130.8 Q194.9 127.6 189.6 143.7"/><path d="M189.6 143.7 Q201.7 135.2 192.9 147.1"/><path d="M192.9 147.1 Q205.9 139.3 198.6 152.6"/><path d="M198.6 152.6 Q214.8 147.2 212.1 164.1"/><path d="M212.1 164.1 Q228.9 158.0 228.8 175.8"/><path d="M228.8 175.8 Q246.1 168.7 249.2 187.1"/><path d="M249.2 187.1 Q266.8 178.6 273.4 197.0"/><path d="M273.4 197.0 Q290.9 186.6 300.9 204.3"/><path d="M300.9 204.3 Q317.6 191.6 330.8 207.8"/><path d="M92.7 18.2 Q112.4 33.3 97.8 53.4"/><path d="M97.8 53.4 Q119.2 64.6 107.2 85.6"/><path d="M107.2 85.6 Q129.3 92.6 119.5 113.5"/><path d="M119.5 113.5 Q141.3 116.4 133.2 136.9"/><path d="M133.2 136.9 Q154.2 136.2 147.2 156.0"/><path d="M147.2 156.0 Q167.0 152.2 160.7 171.4"/><path d="M160.7 171.4 Q175.1 161.2 164.6 175.4"/><path d="M164.6 175.4 Q180.1 166.1 171.5 181.9"/><path d="M171.5 181.9 Q190.7 175.5 187.5 195.6"/><path d="M187.5 195.6 Q207.5 188.4 207.5 209.6"/><path d="M207.5 209.6 Q228.0 201.2 231.7 223.1"/><path d="M231.7 223.1 Q252.7 213.0 260.5 234.9"/><path d="M260.5 234.9 Q281.4 222.5 293.4 243.6"/><path d="M293.4 243.6 Q313.3 228.4 329.1 247.8"/><path d="M52.8 21.1 Q75.7 38.7 58.8 62.0"/><path d="M58.8 62.0 Q83.6 75.0 69.7 99.4"/><path d="M69.7 99.4 Q95.3 107.5 83.9 131.8"/><path d="M83.9 131.8 Q109.3 135.2 99.8 158.9"/><path d="M99.8 158.9 Q124.2 158.1 116.1 181.1"/><path d="M116.1 181.1 Q139.1 176.7 131.8 199.0"/><path d="M131.8 199.0 Q148.5 187.2 136.4 203.6"/><path d="M136.4 203.6 Q154.3 192.9 144.3 211.3"/><path d="M144.3 211.3 Q166.7 203.9 163.0 227.2"/><path d="M163.0 227.2 Q186.1 218.8 186.1 243.4"/><path d="M186.1 243.4 Q210.0 233.6 214.3 259.1"/><path d="M214.3 259.1 Q238.6 247.3 247.7 272.8"/><path d="M247.7 272.8 Q272.0 258.4 285.9 282.9"/><path d="M285.9 282.9 Q309.0 265.3 327.3 287.7"/><path d="M12.9 24.1 Q39.0 44.0 19.7 70.7"/><path d="M19.7 70.7 Q48.0 85.5 32.1 113.2"/><path d="M32.1 113.2 Q61.3 122.4 48.4 150.1"/><path d="M48.4 150.1 Q77.2 154.0 66.5 181.0"/><path d="M66.5 181.0 Q94.2 180.1 85.0 206.3"/><path d="M85.0 206.3 Q111.2 201.3 102.9 226.6"/><path d="M102.9 226.6 Q121.9 213.2 108.1 231.9"/><path d="M108.1 231.9 Q128.5 219.7 117.1 240.6"/><path d="M117.1 240.6 Q142.6 232.2 138.4 258.7"/><path d="M138.4 258.7 Q164.7 249.2 164.7 277.2"/><path d="M164.7 277.2 Q191.9 266.1 196.8 295.1"/><path d="M196.8 295.1 Q224.6 281.7 234.9 310.7"/><path d="M234.9 310.7 Q262.5 294.2 278.4 322.2"/><path d="M278.4 322.2 Q304.6 302.1 325.5 327.7"/></svg>
+<svg class="web bl" width="230" height="230" viewBox="0 0 230 230" fill="none" stroke="#dfe8e2" stroke-width="1" aria-hidden="true"><line x1="0" y1="230" x2="25" y2="0"/><line x1="0" y1="230" x2="75" y2="0"/><line x1="0" y1="230" x2="125" y2="0"/><line x1="0" y1="230" x2="175" y2="0"/><line x1="0" y1="230" x2="225" y2="0"/><line x1="0" y1="230" x2="230" y2="0"/><line x1="0" y1="230" x2="230" y2="25"/><line x1="0" y1="230" x2="230" y2="75"/><line x1="0" y1="230" x2="230" y2="125"/><line x1="0" y1="230" x2="230" y2="175"/><line x1="0" y1="230" x2="230" y2="225"/><path d="M4.5 188.2 Q8.2 192.0 13.0 190.1"/><path d="M13.0 190.1 Q15.4 194.3 20.1 193.1"/><path d="M20.1 193.1 Q21.1 197.3 25.4 196.6"/><path d="M25.4 196.6 Q25.5 200.5 29.4 200.0"/><path d="M29.4 200.0 Q27.5 202.2 29.7 200.3"/><path d="M29.7 200.3 Q28.4 203.2 31.4 202.1"/><path d="M31.4 202.1 Q30.8 206.1 34.8 206.5"/><path d="M34.8 206.5 Q34.0 211.0 38.2 212.6"/><path d="M38.2 212.6 Q36.7 217.4 40.8 220.2"/><path d="M40.8 220.2 Q38.5 225.0 42.0 229.1"/><path d="M8.2 154.4 Q14.8 161.3 23.6 157.7"/><path d="M23.6 157.7 Q27.8 165.4 36.3 163.2"/><path d="M36.3 163.2 Q38.3 170.8 46.0 169.5"/><path d="M46.0 169.5 Q46.1 176.6 53.1 175.7"/><path d="M53.1 175.7 Q49.7 179.7 53.7 176.3"/><path d="M53.7 176.3 Q51.4 181.5 56.7 179.4"/><path d="M56.7 179.4 Q55.7 186.7 63.0 187.5"/><path d="M63.0 187.5 Q61.4 195.6 69.1 198.4"/><path d="M69.1 198.4 Q66.5 207.1 73.9 212.3"/><path d="M73.9 212.3 Q69.7 221.0 76.0 228.3"/><path d="M11.9 120.6 Q21.4 130.6 34.1 125.4"/><path d="M34.1 125.4 Q40.3 136.5 52.5 133.4"/><path d="M52.5 133.4 Q55.4 144.4 66.6 142.5"/><path d="M66.6 142.5 Q66.7 152.7 76.9 151.4"/><path d="M76.9 151.4 Q71.9 157.3 77.8 152.2"/><path d="M77.8 152.2 Q74.4 159.8 82.1 156.8"/><path d="M82.1 156.8 Q80.6 167.4 91.2 168.5"/><path d="M91.2 168.5 Q88.9 180.2 100.1 184.3"/><path d="M100.1 184.3 Q96.2 196.9 107.0 204.4"/><path d="M107.0 204.4 Q100.8 217.0 110.0 227.6"/><path d="M15.6 86.8 Q28.0 99.8 44.6 93.1"/><path d="M44.6 93.1 Q52.7 107.5 68.8 103.5"/><path d="M68.8 103.5 Q72.5 117.9 87.2 115.4"/><path d="M87.2 115.4 Q87.4 128.9 100.7 127.1"/><path d="M100.7 127.1 Q94.2 134.8 101.8 128.2"/><path d="M101.8 128.2 Q97.3 138.1 107.5 134.2"/><path d="M107.5 134.2 Q105.5 148.0 119.4 149.5"/><path d="M119.4 149.5 Q116.4 164.8 131.0 170.2"/><path d="M131.0 170.2 Q126.0 186.6 140.1 196.5"/><path d="M140.1 196.5 Q132.0 213.0 144.0 226.9"/><path d="M19.2 53.0 Q34.6 69.1 55.2 60.8"/><path d="M55.2 60.8 Q65.2 78.6 85.0 73.6"/><path d="M85.0 73.6 Q89.6 91.4 107.8 88.3"/><path d="M107.8 88.3 Q108.0 105.0 124.5 102.8"/><path d="M124.5 102.8 Q116.4 112.3 125.9 104.1"/><path d="M125.9 104.1 Q120.3 116.4 132.9 111.6"/><path d="M132.9 111.6 Q130.4 128.7 147.6 130.5"/><path d="M147.6 130.5 Q143.9 149.4 161.9 156.1"/><path d="M161.9 156.1 Q155.7 176.4 173.1 188.6"/><path d="M173.1 188.6 Q163.2 209.0 178.0 226.1"/><path d="M22.9 19.2 Q41.2 38.4 65.7 28.4"/><path d="M65.7 28.4 Q77.6 49.7 101.2 43.7"/><path d="M101.2 43.7 Q106.7 65.0 128.4 61.3"/><path d="M128.4 61.3 Q128.6 81.1 148.3 78.5"/><path d="M148.3 78.5 Q138.6 89.8 149.9 80.1"/><path d="M149.9 80.1 Q143.3 94.7 158.3 88.9"/><path d="M158.3 88.9 Q155.3 109.3 175.8 111.5"/><path d="M175.8 111.5 Q171.4 134.0 192.9 142.0"/><path d="M192.9 142.0 Q185.5 166.2 206.2 180.7"/><path d="M206.2 180.7 Q194.4 204.9 211.9 225.4"/></svg>
+<div id="spider"><svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#2b3630" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path class="leg" style="transform-origin:50px 42px;animation-duration:0.48s;animation-delay:0.00s" d="M50 42 L30 28 L14 16"/><path class="leg" style="transform-origin:70px 42px;animation-duration:0.48s;animation-delay:0.14s" d="M70 42 L90 28 L106 16"/><path class="leg" style="transform-origin:48px 50px;animation-duration:0.55s;animation-delay:0.09s" d="M48 50 L26 46 L8 42"/><path class="leg" style="transform-origin:72px 50px;animation-duration:0.55s;animation-delay:0.23s" d="M72 50 L94 46 L112 42"/><path class="leg" style="transform-origin:48px 58px;animation-duration:0.51s;animation-delay:0.18s" d="M48 58 L26 68 L10 78"/><path class="leg" style="transform-origin:72px 58px;animation-duration:0.51s;animation-delay:0.32s" d="M72 58 L94 68 L110 78"/><path class="leg" style="transform-origin:50px 64px;animation-duration:0.57s;animation-delay:0.06s" d="M50 64 L30 80 L16 96"/><path class="leg" style="transform-origin:70px 64px;animation-duration:0.57s;animation-delay:0.20s" d="M70 64 L90 80 L104 96"/></g><ellipse cx="60" cy="80" rx="19" ry="25" fill="#101613" stroke="#00e676" stroke-opacity="0.45" stroke-width="1"/><ellipse cx="60" cy="74" rx="3" ry="5" fill="#d4af37" opacity="0.85"/><circle cx="60" cy="88" r="2.5" fill="#00e676"/><ellipse cx="60" cy="50" rx="13" ry="11" fill="#161d19"/><circle cx="55" cy="44" r="1.8" fill="#d4af37"/><circle cx="65" cy="44" r="1.8" fill="#d4af37"/></svg></div>
+</div>
+<script>
+/* Decorative crawling spider: wanders the whole screen on random waypoints,
+   slow speed, occasional pauses, smooth turns toward travel direction.
+   Depth changes give a 3D feel (closer = bigger + stronger shadow). */
+(function(){
+  var sp=document.getElementById('spider');
+  if(!sp){return;}
+  var W=function(){return window.innerWidth;}, H=function(){return window.innerHeight;};
+  var x=W()-90, y=70, tx=x, ty=y, angle=0, depth=1, depthTarget=1;
+  var speed=36, state='pause', pauseUntil=Date.now()+1200, last=performance.now();
+  function place(px,py,ang,dep){
+    sp.style.transform='translate('+px.toFixed(1)+'px,'+py.toFixed(1)+'px) translate(-50%,-50%) rotate('+ang.toFixed(1)+'deg) scale('+dep.toFixed(3)+')';
+    sp.style.filter='drop-shadow(0 '+(3+7*dep).toFixed(1)+'px '+(4+9*dep).toFixed(1)+'px rgba(0,0,0,'+(0.20+0.35*dep).toFixed(2)+'))';
+    sp.style.opacity=(0.72+0.26*dep).toFixed(2);
+  }
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    place(W()-80, 64, 25, 1); /* reduced motion: park the spider quietly on the web */
+    return;
+  }
+  function pickTarget(){
+    var m=44;
+    tx=m+Math.random()*(W()-2*m);
+    ty=m+Math.random()*(H()-2*m);
+    depthTarget=0.70+Math.random()*0.45;
+    state='move';
+  }
+  function frame(now){
+    var dt=Math.min(0.05,(now-last)/1000); last=now;
+    if(state==='pause'){
+      sp.classList.remove('moving');
+      if(now>=pauseUntil){pickTarget();}
+    }else{
+      sp.classList.add('moving');
+      var dx=tx-x, dy=ty-y, d=Math.sqrt(dx*dx+dy*dy), step=speed*dt;
+      if(d<=step+2){
+        x=tx; y=ty; state='pause';
+        pauseUntil=now+900+Math.random()*3200;
+      }else{
+        x+=dx/d*step; y+=dy/d*step;
+        var ta=Math.atan2(dx,-dy)*180/Math.PI;
+        var diff=((ta-angle+540)%360)-180;
+        angle+=diff*Math.min(1,dt*6);
+      }
+    }
+    depth+=(depthTarget-depth)*Math.min(1,dt*0.8);
+    place(x,y,angle,depth);
+    requestAnimationFrame(frame);
+  }
+  place(x,y,angle,depth);
+  requestAnimationFrame(frame);
+})();
+</script>
 </body></html>
