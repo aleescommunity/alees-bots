@@ -137,6 +137,23 @@ input[type="number"],select{background:#0b1210;border-color:#223129;color:var(--
 .rc-score div{background:linear-gradient(90deg,#00c65e,#00e676)}
 a{color:#00e676}
 </style>
+<style>
+/* ===== 3D DEPTH PASS v8 - deeper raised panels, strongest on analysis (.analysis-3d) ===== */
+.card,.radar-card,.macro-card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015) 38%,rgba(0,0,0,.22)),var(--surface);border:1px solid #223129;border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(0,0,0,.45);border-radius:14px;box-shadow:0 22px 48px rgba(0,0,0,.6),0 7px 18px rgba(0,0,0,.48),0 0 0 1px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.06) inset,0 -2px 0 rgba(0,0,0,.38) inset}
+.terminal{box-shadow:0 24px 52px rgba(0,0,0,.62),0 8px 20px rgba(0,0,0,.5),0 0 0 1px #223129,0 0 42px rgba(0,230,118,.08),0 1px 0 rgba(255,255,255,.06) inset,0 -2px 0 rgba(0,0,0,.38) inset}
+.card.analysis-3d,.terminal.analysis-3d{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.02) 40%,rgba(0,0,0,.26)),var(--surface);border:1px solid #2a3d31;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(0,0,0,.5);box-shadow:0 30px 64px rgba(0,0,0,.68),0 10px 26px rgba(0,0,0,.55),0 0 38px rgba(0,230,118,.14),0 0 0 1px rgba(0,0,0,.3),0 1px 0 rgba(255,255,255,.09) inset,0 -2px 0 rgba(0,0,0,.42) inset}
+.card h2,.terminal h2{text-shadow:0 1px 2px rgba(0,0,0,.65)}
+.ind-panel,.signal-panel{background:linear-gradient(180deg,rgba(255,255,255,.02),rgba(0,0,0,.16));box-shadow:inset 0 2px 10px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.04) inset}
+.signal-badge{box-shadow:0 10px 24px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.08) inset,0 -2px 0 rgba(0,0,0,.3) inset}
+.signal-badge.long{box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 30px rgba(0,230,118,.3),0 1px 0 rgba(255,255,255,.08) inset,0 -2px 0 rgba(0,0,0,.3) inset}
+.signal-badge.short{box-shadow:0 10px 24px rgba(0,0,0,.5),0 0 30px rgba(255,107,94,.26),0 1px 0 rgba(255,255,255,.08) inset,0 -2px 0 rgba(0,0,0,.3) inset}
+.verdict{box-shadow:0 8px 20px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.07) inset,0 -2px 0 rgba(0,0,0,.3) inset}
+.verdict.long{box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 28px rgba(0,230,118,.26),0 1px 0 rgba(255,255,255,.07) inset,0 -2px 0 rgba(0,0,0,.3) inset}
+.verdict.short{box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 28px rgba(255,107,94,.24),0 1px 0 rgba(255,255,255,.07) inset,0 -2px 0 rgba(0,0,0,.3) inset}
+.btn{box-shadow:0 8px 22px rgba(0,230,118,.4),0 1px 0 rgba(255,255,255,.4) inset,0 -2px 0 rgba(0,0,0,.28) inset}
+.seg button{box-shadow:0 4px 12px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.06) inset,0 -2px 0 rgba(0,0,0,.3) inset}
+.seg button[aria-pressed="true"]{box-shadow:0 8px 22px rgba(0,230,118,.4),0 1px 0 rgba(255,255,255,.4) inset,0 -2px 0 rgba(0,0,0,.28) inset}
+</style>
 </head>
 <body class="locked">
 <div class="lock-screen" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
@@ -311,7 +328,7 @@ else{showError(MSG_WRONG);}
 <section aria-labelledby="live-h">
 <h2 id="live-h">Live Market Chart — Binance Public Data</h2>
 <p class="sec-sub">Binance USDT-M Perp · Live</p>
-<div class="card terminal">
+<div class="card terminal analysis-3d">
 <div class="term-head"><div class="coin-tabs" role="group" aria-label="Coin for the live chart">
 <button class="coin-tab" data-lcoin="BTC" aria-pressed="true">BTC/USDT</button><button class="coin-tab" data-lcoin="ETH" aria-pressed="false">ETH/USDT</button><button class="coin-tab" data-lcoin="SOL" aria-pressed="false">SOL/USDT</button><button class="coin-tab" data-lcoin="BNB" aria-pressed="false">BNB/USDT</button></div>
 <div class="coin-tabs" role="group" aria-label="Live chart timeframe">
@@ -325,7 +342,7 @@ else{showError(MSG_WRONG);}
 
 <p class="src">Source: Binance public market data (USDT-M Futures). No live trading from this page.</p>
 </div>
-<div class="card" style="margin-top:10px" id="liveSigCard">
+<div class="card analysis-3d" style="margin-top:10px" id="liveSigCard">
 <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
 <h3 style="margin:0">Live Chart Analysis — learning only, not a real trade</h3>
 <span class="chip"><span class="dot" id="liveSigDot"></span><span id="liveSigStatus">Loading live signal…</span></span>
@@ -357,7 +374,7 @@ else{showError(MSG_WRONG);}
 <section aria-labelledby="term-h">
 <h2 id="term-h">Signal Terminal — Live Binance Data</h2>
 
-<div class="card terminal">
+<div class="card terminal analysis-3d">
 <div class="term-head"><div class="coin-tabs" role="group" aria-label="Select a coin">
 <button class="coin-tab" data-coin="BTC" aria-pressed="true">BTC/USDT</button><button class="coin-tab" data-coin="ETH" aria-pressed="false">ETH/USDT</button><button class="coin-tab" data-coin="SOL" aria-pressed="false">SOL/USDT</button><button class="coin-tab" data-coin="BNB" aria-pressed="false">BNB/USDT</button></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="btnRun">▶ Start Bot</button><button class="btn ghost" id="btnReset" style="background:transparent;color:var(--accent)">Paper Reset</button></div></div>
