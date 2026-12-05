@@ -361,7 +361,8 @@ else{showError(MSG_WRONG);}
 
 <div style="padding:8px 12px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="chip"><span class="dot" id="liveDot"></span><span id="liveStatus">Loading live data…</span></span></div>
 <div style="padding:8px 12px 0"><div class="sig-warn" id="liveFallback" hidden><strong>Live data unavailable — showing demo chart.</strong> Could not reach Binance (network may be slow or blocked). Prices and candles below are demo, not live — do not trade on them. Keep the page open; the chart will go live automatically when the connection returns.</div></div>
-<div class="chart-box"><svg class="chart" id="liveChart" viewBox="0 0 720 320" role="img" aria-label="Live candlestick chart — Binance public data"></svg></div>
+<div class="chart-box" data-spider-chart><svg class="chart" id="liveChart" viewBox="0 0 720 320" role="img" aria-label="Live candlestick chart — Binance public data"></svg></div>
+  <div id="syncStatus" style="padding:2px 12px 0;font-size:12px;color:var(--muted)">SYNCING…</div>
 
 <p class="src">Source: Binance public market data (USDT-M Futures). No live trading from this page.</p>
 </div>
@@ -873,6 +874,7 @@ svg.innerHTML=parts.join("");
 function liveOHLC(last,suffix){return "O "+fmt(last.o,priceDec(last.o))+" · H "+fmt(last.h,priceDec(last.h))+" · L "+fmt(last.l,priceDec(last.l))+" · C "+fmt(last.c,priceDec(last.c))+suffix;}
 function liveApplyLive(kl,tk){
 live.mode="live";
+live.lastSyncAt=Date.now(); live.syncCoin=live.coin; live.syncTf=live.tf; updateLiveSyncLabel();
 $("liveDot").className="dot live";
 $("liveStatus").textContent="LIVE — Binance USDT-M Perp · "+live.coin+"/USDT · "+live.tf+" · updated "+timeStr(new Date())+" · price = Perp live";
 $("liveFallback").hidden=true;
@@ -979,7 +981,7 @@ function validKl(kl){return kl&&kl.length&&kl[0]&&kl[0].length>=6;}
    Spot klines are only a fallback if the futures endpoint fails. */
 var klP=fetchFutures("/fapi/v1/klines?symbol="+sym+"&interval="+live.tf+"&limit=200").then(function(kl){if(!validKl(kl))throw new Error("klines invalid");return kl;}).catch(function(){return fetchBinance("/api/v3/klines?symbol="+sym+"&interval="+live.tf+"&limit=200").then(function(kl){if(!validKl(kl))throw new Error("klines invalid");return kl;});});
 var tkP=fetchFutures("/fapi/v1/ticker/24hr?symbol="+sym).then(function(tk){return (tk&&tk.priceChangePercent!==undefined)?tk:null;}).catch(function(){return fetchBinance("/api/v3/ticker/24hr?symbol="+sym).then(function(tk){return (tk&&tk.priceChangePercent!==undefined)?tk:null;}).catch(function(){return null;});});
-klP.then(function(kl){return tkP.then(function(tk){liveApplyLive(kl,tk);});}).catch(function(){liveRenderDemo();}).then(function(){live.busy=false;liveWSConnect();});
+klP.then(function(kl){return tkP.then(function(tk){liveApplyLive(kl,tk);});}).catch(function(){if(live.mode==="live"&&live.candles&&live.candles.length&&live.syncCoin===live.coin&&live.syncTf===live.tf){updateLiveSyncLabel();}else{liveRenderDemo();}}).then(function(){live.busy=false;liveWSConnect();});
 }
 /* Merge the PERP tick into the last live candle (never the spot tick — the chart is Perp). */
 function mergePerpTick(coin,price){
@@ -1010,6 +1012,7 @@ if(cd.t===last.t){last.o=cd.o;last.h=cd.h;last.l=cd.l;last.c=cd.c;last.v=cd.v;}
 else if(cd.t>last.t){live.candles.push(cd);if(live.candles.length>400)live.candles.splice(0,live.candles.length-400);}
 else{return;}
 $("livePrice").textContent=fmtP(cd.c);
+      live.lastSyncAt=Date.now();
 $("liveOHLC").textContent=liveOHLC(cd,"");
 var now=Date.now();
 if(now-liveWSLastDraw>=500){liveWSLastDraw=now;drawLiveChart(live.candles.slice(-96));}
@@ -1179,6 +1182,28 @@ renderJournal();recalc();
 initEngine();initMacro();
 liveTick();live.timer=setInterval(liveTick,5000);
 pollTickers();setInterval(pollTickers,2000);
+/* Chart auto-sync backup: WS hi asal live hai; agar 30s se koi kamyab sync
+   na hua ho (5s tick ruk gaya ho ya tab wapas aayi ho) to REST se dobara
+   sync karo. Fail ho to pichli achi live candles hi rehne do — demo par mat
+   jao, chart kabhi blank nahi hota, price kabhi invent nahi hoti. */
+function updateLiveSyncLabel(){
+  var el=$("syncStatus"); if(!el) return;
+  if(!live.lastSyncAt){ el.textContent="SYNCING…"; return; }
+  var s=Math.max(0,Math.round((Date.now()-live.lastSyncAt)/1000));
+  var ago=(s===0?"just now":s+"s ago");
+  el.textContent=(Date.now()-live.lastSyncAt<=35000)
+    ? ("SYNCED • updated "+ago)
+    : ("SYNC OFFLINE — showing last good data • updated "+ago);
+}
+setInterval(function(){
+  if(!live || live.mode!=="live" || live.busy) return;
+  if(Date.now()-(live.lastSyncAt||0)>30000) liveTick();
+},30000);
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden && live && live.mode==="live" && Date.now()-(live.lastSyncAt||0)>30000) liveTick();
+});
+setInterval(updateLiveSyncLabel,1000);
+
 setInterval(function(){var sig=live.sig;var el=$("liveSigTimer");if(!sig||!sig.side||!el||el.hidden)return;var rem=sig.lockEnd-Date.now();el.textContent=rem>0?liveSigTimerText(sig,rem):"⏱ Lock expired — a new signal will be calculated on the next live refresh";},1000);
 })();
 </script>
@@ -1196,14 +1221,11 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
-<!-- Decorative full-page living web overlay v6: like the reference video - a FAST glowing network web spread across the WHOLE page (thin bright neon pink/cyan/green lines connecting pulsing glowing dots), whose hub DARTS to a new spot every 1-2 seconds so the web is never still; a small glossy black ORB (no legs, no brown) rides the hub exactly where the neon lines meet; plus the video's cute little robots - a white round-headed robot bottom-left and three tiny geometric mini-bots (pink triangle, red rounded-square, yellow hexagon) bottom-right, blinking, bobbing and shuffling. Two depth layers (far dim/slow, near bright/fast) plus mouse parallax for a 9D feel. Pure decoration. pointer-events:none, so it never blocks taps, clicks or typing (including the lock-screen code input). Self-contained, no external images or scripts. -->
+<!-- Chart spider v8 — no web. The glossy black ORB (~24px, neon rim, no legs) and the small mini robots live ONLY on the main candlestick chart: the orb darts to a new spot inside the chart every 1.2-2 seconds so it looks like it is analysing the chart; the robots sit calmly at the chart's bottom corners. When the chart is hidden the spider hides too. The pink neon frame and top light stay. Pure decoration. pointer-events:none, so it never blocks taps, clicks or typing (including the lock-screen code input). Self-contained, no external images or scripts. -->
 <style>
 #spider-overlay{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden}
-#spider-overlay .web{position:absolute;opacity:.22}
-#spider-overlay .web.bl{bottom:0;left:0}
 #spider-overlay .neon-frame{position:absolute;inset:0;border:2px solid rgba(255,45,149,.42);border-radius:10px;box-shadow:inset 0 0 18px rgba(255,45,149,.18),inset 0 0 90px rgba(255,45,149,.07),0 0 26px rgba(255,45,149,.14);pointer-events:none}
 #spider-overlay .top-light{position:absolute;top:0;left:0;right:0;height:140px;background:linear-gradient(to bottom,rgba(255,255,255,.05),rgba(255,255,255,0));pointer-events:none}
-#netweb{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
 #orbspider{position:absolute;top:0;left:0;width:24px;height:24px;will-change:transform;pointer-events:none;filter:drop-shadow(0 0 5px rgba(255,45,149,.45))}
 #orbspider svg{display:block;width:100%;height:100%}
 .minibot{position:absolute;bottom:6px;will-change:transform;pointer-events:none}
@@ -1222,167 +1244,103 @@ if ("serviceWorker" in navigator) {
 <div id="spider-overlay" aria-hidden="true">
 <div class="neon-frame" aria-hidden="true"></div>
 <div class="top-light" aria-hidden="true"></div>
-<canvas id="netweb" aria-hidden="true"></canvas>
 <div id="orbspider"><svg viewBox="0 0 26 26" aria-hidden="true"><defs><radialGradient id="orbGrad" cx="35%" cy="30%" r="85%"><stop offset="0%" stop-color="#4a4a52"/><stop offset="55%" stop-color="#0b0b0f"/><stop offset="100%" stop-color="#000000"/></radialGradient></defs><circle cx="13" cy="13" r="10" fill="url(#orbGrad)"/><path d="M5.6 8.2 A10 10 0 0 0 5.6 17.8" fill="none" stroke="#ff2d95" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><path d="M20.4 8.2 A10 10 0 0 1 20.4 17.8" fill="none" stroke="#00e5ff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/><circle cx="9.5" cy="9" r="2.1" fill="#ffffff" opacity="0.85"/><circle cx="16" cy="16.5" r="1" fill="#ffffff" opacity="0.5"/></svg></div>
 <div id="bot-white" class="minibot"><svg viewBox="0 0 46 54" aria-hidden="true"><defs><radialGradient id="wHeadGrad" cx="38%" cy="30%" r="85%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#e3e9ef"/><stop offset="100%" stop-color="#b7c2cd"/></radialGradient></defs><ellipse cx="23" cy="52" rx="14" ry="2" fill="#000000" opacity="0.35"/><line x1="23" y1="10" x2="23" y2="3" stroke="#8fa1b3" stroke-width="1.6" stroke-linecap="round"/><circle cx="23" cy="3" r="2.4" fill="#ff2d95"/><circle cx="23" cy="3" r="4.4" fill="#ff2d95" opacity="0.25"/><circle cx="7.5" cy="25" r="2.4" fill="#c8d2dc"/><circle cx="38.5" cy="25" r="2.4" fill="#c8d2dc"/><rect x="14" y="40" width="18" height="11" rx="4" fill="#232e3d"/><circle cx="23" cy="45.5" r="1.9" fill="#00e676"/><circle cx="23" cy="45.5" r="3.6" fill="#00e676" opacity="0.25"/><circle cx="23" cy="25" r="15.5" fill="url(#wHeadGrad)"/><ellipse class="eye" cx="17" cy="24" rx="2.6" ry="3.6" fill="#14181d"/><ellipse class="eye" cx="29" cy="24" rx="2.6" ry="3.6" fill="#14181d"/><circle cx="18" cy="22.6" r="0.9" fill="#ffffff"/><circle cx="30" cy="22.6" r="0.9" fill="#ffffff"/><path d="M19 31 Q23 34 27 31" fill="none" stroke="#2b3440" stroke-width="1.4" stroke-linecap="round"/><circle cx="12.5" cy="29" r="1.6" fill="#ff9ec6" opacity="0.55"/><circle cx="33.5" cy="29" r="1.6" fill="#ff9ec6" opacity="0.55"/></svg></div>
 <div id="bot-trio" class="minibot"><svg viewBox="0 0 118 40" aria-hidden="true"><ellipse cx="20" cy="24" rx="16" ry="13" fill="#ff5da2" opacity="0.16"/><ellipse cx="59" cy="24" rx="16" ry="13" fill="#ff5252" opacity="0.16"/><ellipse cx="98" cy="24" rx="16" ry="13" fill="#ffd23e" opacity="0.16"/><g class="mb"><path d="M20 6 L33 32 L7 32 Z" fill="#ff5da2" stroke="#ff8fc0" stroke-width="1" stroke-linejoin="round"/><circle cx="16" cy="22" r="1.7" fill="#1c1c22"/><circle cx="24" cy="22" r="1.7" fill="#1c1c22"/><path d="M17 26 Q20 28.5 23 26" fill="none" stroke="#1c1c22" stroke-width="1.2" stroke-linecap="round"/></g><g class="mb"><rect x="46" y="10" width="26" height="24" rx="7" fill="#ff5252" stroke="#ff8a80" stroke-width="1"/><circle cx="55" cy="21" r="1.8" fill="#1c1c22"/><circle cx="63" cy="21" r="1.8" fill="#1c1c22"/><path d="M56 25 Q59 27.5 62 25" fill="none" stroke="#1c1c22" stroke-width="1.2" stroke-linecap="round"/></g><g class="mb"><polygon points="98,7 110,13 110,27 98,33 86,27 86,13" fill="#ffd23e" stroke="#ffe082" stroke-width="1" stroke-linejoin="round"/><circle cx="94" cy="20" r="1.8" fill="#1c1c22"/><circle cx="102" cy="20" r="1.8" fill="#1c1c22"/><path d="M95 24 Q98 26.5 101 24" fill="none" stroke="#1c1c22" stroke-width="1.2" stroke-linecap="round"/></g></svg></div>
-<svg class="web bl" width="230" height="230" viewBox="0 0 230 230" fill="none" stroke="#dfe8e2" stroke-width="1" aria-hidden="true"><line x1="0" y1="230" x2="25" y2="0"/><line x1="0" y1="230" x2="75" y2="0"/><line x1="0" y1="230" x2="125" y2="0"/><line x1="0" y1="230" x2="175" y2="0"/><line x1="0" y1="230" x2="225" y2="0"/><line x1="0" y1="230" x2="230" y2="0"/><line x1="0" y1="230" x2="230" y2="25"/><line x1="0" y1="230" x2="230" y2="75"/><line x1="0" y1="230" x2="230" y2="125"/><line x1="0" y1="230" x2="230" y2="175"/><line x1="0" y1="230" x2="230" y2="225"/><path d="M4.5 188.2 Q8.2 192.0 13.0 190.1"/><path d="M13.0 190.1 Q15.4 194.3 20.1 193.1"/><path d="M20.1 193.1 Q21.1 197.3 25.4 196.6"/><path d="M25.4 196.6 Q25.5 200.5 29.4 200.0"/><path d="M29.4 200.0 Q27.5 202.2 29.7 200.3"/><path d="M29.7 200.3 Q28.4 203.2 31.4 202.1"/><path d="M31.4 202.1 Q30.8 206.1 34.8 206.5"/><path d="M34.8 206.5 Q34.0 211.0 38.2 212.6"/><path d="M38.2 212.6 Q36.7 217.4 40.8 220.2"/><path d="M40.8 220.2 Q38.5 225.0 42.0 229.1"/><path d="M8.2 154.4 Q14.8 161.3 23.6 157.7"/><path d="M23.6 157.7 Q27.8 165.4 36.3 163.2"/><path d="M36.3 163.2 Q38.3 170.8 46.0 169.5"/><path d="M46.0 169.5 Q46.1 176.6 53.1 175.7"/><path d="M53.1 175.7 Q49.7 179.7 53.7 176.3"/><path d="M53.7 176.3 Q51.4 181.5 56.7 179.4"/><path d="M56.7 179.4 Q55.7 186.7 63.0 187.5"/><path d="M63.0 187.5 Q61.4 195.6 69.1 198.4"/><path d="M69.1 198.4 Q66.5 207.1 73.9 212.3"/><path d="M73.9 212.3 Q69.7 221.0 76.0 228.3"/><path d="M11.9 120.6 Q21.4 130.6 34.1 125.4"/><path d="M34.1 125.4 Q40.3 136.5 52.5 133.4"/><path d="M52.5 133.4 Q55.4 144.4 66.6 142.5"/><path d="M66.6 142.5 Q66.7 152.7 76.9 151.4"/><path d="M76.9 151.4 Q71.9 157.3 77.8 152.2"/><path d="M77.8 152.2 Q74.4 159.8 82.1 156.8"/><path d="M82.1 156.8 Q80.6 167.4 91.2 168.5"/><path d="M91.2 168.5 Q88.9 180.2 100.1 184.3"/><path d="M100.1 184.3 Q96.2 196.9 107.0 204.4"/><path d="M107.0 204.4 Q100.8 217.0 110.0 227.6"/><path d="M15.6 86.8 Q28.0 99.8 44.6 93.1"/><path d="M44.6 93.1 Q52.7 107.5 68.8 103.5"/><path d="M68.8 103.5 Q72.5 117.9 87.2 115.4"/><path d="M87.2 115.4 Q87.4 128.9 100.7 127.1"/><path d="M100.7 127.1 Q94.2 134.8 101.8 128.2"/><path d="M101.8 128.2 Q97.3 138.1 107.5 134.2"/><path d="M107.5 134.2 Q105.5 148.0 119.4 149.5"/><path d="M119.4 149.5 Q116.4 164.8 131.0 170.2"/><path d="M131.0 170.2 Q126.0 186.6 140.1 196.5"/><path d="M140.1 196.5 Q132.0 213.0 144.0 226.9"/><path d="M19.2 53.0 Q34.6 69.1 55.2 60.8"/><path d="M55.2 60.8 Q65.2 78.6 85.0 73.6"/><path d="M85.0 73.6 Q89.6 91.4 107.8 88.3"/><path d="M107.8 88.3 Q108.0 105.0 124.5 102.8"/><path d="M124.5 102.8 Q116.4 112.3 125.9 104.1"/><path d="M125.9 104.1 Q120.3 116.4 132.9 111.6"/><path d="M132.9 111.6 Q130.4 128.7 147.6 130.5"/><path d="M147.6 130.5 Q143.9 149.4 161.9 156.1"/><path d="M161.9 156.1 Q155.7 176.4 173.1 188.6"/><path d="M173.1 188.6 Q163.2 209.0 178.0 226.1"/><path d="M22.9 19.2 Q41.2 38.4 65.7 28.4"/><path d="M65.7 28.4 Q77.6 49.7 101.2 43.7"/><path d="M101.2 43.7 Q106.7 65.0 128.4 61.3"/><path d="M128.4 61.3 Q128.6 81.1 148.3 78.5"/><path d="M148.3 78.5 Q138.6 89.8 149.9 80.1"/><path d="M149.9 80.1 Q143.3 94.7 158.3 88.9"/><path d="M158.3 88.9 Q155.3 109.3 175.8 111.5"/><path d="M175.8 111.5 Q171.4 134.0 192.9 142.0"/><path d="M192.9 142.0 Q185.5 166.2 206.2 180.7"/><path d="M206.2 180.7 Q194.4 204.9 211.9 225.4"/></svg>
 </div>
 <script>
-/* Compact darting web burst v7, like the reference video. A SMALL burst
-   (~200-300px wide) of thin 1px neon pink #ff2d95, cyan #00e5ff and green
-   #00e676 lines with glowing dots (~12 nodes) around a small dark hub.
-   The burst DARTS FAST to a new place across the whole page every 1.2-2
-   seconds, so it feels alive like the video - but because it is compact
-   and thin, the bot's text, charts and signals stay clearly readable
-   and the screen stays CLEAN. A small glossy black ORB (~24px, neon rim,
-   no legs, no brown) rides the hub exactly - the video's "spider". The
-   video's cute little robots sit calmly at the bottom corners: a white
-   round-headed robot (blinking, slow bob) bottom-left, and three tiny
-   geometric mini-bots (pink triangle, red rounded-square, yellow hexagon)
-   bottom-right, slow bob only. Lightweight: ~12 nodes, soft glow strokes
-   instead of shadowBlur, capped devicePixelRatio. */
+/* Chart spider v8 — NO WEB. The glossy black ORB (~24px, neon rim, no legs)
+   and the small mini robots now live ONLY on the main candlestick chart:
+   the orb darts to a new spot inside the chart every 1.2-2 seconds (same
+   glide as before) so it looks like it is analysing the chart. The robots
+   sit calmly at the chart's bottom corners. When the chart is hidden the
+   spider hides too. Pure decoration. pointer-events:none, so it never
+   blocks taps, clicks or typing (including the lock-screen code input).
+   Self-contained, no external images or scripts. */
 (function(){
-  var cv=document.getElementById('netweb');
   var orb=document.getElementById('orbspider');
-  if(!cv||!orb){return;}
-  var ctx=cv.getContext('2d');
-  if(!ctx){return;}
+  var botW=document.getElementById('bot-white');
+  var botT=document.getElementById('bot-trio');
+  var box=document.querySelector('[data-spider-chart]');
+  if(!orb||!box){return;}
+  var chartEl=box.querySelector('canvas,svg');
+  if(!chartEl){return;}
   var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DPR=Math.min(2,window.devicePixelRatio||1);
-  var W=0,H=0;
-  var PINK='#ff2d95',GREEN='#00e676',CYAN='#00e5ff';
-  var last=performance.now();
+  /* Move the spider + robots inside the chart wrapper so they can only
+     roam the chart. The wrapper gets position:relative if it has none. */
+  try{
+    var cs=getComputedStyle(box);
+    if(cs.position==='static'){ box.style.position='relative'; }
+    box.appendChild(orb);
+    if(botW){ box.appendChild(botW); }
+    if(botT){ box.appendChild(botT); }
+  }catch(e){ return; }
   function rand(a,b){return a+Math.random()*(b-a);}
   function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
   function lerp(a,b,t){return a+(b-a)*t;}
-  var BURST_R=140;
-  var NODES=12;
-  var nodes=[];
-  for(var i=0;i<NODES;i++){
-    nodes.push({
-      ang:(i/NODES)*Math.PI*2+rand(-0.25,0.25),
-      r:rand(34,BURST_R),
-      tang:0,tr:0,
-      ph:rand(0,Math.PI*2),sp:rand(0.5,1.1),
-      base:rand(2.2,3.4),
-      col:(i%3===0)?PINK:((i%3===1)?GREEN:CYAN)
-    });
-    nodes[i].tang=nodes[i].ang;nodes[i].tr=nodes[i].r;
-  }
-  var pulses=[];
-  for(var j=0;j<3;j++){pulses.push({ni:Math.floor(rand(0,NODES)),p:rand(0,1),sp:rand(0.7,1.2)});}
   var hub={x:0,y:0,sx:0,sy:0,tx:0,ty:0,t:1,dur:0.35,hold:1.0};
-  var par={x:0,y:0,tx:0,ty:0};
-  var lastReshape=0;
-  function sizeCanvas(){
-    W=window.innerWidth;H=window.innerHeight;
-    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
-    ctx.setTransform(DPR,0,0,DPR,0,0);
-    ctx.lineCap='round';
+  var bounds={x:0,y:0,w:0,h:0};
+  var visible=false;
+  function layout(){
+    var br=box.getBoundingClientRect(), cr=chartEl.getBoundingClientRect();
+    var x=cr.left-br.left, y=cr.top-br.top, w=cr.width, h=cr.height;
+    bounds={x:x+16,y:y+16,w:Math.max(0,w-32),h:Math.max(0,h-32)};
+    if(botW){ botW.style.bottom='auto'; botW.style.top=Math.max(0,(y+h)-42-4)+'px'; botW.style.left=Math.max(0,x+10)+'px'; }
+    if(botT){ botT.style.bottom='auto'; botT.style.top=Math.max(0,(y+h)-40-4)+'px'; botT.style.left='auto'; botT.style.right=Math.max(0,(br.width-(x+w))+8)+'px'; }
+    hub.x=clamp(hub.x,bounds.x,bounds.x+bounds.w);
+    hub.y=clamp(hub.y,bounds.y,bounds.y+bounds.h);
   }
   function pickTarget(){
-    hub.sx=hub.x;hub.sy=hub.y;
-    hub.tx=W*rand(0.12,0.88);hub.ty=H*rand(0.10,0.85);
-    hub.t=0;hub.dur=0.35;
+    hub.sx=hub.x; hub.sy=hub.y;
+    hub.tx=bounds.x+rand(0,bounds.w);
+    hub.ty=bounds.y+rand(0,bounds.h);
+    hub.t=0; hub.dur=0.35;
   }
   function hubStep(dt){
     if(hub.t<1){
       hub.t=Math.min(1,hub.t+dt/hub.dur);
       var e=1-Math.pow(1-hub.t,3);
-      hub.x=lerp(hub.sx,hub.tx,e);hub.y=lerp(hub.sy,hub.ty,e);
-      if(hub.t>=1){hub.hold=rand(1.2,2.0);}
+      hub.x=lerp(hub.sx,hub.tx,e); hub.y=lerp(hub.sy,hub.ty,e);
+      if(hub.t>=1){ hub.hold=rand(1.2,2.0); }
     }else{
       hub.hold-=dt;
-      if(hub.hold<=0){pickTarget();}
+      if(hub.hold<=0){ pickTarget(); }
     }
   }
-  function burstPos(n,tt){
-    var x=hub.x+Math.cos(n.ang)*n.r+par.x*6+3*Math.sin(tt*0.3+n.ph);
-    var y=hub.y+Math.sin(n.ang)*n.r+par.y*6+3*Math.cos(tt*0.27+n.ph);
-    return {x:x,y:y};
+  function setVisible(v){
+    if(v===visible) return; visible=v;
+    var d=v?'':'none';
+    orb.style.display=d;
+    if(botW) botW.style.display=d;
+    if(botT) botT.style.display=d;
   }
-  function glowLine(x1,y1,x2,y2,col,alpha,w){
-    ctx.strokeStyle=col;
-    ctx.globalAlpha=alpha*0.22;ctx.lineWidth=w*3.2;
-    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
-    ctx.globalAlpha=alpha;ctx.lineWidth=w;
-    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
-    ctx.globalAlpha=1;
+  function checkVisible(){
+    if(document.hidden){ setVisible(false); return false; }
+    if(!box.offsetParent){ setVisible(false); return false; }
+    var r=chartEl.getBoundingClientRect();
+    if(r.width<10||r.height<10){ setVisible(false); return false; }
+    setVisible(true); return true;
   }
-  function glowDot(x,y,r,col,alpha){
-    ctx.globalAlpha=alpha*0.12;ctx.fillStyle=col;
-    ctx.beginPath();ctx.arc(x,y,r*2.6,0,6.2832);ctx.fill();
-    ctx.globalAlpha=alpha;
-    ctx.beginPath();ctx.arc(x,y,r,0,6.2832);ctx.fill();
-    ctx.globalAlpha=Math.min(1,alpha+0.15);ctx.fillStyle='#ffffff';
-    ctx.beginPath();ctx.arc(x,y,r*0.4,0,6.2832);ctx.fill();
-    ctx.globalAlpha=1;
-  }
-  function draw(tt,dt){
-    hubStep(dt);
-    par.x=lerp(par.x,par.tx,Math.min(1,dt*3));
-    par.y=lerp(par.y,par.ty,Math.min(1,dt*3));
-    if(tt-lastReshape>5){
-      lastReshape=tt;
-      for(var i=0;i<nodes.length;i++){
-        nodes[i].tang=(i/nodes.length)*Math.PI*2+rand(-0.3,0.3);
-        nodes[i].tr=rand(34,BURST_R);
-      }
-    }
-    for(var i2=0;i2<nodes.length;i2++){
-      var nn=nodes[i2];
-      nn.ang+=(nn.tang-nn.ang)*Math.min(1,dt*0.8);
-      nn.r+=(nn.tr-nn.r)*Math.min(1,dt*0.8);
-    }
-    var pos=[],k;
-    for(k=0;k<nodes.length;k++){pos.push(burstPos(nodes[k],tt));}
-    ctx.clearRect(0,0,W,H);
-    for(k=0;k<nodes.length;k++){
-      glowLine(hub.x,hub.y,pos[k].x,pos[k].y,nodes[k].col,0.55,1);
-    }
-    for(k=0;k<nodes.length;k++){
-      var a=pos[k],b=pos[(k+1)%nodes.length],c=pos[(k+4)%nodes.length];
-      glowLine(a.x,a.y,b.x,b.y,nodes[k].col,0.22,1);
-      glowLine(a.x,a.y,c.x,c.y,nodes[k].col,0.15,1);
-    }
-    for(k=0;k<nodes.length;k++){
-      var n3=nodes[k];
-      var pulse=0.65+0.35*Math.sin(tt*n3.sp*2+n3.ph);
-      glowDot(pos[k].x,pos[k].y,n3.base*(0.85+0.3*Math.sin(tt*n3.sp*2+n3.ph)),n3.col,pulse);
-    }
-    glowDot(hub.x,hub.y,4.6,PINK,0.95);
-    for(var j2=0;j2<pulses.length;j2++){
-      var pu=pulses[j2];
-      pu.p+=dt*pu.sp;
-      if(pu.p>=1){pu.p=0;pu.ni=Math.floor(rand(0,nodes.length));}
-      var tp=pos[pu.ni];
-      glowDot(hub.x+(tp.x-hub.x)*pu.p,hub.y+(tp.y-hub.y)*pu.p,2.2,'#ffffff',0.85);
-    }
-    orb.style.transform='translate('+hub.x.toFixed(1)+'px,'+hub.y.toFixed(1)+'px) translate(-50%,-50%)';
-  }
-  sizeCanvas();
-  hub.x=W*0.5;hub.y=H*0.16;hub.sx=hub.x;hub.sy=hub.y;hub.tx=hub.x;hub.ty=hub.y;
-  window.addEventListener('resize',function(){sizeCanvas();draw(0.8,0.016);});
-  if(!reduced){
-    window.addEventListener('mousemove',function(e){
-      par.tx=(e.clientX/Math.max(1,W)-0.5)*1.0;
-      par.ty=(e.clientY/Math.max(1,H)-0.5)*0.8;
-    });
-  }
-  draw(0.8,0.016);
-  window.__v7web={hub:hub,nodes:nodes,draw:draw,sizeCanvas:sizeCanvas,par:par,orb:orb,burstR:BURST_R};
-  if(reduced){return;}
-  var t0=0;
+  var last=performance.now();
   function frame(now){
-    if(!t0){t0=now;}
-    var dt=Math.min(0.05,(now-last)/1000);last=now;
-    draw((now-t0)/1000,dt);
+    var dt=Math.min(0.05,(now-last)/1000); last=now;
+    if(checkVisible()){
+      hubStep(dt);
+      orb.style.transform='translate('+hub.x.toFixed(1)+'px,'+hub.y.toFixed(1)+'px) translate(-50%,-50%)';
+    }
     requestAnimationFrame(frame);
   }
-  requestAnimationFrame(function(now){last=now;frame(now);});
-})();
-</script>
+  layout();
+  hub.x=bounds.x+bounds.w*0.5; hub.y=bounds.y+bounds.h*0.25;
+  hub.sx=hub.x; hub.sy=hub.y; hub.tx=hub.x; hub.ty=hub.y;
+  orb.style.transform='translate('+hub.x.toFixed(1)+'px,'+hub.y.toFixed(1)+'px) translate(-50%,-50%)';
+  window.addEventListener('resize',function(){ layout(); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden){ layout(); } });
+  setInterval(function(){ layout(); },5000);
+  if(!reduced){ requestAnimationFrame(function(now){ last=now; frame(now); }); }
+  else { checkVisible(); }
+  window.__chartspider={hub:hub,bounds:bounds,layout:layout,orb:orb,box:box};
+})();</script>
 
 
 </body></html>
