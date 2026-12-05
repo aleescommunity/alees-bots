@@ -284,7 +284,7 @@
   .lockbox input{width:100%;min-width:min(100%,26ch);text-align:center;font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:12px 8px;border:1px solid var(--line2);border-radius:5px;background:var(--inset);color:var(--text);font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
   .lockbox input:focus{outline:2px solid var(--green);outline-offset:1px}
   .lockbox .lk-btn{width:100%;margin-top:12px;min-height:50px;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;border-radius:5px;border:1px solid var(--green);background:var(--green);color:#04150A;cursor:pointer}
-  .lockbox .lk-err{display:none;margin-top:12px;padding:9px 11px;border-radius:5px;border:1px solid var(--red-strong);background:var(--red-bg);color:var(--red);font-size:14px;font-weight:700}
+  .lockbox .lk-err{display:none;margin-top:12px;padding:9px 11px;border-radius:5px;border:1px solid var(--red-strong);background:var(--red-bg);color:var(--red);font-size:14px;font-weight:700;white-space:pre-line}
   .lockbox .lk-err.show{display:block}
 </style>
 <style>
@@ -328,16 +328,20 @@
 <script>
 /* Access code gate — server verification (Firebase Realtime Database).
    Master code ALEES-786: bina server check ke foran khulta hai, device par yaad rehta hai.
-   Baqi codes one-time hain: server par codes/{CODE} mein check hote hain — pehli dafa
+   Baqi codes one-time hain: server par codes_exness/{CODE} mein check hote hain — pehli dafa
    istemal par is device ki anonymous user id se claim ho jate hain (usedBy + usedAt),
    phir kisi aur device par nahi khulte. Sahi code is device par yaad rehta hai aur
-   har reload par server se dobara verify hota hai. */
+   har reload par server se dobara verify hota hai.
+   Time plan: code node mein `months` (3/6/12/24) ho to plan usedAt se months×30 din
+   ke baad khatam ho jata hai — phir bot locked rehta hai aur renewal message dikhta hai.
+   months na ho / 0 ho / number na ho to code LIFETIME hai (koi expiry nahi). */
 (function(){
   var MASTER="ALEES-786";
   var KEY="exnessBotAccessCode";
   var MSG_WRONG="Incorrect code — please try again";
   var MSG_USED="This code has already been used";
   var MSG_SERVER="Cannot reach the server — check your internet and try again";
+  var MSG_EXPIRED="Aap ka plan khatam ho gaya hai — renew karne ke liye WhatsApp par msg karein.\nYour plan has expired — message on WhatsApp to renew.";
   var scr=document.getElementById("lockScreen");
   var form=document.getElementById("lockForm");
   var inp=document.getElementById("lockInput");
@@ -395,16 +399,29 @@
   function withTimeout(p,ms){
     return Promise.race([p,new Promise(function(_,reject){ setTimeout(function(){ reject(new Error("timeout")); },ms); })]);
   }
-  /* Server par code check — natija: "ok" | "wrong" | "used" | "server"
-     "ok" par agar code abhi claim nahi hua to is device ke naam claim bhi ho jata hai. */
+  /* Plan expiry check — months number > 0 aur usedAt number ho to
+     expiry = usedAt + months×30 din; us ke baad code khatam (expired).
+     months na ho / 0 / number na ho, ya usedAt na ho to LIFETIME. */
+  function isExpired(data){
+    var months=data.months;
+    var usedAt=data.usedAt;
+    if(typeof months!=="number" || !(months>0)) return false;
+    if(typeof usedAt!=="number") return false;
+    return Date.now() > usedAt + months*30*24*60*60*1000;
+  }
+  /* Server par code check — natija: "ok" | "wrong" | "used" | "expired" | "server"
+     "ok" par agar code abhi claim nahi hua to is device ke naam claim bhi ho jata hai.
+     Claim sirf update() se hota hai (usedBy + usedAt) — node ka `months` field
+     is se wipe nahi hota. */
   function checkOnServer(code){
     return ensureAuth().then(function(uid){
-      var ref=db.ref("codes/"+code);
+      var ref=db.ref("codes_exness/"+code);
       return withTimeout(ref.once("value"),20000).then(function(snap){
         if(!snap.exists()) return "wrong";
         var data=snap.val()||{};
         var usedBy=data.usedBy?String(data.usedBy):"";
         if(usedBy && usedBy!==uid) return "used";
+        if(isExpired(data)) return "expired";
         if(!usedBy){
           return withTimeout(ref.update({usedBy:uid, usedAt:firebase.database.ServerValue.TIMESTAMP}),20000)
             .then(function(){ return "ok"; });
@@ -430,6 +447,7 @@
         if(res==="ok"){ unlock(); }
         else if(res==="used"){ forget(); showErr(MSG_USED); }
         else if(res==="wrong"){ forget(); showErr(MSG_WRONG); }
+        else if(res==="expired"){ forget(); showErr(MSG_EXPIRED); }
         else { showErr(MSG_SERVER); }
       });
     }
@@ -450,6 +468,7 @@
       if(res==="ok"){ remember(code); unlock(); }
       else if(res==="used"){ showErr(MSG_USED); }
       else if(res==="wrong"){ showErr(MSG_WRONG); inp.value=""; try{ inp.focus(); }catch(e){} }
+      else if(res==="expired"){ showErr(MSG_EXPIRED); try{ inp.focus(); }catch(e){} }
       else { showErr(MSG_SERVER); }
     });
   });

@@ -100,7 +100,7 @@ body.locked .wrap{visibility:hidden}
 .lock-input{width:100%;padding:12px 10px;font-size:16px;font-family:var(--mono);font-weight:600;letter-spacing:.04em;text-transform:uppercase;text-align:center;border:1px solid #263129;border-radius:10px;background:#0b100e;color:#e7efe9;min-height:50px}
 .lock-input::placeholder{color:#5f7267;letter-spacing:.04em}
 .lock-input:focus{outline:2px solid #00e676;outline-offset:1px;border-color:#00e676}
-.lock-error{margin:12px 0 0;background:#3d1d19;border:1px solid #ff7a6b;color:#ff9d92;border-radius:9px;padding:10px 12px;font-size:14px;font-weight:600;text-align:center}
+.lock-error{margin:12px 0 0;background:#3d1d19;border:1px solid #ff7a6b;color:#ff9d92;border-radius:9px;padding:10px 12px;font-size:14px;font-weight:600;text-align:center;white-space:pre-line}
 .lock-btn{width:100%;margin-top:16px;font-weight:700;font-size:16px;padding:12px 16px;border-radius:10px;border:1px solid #00e676;background:#00e676;color:#06231a;cursor:pointer;min-height:50px}
 .lock-btn:active{transform:translateY(1px)}
 .lock-note{margin:16px 0 0;font-size:12.5px;color:#96a89d;line-height:1.5}
@@ -179,15 +179,20 @@ a{color:#00e676}
 /* Access is verified on the server (Firebase Realtime Database), so each
    one-time code works only once, on one device. The master code opens the
    bot directly with no server check. Any other code is looked up at
-   codes/{CODE}: it opens the bot only when it is unclaimed, or already
+   codes_crypto/{CODE}: it opens the bot only when it is unclaimed, or already
    claimed by this device's anonymous user id; claiming writes usedBy and
-   usedAt to the server. The device remembers only the entered code. */
+   usedAt to the server (update, so a months field on the node is kept).
+   A code node may carry months (3/6/12/24): the plan then expires
+   months*30 days after usedAt, and the bot stays locked with a renewal
+   message. No months (or 0 / non-numeric) means lifetime. The master code
+   never expires. The device remembers only the entered code. */
 var MASTER="ALEES-786";
-var KEY="aleesTradingBotAccessCode";
+var KEY="cryptoBotAccessCode";
 var OLDKEY="aleesTradingBotAccessHash";
 var MSG_WRONG="Wrong code — please try again";
 var MSG_USED="This code has already been used";
 var MSG_CONN="Cannot connect to the server — check your internet and try again";
+var MSG_EXPIRED="Aap ka plan khatam ho gaya hai — renew karne ke liye WhatsApp par msg karein.\nYour plan has expired — message on WhatsApp to renew.";
 var firebaseConfig={
 apiKey:"AIzaSyDhXBqJyRzU5MeAoZtrQeF-O-gcr72UHf4",
 authDomain:"alees-bots-access.firebaseapp.com",
@@ -253,21 +258,37 @@ return Promise.race([promise,new Promise(function(resolve){
 setTimeout(function(){resolve("conn");},ms);
 })]);
 }
-/* Resolves to "ok", "wrong", "used" or "conn". With claim=true an
+/* Resolves to "ok", "wrong", "used", "expired" or "conn". With claim=true an
    unclaimed code is claimed for this device; with claim=false (reload
-   re-check) the code opens only if it is already claimed by this device. */
+   re-check) the code opens only if it is already claimed by this device.
+   A code node may carry a "months" field (3, 6, 12 or 24): the plan
+   expires months*30 days after usedAt. Missing/0/non-numeric months, or a
+   missing/non-numeric usedAt, means LIFETIME (no expiry). */
+/* True when a time-plan code has passed its expiry: months*30 days after
+   the claim time (usedAt). Lifetime codes (no usable months/usedAt) never
+   expire. */
+function isExpired(data){
+var months=data.months;
+var usedAt=data.usedAt;
+if(typeof months!=="number"||!(months>0))return false;
+if(typeof usedAt!=="number")return false;
+return Date.now()>usedAt+months*30*24*60*60*1000;
+}
 function checkCode(code,claim){
 if(/[.$#\[\]\/]/.test(code))return Promise.resolve("wrong");
 var database=ensureDb();
 if(!database)return Promise.resolve("conn");
 return getUid().then(function(uid){
-var ref=database.ref("codes/"+code);
+var ref=database.ref("codes_crypto/"+code);
 return ref.once("value").then(function(snap){
 if(!snap.exists())return "wrong";
 var data=snap.val()||{};
 var usedBy=data.usedBy||"";
 if(usedBy&&usedBy!==uid)return "used";
-if(usedBy===uid)return "ok";
+if(usedBy===uid){
+if(isExpired(data))return "expired";
+return "ok";
+}
 if(!claim)return "wrong";
 return ref.update({usedBy:uid,usedAt:firebase.database.ServerValue.TIMESTAMP}).then(function(){
 return "ok";
@@ -292,6 +313,7 @@ setBusy(true);
 withTimeout(checkCode(saved,false),20000).then(function(res){
 setBusy(false);
 if(res==="ok"){finishOk(saved);}
+else if(res==="expired"){showError(MSG_EXPIRED);}
 else if(res==="used"){forget();showError(MSG_USED);}
 else if(res==="conn"){showError(MSG_CONN);}
 else{forget();showError(MSG_WRONG);}
@@ -309,6 +331,7 @@ setBusy(true);
 withTimeout(checkCode(code,true),20000).then(function(res){
 setBusy(false);
 if(res==="ok"){finishOk(code);}
+else if(res==="expired"){showError(MSG_EXPIRED);}
 else if(res==="used"){showError(MSG_USED);}
 else if(res==="conn"){showError(MSG_CONN);}
 else{showError(MSG_WRONG);}

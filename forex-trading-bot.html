@@ -333,16 +333,20 @@
 <script>
 /* Access code gate — server verification (Firebase Realtime Database).
    Master code ALEES-786: bina server check ke foran khulta hai, device par yaad rehta hai.
-   Baqi codes one-time hain: server par codes/{CODE} mein check hote hain — pehli dafa
+   Baqi codes one-time hain: server par codes_forex/{CODE} mein check hote hain — pehli dafa
    istemal par is device ki anonymous user id se claim ho jate hain (usedBy + usedAt),
    phir kisi aur device par nahi khulte. Sahi code is device par yaad rehta hai aur
-   har reload par server se dobara verify hota hai. */
+   har reload par server se dobara verify hota hai.
+   Time plans: code node mein `months` (3, 6, 12 ya 24) ho to expiry = usedAt + months x 30 din.
+   months na ho / 0 ho / number na ho, ya usedAt na ho, to code LIFETIME hai. */
 (function(){
   var MASTER="ALEES-786";
-  var KEY="exnessBotAccessCode";
+  var KEY="forexBotAccessCode";
   var MSG_WRONG="Incorrect code — please try again";
   var MSG_USED="This code has already been used";
   var MSG_SERVER="Cannot reach the server — check your internet and try again";
+  var MSG_EXPIRED_UR="Aap ka plan khatam ho gaya hai — renew karne ke liye WhatsApp par msg karein.";
+  var MSG_EXPIRED_EN="Your plan has expired — message on WhatsApp to renew.";
   var scr=document.getElementById("lockScreen");
   var form=document.getElementById("lockForm");
   var inp=document.getElementById("lockInput");
@@ -351,6 +355,7 @@
   var db=null, myUid=null, authPromise=null;
 
   function showErr(msg){ errEl.textContent=msg; errEl.classList.add("show"); }
+  function showExpired(){ errEl.innerHTML=MSG_EXPIRED_UR+"<br>"+MSG_EXPIRED_EN; errEl.classList.add("show"); }
   function hideErr(){ errEl.classList.remove("show"); }
   function unlock(){ scr.hidden=true; document.body.classList.remove("locked"); }
   function setBusy(busy){
@@ -400,16 +405,28 @@
   function withTimeout(p,ms){
     return Promise.race([p,new Promise(function(_,reject){ setTimeout(function(){ reject(new Error("timeout")); },ms); })]);
   }
-  /* Server par code check — natija: "ok" | "wrong" | "used" | "server"
-     "ok" par agar code abhi claim nahi hua to is device ke naam claim bhi ho jata hai. */
+  /* Time-plan expiry: months number > 0 aur usedAt number ho to
+     expiry = usedAt + months x 30 din. Warna code LIFETIME hai. */
+  function isExpired(data){
+    var m=data.months;
+    var usedAt=data.usedAt;
+    if(typeof m!=="number" || !(m>0)) return false;
+    if(typeof usedAt!=="number") return false;
+    return Date.now() > usedAt + m*30*24*60*60*1000;
+  }
+  /* Server par code check — natija: "ok" | "wrong" | "used" | "expired" | "server"
+     "ok" par agar code abhi claim nahi hua to is device ke naam claim bhi ho jata hai.
+     Claim sirf usedBy/usedAt likhta hai (ref.update — partial write), is liye node ka
+     `months` field mehfooz rehta hai. */
   function checkOnServer(code){
     return ensureAuth().then(function(uid){
-      var ref=db.ref("codes/"+code);
+      var ref=db.ref("codes_forex/"+code);
       return withTimeout(ref.once("value"),20000).then(function(snap){
         if(!snap.exists()) return "wrong";
         var data=snap.val()||{};
         var usedBy=data.usedBy?String(data.usedBy):"";
         if(usedBy && usedBy!==uid) return "used";
+        if(isExpired(data)) return "expired";
         if(!usedBy){
           return withTimeout(ref.update({usedBy:uid, usedAt:firebase.database.ServerValue.TIMESTAMP}),20000)
             .then(function(){ return "ok"; });
@@ -433,6 +450,7 @@
       checkOnServer(saved).then(function(res){
         setBusy(false);
         if(res==="ok"){ unlock(); }
+        else if(res==="expired"){ forget(); showExpired(); }
         else if(res==="used"){ forget(); showErr(MSG_USED); }
         else if(res==="wrong"){ forget(); showErr(MSG_WRONG); }
         else { showErr(MSG_SERVER); }
@@ -453,6 +471,7 @@
     checkOnServer(code).then(function(res){
       setBusy(false);
       if(res==="ok"){ remember(code); unlock(); }
+      else if(res==="expired"){ showExpired(); }
       else if(res==="used"){ showErr(MSG_USED); }
       else if(res==="wrong"){ showErr(MSG_WRONG); inp.value=""; try{ inp.focus(); }catch(e){} }
       else { showErr(MSG_SERVER); }
